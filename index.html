@@ -201,6 +201,34 @@
     .ctable td{border-bottom:0;padding:4px 14px}
     .ctable td:first-child{font-size:1.02rem}
   }
+
+  /* login / save / track */
+  .auth-area{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .auth-btn{background:#f3efe2;color:var(--green);border:0;border-radius:8px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
+  .auth-btn.small{padding:6px 10px;font-size:.85rem}
+  .auth-btn.ghost{background:transparent;color:#f3efe2;border:1.5px solid #f3efe2}
+  .auth-counts{font-size:.85rem;color:#f3efe2}
+  .auth-counts b{color:#fff}
+  #userName{font-weight:700;color:#fff;font-size:.9rem}
+  .card-tools{display:flex;gap:8px;margin-top:2px}
+  .tool-btn{flex:1;background:var(--surface2);color:var(--ink);border:1.5px solid var(--line);border-radius:9px;padding:8px 10px;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
+  .tool-btn.saved{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+  .tool-btn.tracking{background:var(--gold-bg);color:var(--amber);border-color:var(--gold)}
+  .my-prompt{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+  .my-list{display:grid;gap:10px;margin:10px 0 22px}
+  .my-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .my-item h4{margin:0 0 4px;font-size:1.05rem}
+  .my-item p{margin:2px 0;font-size:.9rem;color:var(--ink2)}
+  .my-item .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .my-item .tool-btn{flex:none;padding:7px 12px}
+  .cloud-note{background:var(--amber-bg);border:1px solid var(--amber);border-radius:10px;padding:12px 16px;font-size:.9rem}
+  .auth-field{display:block;font-size:.85rem;font-weight:700;color:var(--ink2);margin:12px 0}
+  .auth-field input,.auth-field select,.auth-field textarea{width:100%;font:inherit;font-weight:400;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:9px;padding:10px;margin-top:5px}
+  .auth-row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .auth-row .btn{flex:1}
+  .auth-error{background:var(--red-bg);color:var(--red);border:1px solid var(--red);border-radius:9px;padding:10px 14px;margin-top:14px;font-size:.92rem}
+  .auth-note{font-size:.85rem;color:var(--ink2);margin-top:14px}
+  .auth-loading{font-size:.9rem;color:var(--ink2)}
 </style>
 </head>
 <body>
@@ -216,7 +244,13 @@
       <a href="#documents">Documents</a>
       <a href="#hec">Via HEC</a>
       <a href="#faq">FAQ</a>
+      <a href="#mySpace">My saved</a>
     </nav>
+    <div class="auth-area" id="authArea">
+      <span class="auth-counts" id="authCounts" hidden>Saved <b id="savedCount">0</b> &middot; Applications <b id="appCount">0</b></span>
+      <span id="userInfo" hidden><span id="userName"></span> <button class="auth-btn small" id="signOutBtn" type="button">Sign out</button></span>
+      <button class="auth-btn" id="loginBtn" type="button">Login / Sign up</button>
+    </div>
   </div>
 </div>
 
@@ -262,6 +296,19 @@
 </header>
 
 <main class="wrap">
+
+  <section id="mySpace" aria-label="My saved scholarships and applications">
+    <div class="sec-head"><h2>My saved scholarships &amp; applications</h2><p>Log in to save scholarships and track your applications. Your saves are stored under your account — and on this device if the connection drops.</p></div>
+    <div class="sec-rule"></div>
+    <div id="mySpaceLoginPrompt" class="my-prompt">Please <button class="auth-btn" id="loginBtn2" type="button" style="background:var(--green);color:#fff">log in / sign up</button> to see your saved scholarships and applications.</div>
+    <div id="mySpaceContent" hidden>
+      <p id="cloudNote" class="cloud-note" hidden></p>
+      <h3>Saved scholarships (<span id="savedCount2">0</span>)</h3>
+      <div id="savedList" class="my-list"><p style="color:var(--ink2)">Nothing saved yet — tap &ldquo;Save&rdquo; on any scholarship card.</p></div>
+      <h3>My applications (<span id="appCount2">0</span>)</h3>
+      <div id="appList" class="my-list"><p style="color:var(--ink2)">Nothing tracked yet — tap &ldquo;Track application&rdquo; on any scholarship card.</p></div>
+    </div>
+  </section>
 
   <section id="directory">
     <div class="sec-head"><h2>Scholarship directory</h2><p>Filter by level, country, funding and status. Open any card for full eligibility, coverage, documents and step-by-step application guidance.</p></div>
@@ -511,6 +558,44 @@
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
   <div class="sheet" id="sheet"></div>
 </div>
+
+<div class="overlay" id="authOverlay" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="sheet" id="authSheet">
+    <button class="close" id="authClose" type="button">&times; Close</button>
+    <h2 id="authTitle">Login / Sign up</h2>
+    <p>Log in to save scholarships and track your applications. Your saved list is yours alone.</p>
+    <p class="auth-loading" id="authLoading" hidden>Login is still loading &mdash; please wait a moment and try again.</p>
+    <button class="btn primary" id="googleBtn" type="button" style="width:100%">Continue with Google</button>
+    <p style="text-align:center;color:var(--ink2);margin:16px 0 4px">&mdash; or with email &mdash;</p>
+    <label class="auth-field">Email<input type="email" id="authEmail" autocomplete="email" placeholder="you@example.com" /></label>
+    <label class="auth-field">Password<input type="password" id="authPassword" autocomplete="current-password" placeholder="At least 6 characters" /></label>
+    <div class="auth-row"><button class="btn primary" id="emailSignInBtn" type="button">Sign in</button><button class="btn ghost" id="emailSignUpBtn" type="button">Create account</button></div>
+    <p class="auth-error" id="authError" role="alert" hidden></p>
+    <p class="auth-note">By signing in you agree your saved scholarships and application notes are stored under your account.</p>
+  </div>
+</div>
+
+<div class="overlay" id="trackOverlay" role="dialog" aria-modal="true" aria-labelledby="trackTitle">
+  <div class="sheet" id="trackSheet">
+    <button class="close" id="trackClose" type="button">&times; Close</button>
+    <h2 id="trackTitle">Track application</h2>
+    <p id="trackSub" style="color:var(--ink2)"></p>
+    <label class="auth-field">Status
+      <select id="trackStatus">
+        <option value="interested">Interested</option>
+        <option value="preparing">Preparing</option>
+        <option value="applied">Applied</option>
+        <option value="interview">Interview</option>
+        <option value="offer">Offer</option>
+      </select>
+    </label>
+    <label class="auth-field">Applied date<input type="date" id="trackDate" /></label>
+    <label class="auth-field">Notes (private)<textarea id="trackNotes" rows="3" placeholder="e.g. Submitted on the HEC portal, waiting for the foreign portal."></textarea></label>
+    <div class="auth-row"><button class="btn primary" id="trackSaveBtn" type="button">Save tracking</button><button class="btn ghost" id="trackRemoveBtn" type="button">Remove</button></div>
+    <p class="auth-error" id="trackError" role="alert" hidden></p>
+  </div>
+</div>
+
 
 <script>
 var TODAY = new Date(); TODAY.setHours(0,0,0,0);
@@ -842,6 +927,7 @@ function cardHTML(s){
     + '<div class="wide"><dt>Deadline</dt><dd>'+s.deadlineLabel+'</dd></div>'
     + '</dl>'
     + daysChip(s)
+    + '<div class="card-tools"><button class="tool-btn'+((window.__savedIds && window.__savedIds.has(s.id)) ? ' saved' : '')+'" data-save="'+s.id+'" type="button">'+((window.__savedIds && window.__savedIds.has(s.id)) ? '&check; Saved' : '&star; Save')+'</button><button class="tool-btn'+((window.__appMap && window.__appMap.has(s.id)) ? ' tracking' : '')+'" data-track="'+s.id+'" type="button">'+((window.__appMap && window.__appMap.has(s.id)) ? '&check; Tracking: '+window.__appMap.get(s.id).statusLabel : 'Track application')+'</button></div>'
     + '<div class="actions"><button class="btn ghost" data-open="'+s.id+'" type="button">Full details</button>'
     + '<a class="btn primary" href="'+s.url+'" target="_blank" rel="noopener">Apply / Official ↗</a></div>'
     + '</article>';
@@ -884,6 +970,7 @@ function render(){
   document.getElementById("countLine").innerHTML="Showing <b>"+list.length+"</b> of "+SCHOLARSHIPS.length+" programmes"
     + (f.status==="open" ? " — these are open right now. Apply early: portals slow down near deadlines." : "");
   bindCards();
+  if(window.__refreshAuthButtons){ window.__refreshAuthButtons(); }
 }
 ["fSearch","fLevel","fCountry","fStatus","fIelts","fSort"].forEach(function(id){
   document.getElementById(id).addEventListener("input",render);
@@ -910,6 +997,7 @@ function openSheet(id){
     +'<h3>How to apply</h3><p>'+s.apply+'</p>'
     +'<p><strong>Deadline:</strong> '+s.deadlineLabel+'</p>'
     +'<a class="apply" href="'+s.url+'" target="_blank" rel="noopener">Go to the official page ↗</a>'
+    +'<div class="card-tools" style="margin-top:16px"><button class="tool-btn'+((window.__savedIds && window.__savedIds.has(s.id)) ? ' saved' : '')+'" data-save="'+s.id+'" type="button">'+((window.__savedIds && window.__savedIds.has(s.id)) ? '&check; Saved' : '&star; Save')+'</button><button class="tool-btn'+((window.__appMap && window.__appMap.has(s.id)) ? ' tracking' : '')+'" data-track="'+s.id+'" type="button">'+((window.__appMap && window.__appMap.has(s.id)) ? '&check; Tracking: '+window.__appMap.get(s.id).statusLabel : 'Track application')+'</button></div>'
     +'<p style="font-size:.85rem;color:var(--ink2);margin-top:14px">Details checked 6 December 2026. Programmes change terms between cycles — confirm stipend, deadline and eligibility on the official page before applying.</p>';
   overlay.classList.add("open");
   document.getElementById("sheetClose").addEventListener("click",closeSheet);
@@ -1005,6 +1093,313 @@ document.getElementById("cGo").addEventListener("click",function(){
 });
 
 render();
+</script>
+
+<script>
+/* Login UI that works even before Firebase loads: opening the login box and
+   asking signed-out visitors to log in first. Firebase itself loads below. */
+(function(){
+  function openAuth(){ var o=document.getElementById('authOverlay'); if(o) o.classList.add('open'); var e=document.getElementById('authError'); if(e){ e.hidden=true; } }
+  function closeAuth(){ var o=document.getElementById('authOverlay'); if(o) o.classList.remove('open'); }
+  window.__openAuth=openAuth; window.__closeAuth=closeAuth;
+  function bind(id,fn){ var el=document.getElementById(id); if(el) el.addEventListener('click',fn); }
+  bind('loginBtn',function(){ openAuth(); if(!window.__firebaseReady){ var l=document.getElementById('authLoading'); if(l) l.hidden=false; } });
+  bind('loginBtn2',function(){ openAuth(); if(!window.__firebaseReady){ var l=document.getElementById('authLoading'); if(l) l.hidden=false; } });
+  bind('authClose',closeAuth);
+  var ao=document.getElementById('authOverlay'); if(ao) ao.addEventListener('click',function(e){ if(e.target===ao) closeAuth(); });
+  var to=document.getElementById('trackOverlay'); if(to) to.addEventListener('click',function(e){ if(e.target===to) to.classList.remove('open'); });
+  bind('trackClose',function(){ var o=document.getElementById('trackOverlay'); if(o) o.classList.remove('open'); });
+  /* If Firebase has not loaded, Save / Track still respond by asking for login. */
+  document.addEventListener('click',function(e){
+    var sv=e.target.closest ? e.target.closest('[data-save]') : null;
+    var tr=e.target.closest ? e.target.closest('[data-track]') : null;
+    if(!sv && !tr) return;
+    if(window.__currentUser) return; /* the Firebase module handles it */
+    e.preventDefault(); e.stopPropagation();
+    openAuth();
+    var err=document.getElementById('authError');
+    if(err){ err.textContent='Please log in first to save scholarships and track applications.'; err.hidden=false; }
+  }, true);
+})();
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc, getDocs, deleteDoc, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* Firebase web config for project scholarships-pakistan.
+   This apiKey is a public client identifier, as Firebase requires it in the page.
+   It is not a secret and does not by itself give access to anyone's data. */
+var FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBWnRK3K7BKtboe4voHfF-JIuS7By4LP9o",
+  authDomain: "scholarships-pakistan.firebaseapp.com",
+  projectId: "scholarships-pakistan",
+  storageBucket: "scholarships-pakistan.firebasestorage.app",
+  messagingSenderId: "351416659914",
+  appId: "1:351416659914:web:8c1e1df80ef76c70aaa933",
+  measurementId: "G-NXBPN2SKX5"
+};
+
+var STATUS_LABELS = { interested: "Interested", preparing: "Preparing", applied: "Applied", interview: "Interview", offer: "Offer" };
+var auth = null, db = null, currentUser = null;
+var savedIds = new Set();
+var appMap = new Map(); /* id -> {status, statusLabel, appliedDate, notes} */
+var cloudFailed = false;
+window.__savedIds = savedIds;
+window.__appMap = appMap;
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function showError(msg){ var e=$("authError"); if(e){ e.textContent=msg; e.hidden=false; } }
+function hideError(){ var e=$("authError"); if(e) e.hidden=true; }
+function plainAuthError(err){
+  var c = err && err.code ? err.code : "";
+  if(c==="auth/invalid-email") return "That email address does not look right — check it and try again.";
+  if(c==="auth/user-not-found" || c==="auth/wrong-password" || c==="auth/invalid-credential") return "We could not sign you in with that email and password. Check them, or create a new account.";
+  if(c==="auth/email-already-in-use") return "An account with that email already exists — try signing in instead.";
+  if(c==="auth/weak-password") return "Choose a password with at least 6 characters.";
+  if(c==="auth/popup-closed-by-user" || c==="auth/cancelled-popup-request") return "The Google sign-in window was closed — please try again.";
+  if(c==="auth/unauthorized-domain") return "Sign-in is not allowed from this address yet. The site owner needs to add this domain in Firebase Authentication settings.";
+  if(c==="auth/operation-not-allowed") return "That sign-in method is not turned on. The site owner needs to enable it in Firebase Authentication settings.";
+  if(c==="auth/too-many-requests") return "Too many tries — please wait a few minutes and try again.";
+  if(c==="auth/network-request-failed") return "No internet connection — check your connection and try again.";
+  return (err && err.message) ? err.message : "Something went wrong signing in — please try again.";
+}
+
+/* ---------- local storage fallback (per user) ---------- */
+function localKey(kind, uid){ return "sp_" + kind + "_" + (uid || "guest"); }
+function loadLocal(uid){
+  try{
+    var s = JSON.parse(localStorage.getItem(localKey("saved", uid)) || "[]");
+    savedIds = new Set(Array.isArray(s) ? s : []);
+    var a = JSON.parse(localStorage.getItem(localKey("apps", uid)) || "{}");
+    appMap = new Map();
+    Object.keys(a || {}).forEach(function(k){ var v=a[k]; v.statusLabel = STATUS_LABELS[v.status] || v.status; appMap.set(k, v); });
+  }catch(e){ savedIds = new Set(); appMap = new Map(); }
+  window.__savedIds = savedIds; window.__appMap = appMap;
+}
+function saveLocal(uid){
+  try{
+    localStorage.setItem(localKey("saved", uid), JSON.stringify(Array.from(savedIds)));
+    var o={}; appMap.forEach(function(v,k){ o[k]={status:v.status, appliedDate:v.appliedDate||"", notes:v.notes||""}; });
+    localStorage.setItem(localKey("apps", uid), JSON.stringify(o));
+  }catch(e){ /* storage full or blocked — Firestore remains the source of truth */ }
+}
+function byId(id){ for(var i=0;i<SCHOLARSHIPS.length;i++){ if(SCHOLARSHIPS[i].id===id) return SCHOLARSHIPS[i]; } return null; }
+
+/* ---------- Firestore ---------- */
+async function loadFromFirestore(uid){
+  if(!db) return false;
+  try{
+    var ss = await getDocs(collection(db, "users", uid, "saved"));
+    var newSaved = new Set();
+    ss.forEach(function(d){ newSaved.add(d.id); });
+    var aa = await getDocs(collection(db, "users", uid, "applications"));
+    var newApps = new Map();
+    aa.forEach(function(d){ var v=d.data()||{}; newApps.set(d.id, {status:v.status||"interested", statusLabel:STATUS_LABELS[v.status]||v.status, appliedDate:v.appliedDate||"", notes:v.notes||""}); });
+    savedIds = newSaved; appMap = newApps;
+    window.__savedIds = savedIds; window.__appMap = appMap;
+    saveLocal(uid);
+    cloudFailed = false;
+    return true;
+  }catch(e){
+    cloudFailed = true;
+    return false;
+  }
+}
+function noteCloud(){
+  var n=$("cloudNote");
+  if(!n) return;
+  if(cloudFailed){
+    n.textContent = "Cloud saving is not available right now — your saves are stored on this device only. To enable cloud saving, the site owner needs to allow signed-in users to read and write their own data in Firestore, for example rules that allow read and write on users/{userId}/saved/{document} and users/{userId}/applications/{document} only when request.auth.uid == userId.";
+    n.hidden=false;
+  } else { n.hidden=true; }
+}
+
+/* ---------- rendering ---------- */
+function updateCounts(){
+  var sc=$("savedCount"), ac=$("appCount"), sc2=$("savedCount2"), ac2=$("appCount2");
+  if(sc) sc.textContent=savedIds.size;
+  if(ac) ac.textContent=appMap.size;
+  if(sc2) sc2.textContent=savedIds.size;
+  if(ac2) ac2.textContent=appMap.size;
+  var c=$("authCounts"); if(c) c.hidden = !currentUser;
+}
+function renderMySpace(){
+  updateCounts();
+  var prompt=$("mySpaceLoginPrompt"), content=$("mySpaceContent");
+  if(prompt) prompt.hidden = !!currentUser;
+  if(content) content.hidden = !currentUser;
+  if(!currentUser) return;
+  noteCloud();
+  var sl=$("savedList");
+  if(sl){
+    if(!savedIds.size){ sl.innerHTML='<p style="color:var(--ink2)">Nothing saved yet — tap &ldquo;Save&rdquo; on any scholarship card.</p>'; }
+    else{
+      sl.innerHTML = Array.from(savedIds).map(function(id){
+        var s=byId(id); if(!s) return "";
+        return '<div class="my-item"><h4>'+esc(s.name)+'</h4><p>'+esc(s.country)+' &middot; '+esc(s.levelLabel)+' &middot; '+esc(s.deadlineLabel)+'</p><div class="row"><button class="tool-btn" data-open="'+s.id+'" type="button">Full details</button><button class="tool-btn" data-track="'+s.id+'" type="button">Track application</button><button class="tool-btn" data-unsave="'+s.id+'" type="button">Remove</button></div></div>';
+      }).join("");
+    }
+  }
+  var al=$("appList");
+  if(al){
+    if(!appMap.size){ al.innerHTML='<p style="color:var(--ink2)">Nothing tracked yet — tap &ldquo;Track application&rdquo; on any scholarship card.</p>'; }
+    else{
+      al.innerHTML = Array.from(appMap.entries()).map(function(pair){
+        var id=pair[0], v=pair[1], s=byId(id);
+        var name = s ? s.name : id;
+        return '<div class="my-item"><h4>'+esc(name)+'</h4><p>Status: <strong>'+esc(v.statusLabel)+'</strong>'+(v.appliedDate ? ' &middot; Applied: '+esc(v.appliedDate) : '')+'</p>'+(v.notes ? '<p>Notes: '+esc(v.notes)+'</p>' : '')+'<div class="row"><button class="tool-btn" data-track="'+id+'" type="button">Edit tracking</button><button class="tool-btn" data-open="'+id+'" type="button">Full details</button></div></div>';
+      }).join("");
+    }
+  }
+}
+window.__refreshAuthButtons = function(){
+  /* Card buttons are re-rendered by the classic render(); their labels come
+     from window.__savedIds / __appMap, so just re-render My Space + counts. */
+  renderMySpace();
+};
+
+/* ---------- save / track ---------- */
+async function toggleSave(id){
+  if(!currentUser){ window.__openAuth(); showError("Please log in first to save scholarships."); return; }
+  var s=byId(id); if(!s) return;
+  if(savedIds.has(id)){
+    savedIds.delete(id); saveLocal(currentUser.uid);
+    if(db){ try{ await deleteDoc(doc(db,"users",currentUser.uid,"saved",id)); }catch(e){ cloudFailed=true; } }
+  } else {
+    savedIds.add(id); saveLocal(currentUser.uid);
+    if(db){ try{ await setDoc(doc(db,"users",currentUser.uid,"saved",id), {id:id, name:s.name, savedAt: serverTimestamp()}); }catch(e){ cloudFailed=true; } }
+  }
+  renderMySpace();
+  if(window.render) window.render();
+}
+async function saveApplication(id, data){
+  if(!currentUser) return false;
+  appMap.set(id, {status:data.status, statusLabel:STATUS_LABELS[data.status]||data.status, appliedDate:data.appliedDate||"", notes:data.notes||""});
+  saveLocal(currentUser.uid);
+  if(db){ try{ await setDoc(doc(db,"users",currentUser.uid,"applications",id), {id:id, name:(byId(id)||{}).name||id, status:data.status, appliedDate:data.appliedDate||"", notes:data.notes||"", updatedAt: serverTimestamp()}); }catch(e){ cloudFailed=true; } }
+  renderMySpace();
+  if(window.render) window.render();
+  return true;
+}
+async function removeApplication(id){
+  if(!currentUser) return;
+  appMap.delete(id); saveLocal(currentUser.uid);
+  if(db){ try{ await deleteDoc(doc(db,"users",currentUser.uid,"applications",id)); }catch(e){ cloudFailed=true; } }
+  renderMySpace();
+  if(window.render) window.render();
+}
+
+var trackId = null;
+function openTrack(id){
+  var s=byId(id); if(!s) return;
+  if(!currentUser){ window.__openAuth(); showError("Please log in first to track applications."); return; }
+  trackId=id;
+  var cur=appMap.get(id) || {status:"interested", appliedDate:"", notes:""};
+  var t=$("trackTitle"); if(t) t.textContent="Track application — "+s.name;
+  var sub=$("trackSub"); if(sub) sub.textContent=s.country+" · "+s.levelLabel+" · "+s.deadlineLabel;
+  var st=$("trackStatus"); if(st) st.value=cur.status||"interested";
+  var dt=$("trackDate"); if(dt) dt.value=cur.appliedDate||"";
+  var nt=$("trackNotes"); if(nt) nt.value=cur.notes||"";
+  var er=$("trackError"); if(er) er.hidden=true;
+  var o=$("trackOverlay"); if(o) o.classList.add("open");
+}
+window.__openTrack = openTrack;
+
+/* ---------- auth state ---------- */
+async function onSignedIn(user){
+  currentUser=user; window.__currentUser=user;
+  var info=$("userInfo"), lb=$("loginBtn"), nm=$("userName"), load=$("authLoading");
+  if(load) load.hidden=true;
+  if(info) info.hidden=false;
+  if(lb) lb.hidden=true;
+  if(nm) nm.textContent = user.displayName || user.email || "Signed in";
+  loadLocal(user.uid);
+  renderMySpace();
+  await loadFromFirestore(user.uid);
+  renderMySpace();
+  if(window.render) window.render();
+  if(window.__closeAuth) window.__closeAuth();
+}
+function onSignedOut(){
+  currentUser=null; window.__currentUser=null;
+  savedIds=new Set(); appMap=new Map();
+  window.__savedIds=savedIds; window.__appMap=appMap;
+  var info=$("userInfo"), lb=$("loginBtn");
+  if(info) info.hidden=true;
+  if(lb) lb.hidden=false;
+  renderMySpace();
+  if(window.render) window.render();
+}
+
+/* ---------- wire up ---------- */
+try{
+  var app = initializeApp(FIREBASE_CONFIG);
+  auth = getAuth(app);
+  db = getFirestore(app);
+  window.__firebaseReady = true;
+  var load=$("authLoading"); if(load) load.hidden=true;
+}catch(e){
+  window.__firebaseReady = false;
+  showError("Login could not load — check your internet connection and try again. The scholarship list still works without logging in.");
+}
+if(auth){
+  var gb=$("googleBtn");
+  if(gb) gb.addEventListener("click", async function(){
+    hideError();
+    try{ await signInWithPopup(auth, new GoogleAuthProvider()); }
+    catch(e){ showError(plainAuthError(e)); }
+  });
+  var si=$("emailSignInBtn");
+  if(si) si.addEventListener("click", async function(){
+    hideError();
+    var email=($("authEmail")||{}).value||"", pw=($("authPassword")||{}).value||"";
+    if(!email || !pw){ showError("Please enter your email and password."); return; }
+    try{ await signInWithEmailAndPassword(auth, email.trim(), pw); }
+    catch(e){ showError(plainAuthError(e)); }
+  });
+  var su=$("emailSignUpBtn");
+  if(su) su.addEventListener("click", async function(){
+    hideError();
+    var email=($("authEmail")||{}).value||"", pw=($("authPassword")||{}).value||"";
+    if(!email || !pw){ showError("Please enter your email and a password."); return; }
+    if(pw.length<6){ showError("Choose a password with at least 6 characters."); return; }
+    try{ await createUserWithEmailAndPassword(auth, email.trim(), pw); }
+    catch(e){ showError(plainAuthError(e)); }
+  });
+  var so=$("signOutBtn");
+  if(so) so.addEventListener("click", async function(){ try{ await signOut(auth); }catch(e){} });
+  onAuthStateChanged(auth, function(user){ if(user) onSignedIn(user); else onSignedOut(); });
+}
+
+/* Save / Track / Remove clicks (delegated, so re-rendered cards keep working). */
+document.addEventListener("click", function(e){
+  var t=e.target && e.target.closest ? e.target.closest("[data-save],[data-track],[data-unsave]") : null;
+  if(!t) return;
+  if(t.hasAttribute("data-save")){ e.preventDefault(); toggleSave(t.getAttribute("data-save")); return; }
+  if(t.hasAttribute("data-track")){ e.preventDefault(); openTrack(t.getAttribute("data-track")); return; }
+  if(t.hasAttribute("data-unsave")){ e.preventDefault(); toggleSave(t.getAttribute("data-unsave")); return; }
+});
+var tsb=$("trackSaveBtn");
+if(tsb) tsb.addEventListener("click", async function(){
+  if(!trackId) return;
+  var er=$("trackError"); if(er) er.hidden=true;
+  var ok = await saveApplication(trackId, {status:($("trackStatus")||{}).value||"interested", appliedDate:($("trackDate")||{}).value||"", notes:($("trackNotes")||{}).value||""});
+  if(ok){ var o=$("trackOverlay"); if(o) o.classList.remove("open"); }
+  else if(er){ er.textContent="Please log in first to track applications."; er.hidden=false; }
+});
+var trb=$("trackRemoveBtn");
+if(trb) trb.addEventListener("click", async function(){
+  if(!trackId) return;
+  await removeApplication(trackId);
+  var o=$("trackOverlay"); if(o) o.classList.remove("open");
+});
+
+/* Initial state: signed out, with any local fallback loaded for display after login. */
+loadLocal(null);
+renderMySpace();
 </script>
 </body>
 </html>
