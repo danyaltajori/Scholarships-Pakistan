@@ -230,6 +230,14 @@
   .auth-note{font-size:.85rem;color:var(--ink2);margin-top:14px}
   .auth-loading{font-size:.9rem;color:var(--ink2)}
 </style>
+<!-- Google tag (gtag.js) - Google Analytics 4, Measurement ID G-NXBPN2SKX5 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NXBPN2SKX5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-NXBPN2SKX5');
+</script>
 </head>
 <body>
 
@@ -1261,6 +1269,8 @@ window.__refreshAuthButtons = function(){
   renderMySpace();
 };
 
+function gaEvent(name, params){ try{ if(typeof window.gtag==="function"){ window.gtag("event", name, params||{}); } }catch(e){} }
+
 /* ---------- save / track ---------- */
 async function toggleSave(id){
   if(!currentUser){ window.__openAuth(); showError("Please log in first to save scholarships."); return; }
@@ -1271,6 +1281,7 @@ async function toggleSave(id){
   } else {
     savedIds.add(id); saveLocal(currentUser.uid);
     if(db){ try{ await setDoc(doc(db,"users",currentUser.uid,"saved",id), {id:id, name:s.name, savedAt: serverTimestamp()}); }catch(e){ cloudFailed=true; } }
+    gaEvent("save_scholarship", {scholarship_id:id, scholarship_name:s.name});
   }
   renderMySpace();
   if(window.render) window.render();
@@ -1280,6 +1291,7 @@ async function saveApplication(id, data){
   appMap.set(id, {status:data.status, statusLabel:STATUS_LABELS[data.status]||data.status, appliedDate:data.appliedDate||"", notes:data.notes||""});
   saveLocal(currentUser.uid);
   if(db){ try{ await setDoc(doc(db,"users",currentUser.uid,"applications",id), {id:id, name:(byId(id)||{}).name||id, status:data.status, appliedDate:data.appliedDate||"", notes:data.notes||"", updatedAt: serverTimestamp()}); }catch(e){ cloudFailed=true; } }
+  gaEvent("track_application", {scholarship_id:id, status:data.status});
   renderMySpace();
   if(window.render) window.render();
   return true;
