@@ -127,6 +127,27 @@
   .match-list{display:flex;flex-wrap:wrap;gap:8px}
   .match-list button{border:1.5px solid var(--green2);background:var(--ok-bg);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:.88rem;font-weight:600;cursor:pointer}
   .checker-note{font-size:.88rem;color:var(--ink2);margin-top:10px}
+  .checker-assump{font-size:.85rem;color:var(--ink2);margin:0 0 12px}
+  .checker-assump b{color:var(--ink)}
+  .tier-group{margin-top:16px}
+  .tier-group>h4{margin:0 0 8px;font-size:1rem}
+  .tier-group>h4 .tier-pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:800;vertical-align:middle}
+  .tier-eligible .tier-pill{background:var(--ok-bg);color:var(--ok)}
+  .tier-possibly .tier-pill{background:var(--gold-bg);color:var(--amber)}
+  .tier-not .tier-pill{background:#fbe9e7;color:var(--red)}
+  .tier-upcoming .tier-pill{background:var(--gold-bg);color:var(--amber)}
+  .tier-closed .tier-pill{background:#eee;color:var(--ink2)}
+  .tier-card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+  .tier-card h5{margin:0 0 2px;font-size:1rem}
+  .tier-card .tier-sub{font-size:.85rem;color:var(--ink2);margin:0 0 8px}
+  .tier-card ul{margin:0;padding-left:18px;font-size:.88rem}
+  .tier-card li{margin:3px 0}
+  .tier-card li b.req{color:var(--green2)}
+  .tier-card li b.pref{color:var(--amber)}
+  .tier-card li b.chk{color:var(--ink2)}
+  .tier-card .tier-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .tier-card .tier-tools .tool-btn{flex:0 1 auto}
+  .checker-disclaimer{font-size:.85rem;color:var(--ink2);margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
 
   /* calendar */
   .cal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -443,9 +464,10 @@
   </section>
 
   <section id="checker">
-    <div class="sec-head"><h2>Which ones can <em>you</em> apply for?</h2><p>Answer four questions and see the programmes that fit your profile — including the Pakistan-based financial scholarships. This is a guide based on each programme’s published rules — always confirm on the official page before applying.</p></div>
+    <div class="sec-head"><h2>Which ones can <em>you</em> apply for?</h2><p>Answer the questions and see, for every programme, whether you look Eligible, Possibly Eligible or Not Eligible — with the reason for each result. This is guidance based on each programme’s published rules — always confirm on the official page before applying.</p></div>
     <div class="sec-rule"></div>
     <div class="checker">
+      <p class="checker-assump"><b>Assumed: you are a Pakistani national.</b> Every programme on this site is listed for Pakistani students, so nationality is not asked again — it is already taken into account.</p>
       <div class="fields">
         <label>I want to study
           <select id="cLevel">
@@ -453,6 +475,62 @@
             <option value="master" selected>Master’s degree</option>
             <option value="phd">PhD</option>
             <option value="postdoc">Postdoc / research stay</option>
+          </select>
+        </label>
+        <label>My academic discipline
+          <select id="cDiscipline">
+            <option value="any" selected>Any / not sure yet</option>
+            <option value="engineering">Engineering &amp; Technology</option>
+            <option value="cs">Computer Science / IT</option>
+            <option value="science">Natural Sciences</option>
+            <option value="medicine">Medicine &amp; Health Sciences</option>
+            <option value="agriculture">Agriculture</option>
+            <option value="social">Social Sciences</option>
+            <option value="business">Business &amp; Economics</option>
+            <option value="law">Law</option>
+            <option value="arts">Arts &amp; Humanities</option>
+            <option value="education">Education</option>
+          </select>
+        </label>
+        <label>My age (years)
+          <input id="cAge" type="number" min="14" max="80" inputmode="numeric" placeholder="e.g. 22" style="font:inherit;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:9px;padding:9px 10px">
+        </label>
+        <label>My province
+          <select id="cProvince">
+            <option value="punjab" selected>Punjab</option>
+            <option value="sindh">Sindh</option>
+            <option value="kp">Khyber Pakhtunkhwa</option>
+            <option value="balochistan">Balochistan</option>
+            <option value="gb">Gilgit-Baltistan</option>
+            <option value="ajk">Azad Jammu &amp; Kashmir</option>
+            <option value="islamabad">Islamabad</option>
+            <option value="exfata">Ex-FATA / merged districts</option>
+          </select>
+        </label>
+        <label>My legal domicile
+          <select id="cDomicile">
+            <option value="punjab" selected>Punjab</option>
+            <option value="sindh">Sindh</option>
+            <option value="kp">Khyber Pakhtunkhwa</option>
+            <option value="balochistan">Balochistan</option>
+            <option value="gb">Gilgit-Baltistan</option>
+            <option value="ajk">Azad Jammu &amp; Kashmir</option>
+            <option value="islamabad">Islamabad</option>
+            <option value="exfata">Ex-FATA / merged districts</option>
+          </select>
+        </label>
+        <label>Do I need financial help?
+          <select id="cNeed">
+            <option value="yes" selected>Yes — I need financial help</option>
+            <option value="some">Some help would help</option>
+            <option value="no">No — I can afford the fees</option>
+          </select>
+        </label>
+        <label>Am I an orphan? (father passed away)
+          <select id="cOrphan">
+            <option value="no" selected>No</option>
+            <option value="yes">Yes</option>
+            <option value="unsure">Prefer not to say</option>
           </select>
         </label>
         <label>My last CGPA / marks
@@ -479,7 +557,7 @@
           </select>
         </label>
       </div>
-      <button class="go" id="cGo" type="button">Show my scholarships</button>
+      <button class="go" id="cGo" type="button">Check my eligibility</button>
       <div class="checker-results" id="cResults">
         <h3 id="cTitle"></h3>
         <div class="match-list" id="cList"></div>
@@ -1225,7 +1303,7 @@ function openSheet(id){
     +(s.directApply===false ? '<p style="font-size:.85rem;color:var(--ink2)"><strong>No direct online application:</strong> this scheme has no online application portal (or its portal is currently closed). Use the official page below and follow the steps under “How to apply”.</p>' : '')
     +'<a class="apply" href="'+s.url+'" target="_blank" rel="noopener">'+(s.directApply===false ? 'Go to the official programme page ↗' : 'Go to the official page ↗')+'</a>'
     +'<div class="card-tools" style="margin-top:16px"><button class="tool-btn'+((window.__savedIds && window.__savedIds.has(s.id)) ? ' saved' : '')+'" data-save="'+s.id+'" type="button">'+((window.__savedIds && window.__savedIds.has(s.id)) ? '&check; Saved' : '&star; Save')+'</button><button class="tool-btn'+((window.__appMap && window.__appMap.has(s.id)) ? ' tracking' : '')+'" data-track="'+s.id+'" type="button">'+((window.__appMap && window.__appMap.has(s.id)) ? '&check; Tracking: '+window.__appMap.get(s.id).statusLabel : 'Track application')+'</button></div>'
-    +'<p style="font-size:.85rem;color:var(--ink2);margin-top:14px">Details checked 6 December 2026. Programmes change terms between cycles — confirm stipend, deadline and eligibility on the official page before applying.</p>';
+    +'<p style="font-size:.85rem;color:var(--ink2);margin-top:14px">Details checked 6 December 2026. Programmes change terms between cycles — confirm stipend, deadline and eligibility on the official page before applying. Any eligibility result shown on this site is guidance only, based on the published criteria here — it does not guarantee eligibility or admission; the official provider decides.</p>';
   overlay.classList.add("open");
   document.getElementById("sheetClose").addEventListener("click",closeSheet);
   sheet.scrollTop=0;
@@ -1301,38 +1379,217 @@ document.querySelectorAll("[data-chip]").forEach(function(btn){
   });
 });
 
+
+/* ---- Stage 3: three-tier eligibility checker ----
+   CHECKER_RULES holds ONLY rules already stated in each programme's published
+   eligibility text on this page (age limits, domicile, other tests, nomination).
+   Nothing here invents a requirement. Where the published criteria do not state
+   a requirement, the checker treats it as not blocking and says so.
+   ageMax: {level: max age} — from the programme's own age rule.
+   ageMin: minimum age. domicile: allowed legal domiciles (values match the
+   cDomicile select). otherTest: a mandatory test/nomination the checker does
+   NOT verify (it cannot check GRE/HAT scores or a nomination) — it can only
+   ever make a programme "Possibly Eligible", never "Eligible", and says so.
+   disciplineNote: {disciplines: [...], note} — programmes whose published
+   criteria cover only selected / priority fields; a discipline outside the
+   list is a preference gap, never a block.
+   needBased: this award is for students who cannot afford study without it.
+   orphanOnly: only orphans may apply. orphanPref: orphans get priority. */
+var CHECKER_RULES = {
+  "commonwealth-shared": { needBased:true },
+  "gates-cambridge": {},
+  "csc-china": { otherTest:"HAT (MS/PhD) or USAT (BS) score of at least 50%" },
+  "stipendium": { ageMin:18, otherTest:"HAT/USAT score of at least 50% for HEC nomination" },
+  "erasmus": {},
+  "eiffel": { ageMax:{master:25, phd:30}, disciplineNote:{disciplines:["science","engineering","cs","business","law","social"], note:"Eiffel covers science & technology, economics, law, political science and more — check that your field is covered by the current call"} },
+  "turkiye": { ageMax:{bachelor:21, master:30, phd:35} },
+  "australia-awards": { ageMax:{master:45}, otherTest:"IELTS Academic 6.5 overall, no band below 6.0 (checked above as your English test)" },
+  "gks": { ageMax:{master:40, phd:40} },
+  "fulbright": { otherTest:"GRE General — minimum 145 in each section", disciplineNote:{disciplines:["engineering","cs","science","agriculture","social","business","law","arts","education"], note:"All disciplines except clinical medicine — check that your field is not clinical medicine"} },
+  "chevening": {},
+  "commonwealth-masters": { needBased:true, otherTest:"HEC nomination — you cannot apply to the CSC directly" },
+  "daad": { disciplineNote:{disciplines:["engineering","cs","science","agriculture","social","business","education"], note:"EPOS is for development-related courses — check that your course is on the EPOS / Helmut-Schmidt list"}, otherTest:"PhD grants: a German supervisor's written acceptance + research proposal" },
+  "mext": { otherTest:"MEXT has a birth-date cut-off by level and an Embassy written test + interview — check the current embassy call" },
+  "fulbright-scholar": {},
+  "hec-overseas": { disciplineNote:{disciplines:["engineering","cs","science","medicine","agriculture","social","business","law","arts","education"], note:"Admission must be at a top-200 university in one of HEC's 8 priority thematic areas — check your subject is a priority area"} },
+  "knowledge-corridor": { otherTest:"GRE approx. 300 or HAT approx. 60%, and confirmed admission to a QS top-100 US university", disciplineNote:{disciplines:["engineering","cs","science","medicine","agriculture","social","business","law","arts","education"], note:"Your subject must be a priority subject at a QS top-100 US university"} },
+  "hec-need": { needBased:true },
+  "ramzan-talent": { needBased:true, orphanPref:true },
+  "peef": { needBased:true, domicile:["punjab","kp"], domicileNote:"Punjab domicile for the main scheme; the current KP call needs a KP / merged-districts domicile" },
+  "hec-balochistan-fata": { ageMax:{bachelor:22}, domicile:["balochistan","exfata"], domicileNote:"Valid domicile / local certificate of Balochistan or erstwhile FATA (you and your father)", otherTest:"HEC/ETC aptitude test (Rs 2,000 test fee)" },
+  "diya-pakistan": { needBased:true },
+  "papa-jani": { needBased:true, orphanOnly:true, orphanPref:true },
+  "bait-ul-mal": { needBased:true },
+  "alkhidmat": { needBased:true, orphanPref:true },
+  "benazir-undergrad": { needBased:true },
+  "honhaar": { domicile:["punjab"], domicileNote:"Punjab domicile only", disciplineNote:{disciplines:["engineering","cs","science","medicine","agriculture","social","business","law","arts","education"], note:"Only selected disciplines at selected institutions — check the current phase's discipline list"} }
+};
+var DOMICILE_LABELS = {punjab:"Punjab", sindh:"Sindh", kp:"Khyber Pakhtunkhwa", balochistan:"Balochistan", gb:"Gilgit-Baltistan", ajk:"Azad Jammu & Kashmir", islamabad:"Islamabad", exfata:"Ex-FATA / merged districts"};
+var CGPA_LABELS = {vlow:"below 2.5", low:"2.5 – 2.99", mid:"3.0 – 3.49", high:"3.5+"};
+var NEED_LABELS = {yes:"you need financial help", some:"some help would help you", no:"you can afford the fees"};
+
+/* Evaluate one programme for one profile. Returns {tier, reasons:[{kind, text}]}.
+   kind: "req" = mandatory requirement, "pref" = preference / soft gap,
+   "chk" = must be checked outside this checker (not verified here).
+   A programme is Eligible only when nothing blocks it AND nothing is left
+   unverified. Closed programmes are never evaluated here — they are listed
+   separately as "Closed — next cycle". */
+function evaluateEligibility(s, f){
+  var rules = CHECKER_RULES[s.id] || {};
+  var block = [], poss = [], ok = [];
+  /* Level is mandatory; programmes at other levels are not shown at all. */
+  ok.push({kind:"req", text:"Required: " + LEVEL_NAMES[f.level] + " level — this programme offers " + s.levelLabel + "."});
+  /* CGPA — mandatory, from the programme's published minimum. */
+  if(CGPA_ORDER[f.cgpa] < CGPA_ORDER[s.minCgpa]){
+    block.push({kind:"req", text:"Required: CGPA at least " + CGPA_LABELS[s.minCgpa] + " — your band is " + CGPA_LABELS[f.cgpa] + "."});
+  } else {
+    ok.push({kind:"req", text:"Required: CGPA at least " + CGPA_LABELS[s.minCgpa] + " — your band (" + CGPA_LABELS[f.cgpa] + ") meets it."});
+  }
+  /* Work experience — mandatory where the programme states a minimum. */
+  if(f.work < s.work){
+    block.push({kind:"req", text:"Required: " + s.work + "+ years of work experience after your degree — you have " + (f.work===0?"none yet":f.work+"+ years") + "."});
+  } else if(s.work > 0){
+    ok.push({kind:"req", text:"Required: " + s.work + "+ years of work experience — you meet it."});
+  }
+  /* English — mandatory where required; "varies" is never silently passed. */
+  if(s.ielts === "required"){
+    if(f.ielts === "none") block.push({kind:"req", text:"Required: a real IELTS / TOEFL score — you have no test yet."});
+    else if(f.ielts === "moi") block.push({kind:"req", text:"Required: a real IELTS / TOEFL score — an MOI / proficiency certificate is not enough for this programme."});
+    else ok.push({kind:"req", text:"Required: IELTS / TOEFL — you have a test score."});
+  } else if(s.ielts === "varies"){
+    poss.push({kind:"chk", text:"Check: the IELTS requirement varies by university / programme — the university may still require IELTS even though the scholarship itself does not."});
+  } else {
+    ok.push({kind:"req", text:"Required: no IELTS needed for this programme."});
+  }
+  /* Age — mandatory only where the programme publishes a limit. */
+  if(f.age !== null){
+    if(rules.ageMax && rules.ageMax[f.level] != null){
+      if(f.age > rules.ageMax[f.level]) block.push({kind:"req", text:"Required: age " + rules.ageMax[f.level] + " or under for " + LEVEL_NAMES[f.level] + " — you are " + f.age + "."});
+      else ok.push({kind:"req", text:"Required: age " + rules.ageMax[f.level] + " or under for " + LEVEL_NAMES[f.level] + " — you are " + f.age + "."});
+    }
+    if(rules.ageMin != null){
+      if(f.age < rules.ageMin) block.push({kind:"req", text:"Required: at least " + rules.ageMin + " years old — you are " + f.age + "."});
+      else ok.push({kind:"req", text:"Required: at least " + rules.ageMin + " years old — you are " + f.age + "."});
+    }
+  }
+  /* Domicile — mandatory only for domicile-restricted programmes. */
+  if(rules.domicile){
+    if(rules.domicile.indexOf(f.domicile) < 0){
+      block.push({kind:"req", text:"Required: " + (rules.domicileNote || ("domicile in " + rules.domicile.map(function(d){return DOMICILE_LABELS[d];}).join(" or "))) + " — your domicile is " + DOMICILE_LABELS[f.domicile] + "."});
+    } else {
+      ok.push({kind:"req", text:"Required: " + (rules.domicileNote || ("domicile in " + rules.domicile.map(function(d){return DOMICILE_LABELS[d];}).join(" or "))) + " — your domicile (" + DOMICILE_LABELS[f.domicile] + ") matches."});
+    }
+  }
+  /* Orphan-only / orphan priority — from the programme's published criteria. */
+  if(rules.orphanOnly){
+    if(f.orphan === "yes") ok.push({kind:"req", text:"Required: this programme is for orphan students only — you said you are an orphan."});
+    else if(f.orphan === "unsure") poss.push({kind:"chk", text:"Check: this programme is for orphan students only — you did not say whether you are an orphan, so this cannot be confirmed here."});
+    else block.push({kind:"req", text:"Required: this programme is for orphan students only — you said you are not an orphan."});
+  } else if(rules.orphanPref && f.orphan === "yes"){
+    poss.push({kind:"pref", text:"Preference: orphans are given priority for this programme — you said you are an orphan, which helps your case."});
+  }
+  /* Financial need — a preference gap for need-based awards, never invented. */
+  if(rules.needBased){
+    if(f.need === "no") poss.push({kind:"pref", text:"Preference: this award is for students who cannot afford study without it — " + NEED_LABELS[f.need] + "."});
+    else ok.push({kind:"req", text:"Required: demonstrated financial need — " + NEED_LABELS[f.need] + " (the provider will still ask for proof)."});
+  }
+  /* Discipline — preference only, where the programme covers selected / priority fields. */
+  if(rules.disciplineNote && f.discipline !== "any"){
+    if(rules.disciplineNote.disciplines.indexOf(f.discipline) < 0){
+      poss.push({kind:"pref", text:"Preference: " + rules.disciplineNote.note + "."});
+    } else {
+      ok.push({kind:"pref", text:"Preference: your discipline is within the fields this programme covers."});
+    }
+  } else if(rules.disciplineNote){
+    poss.push({kind:"pref", text:"Preference: " + rules.disciplineNote.note + " — you did not pick a discipline, so check your field against the current list."});
+  }
+  /* Other mandatory tests / nominations the checker cannot verify. */
+  if(rules.otherTest){
+    poss.push({kind:"chk", text:"Required — not checked here: " + rules.otherTest + "."});
+  }
+  var tier = block.length ? "not" : (poss.length ? "possibly" : "eligible");
+  var reasons = block.concat(poss);
+  if(tier === "eligible") reasons = ok;
+  if(tier === "possibly") reasons = poss.concat(ok.filter(function(r){ return r.kind === "req"; }).slice(0, 2));
+  return {tier:tier, reasons:reasons};
+}
+function reasonHTML(r){
+  var cls = r.kind === "req" ? "req" : (r.kind === "pref" ? "pref" : "chk");
+  var tag = r.kind === "req" ? "Required" : (r.kind === "pref" ? "Preference" : "Check");
+  return '<li><b class="' + cls + '">' + tag + ':</b> ' + r.text.replace(/^Required: /, "").replace(/^Preference: /, "").replace(/^Check: /, "") + '</li>';
+}
 /* eligibility checker */
 document.getElementById("cGo").addEventListener("click",function(){
-  var level=document.getElementById("cLevel").value;
-  var cgpa=document.getElementById("cCgpa").value;
-  var work=parseInt(document.getElementById("cWork").value,10);
-  var ielts=document.getElementById("cIelts").value;
-  var fits=[], blocked=[];
-  SCHOLARSHIPS.forEach(function(s){
-    if(s.levels.indexOf(level)<0) return;
-    var reasons=[];
-    if(CGPA_ORDER[cgpa] < CGPA_ORDER[s.minCgpa]) reasons.push("needs a stronger CGPA");
-    if(work < s.work) reasons.push("needs "+s.work+"+ years of work experience");
-    if(ielts==="none" && s.ielts==="required") reasons.push("IELTS is compulsory");
-    if(ielts==="moi" && s.ielts==="required") reasons.push("you’ll need a real IELTS score");
-    if(reasons.length===0) fits.push(s); else blocked.push({s:s,reasons:reasons});
+  var ageRaw = (document.getElementById("cAge").value || "").trim();
+  var age = ageRaw === "" ? null : parseInt(ageRaw, 10);
+  if(age !== null && (isNaN(age) || age < 14 || age > 80)) age = null;
+  var f = {
+    level: document.getElementById("cLevel").value,
+    cgpa: document.getElementById("cCgpa").value,
+    work: parseInt(document.getElementById("cWork").value, 10),
+    ielts: document.getElementById("cIelts").value,
+    discipline: document.getElementById("cDiscipline").value,
+    age: age,
+    province: document.getElementById("cProvince").value,
+    domicile: document.getElementById("cDomicile").value,
+    need: document.getElementById("cNeed").value,
+    orphan: document.getElementById("cOrphan").value
+  };
+  var eligible = [], possibly = [], notElig = [], upcoming = [], closed = [];
+  SCHOLARSHIPS.forEach(function(sch){
+    if(sch.levels.indexOf(f.level) < 0) return; /* wrong level: not shown at all */
+    var d = derivedStatus(sch);
+    if(d === "closed"){ closed.push({s:sch}); return; }
+    var r = evaluateEligibility(sch, f);
+    var item = {s:sch, r:r};
+    /* Upcoming programmes are shown as "prepare now" only when the profile
+       could actually apply when the window opens. A profile blocked by a
+       mandatory requirement (e.g. age) goes to Not Eligible instead, with
+       the blocking reason — it must not look like a future fit. */
+    if(d === "upcoming" && r.tier !== "not"){ upcoming.push(item); return; }
+    if(r.tier === "eligible") eligible.push(item);
+    else if(r.tier === "possibly") possibly.push(item);
+    else notElig.push(item);
   });
-  var box=document.getElementById("cResults"); box.style.display="block";
-  document.getElementById("cTitle").textContent = fits.length
-    ? "You fit "+fits.length+" programme"+(fits.length>1?"s":"")+" for "+LEVEL_NAMES[level]+" study:"
-    : "No exact fits for that combination — see the closest options below.";
-  var list=document.getElementById("cList");
-  var show = fits.length? fits : blocked.slice(0,4).map(function(b){return b.s;});
-  list.innerHTML=show.map(function(s){ return '<button data-open="'+s.id+'" type="button">'+s.name+' — '+s.country+'</button>'; }).join("");
-  var note="";
-  if(blocked.length && fits.length){
-    note="Not yet: "+blocked.slice(0,3).map(function(b){ return b.s.name+" ("+b.reasons.join(", ")+")"; }).join(" · ")+". Fix the gap and they open up next cycle.";
-  } else if(!fits.length && blocked.length){
-    note="Closest matches shown above. Main gaps: "+blocked[0].reasons.join(", ")+" for "+blocked[0].s.name+". A year of work experience or an IELTS test changes this list a lot.";
-  } else {
-    note="Strong profile. Prioritise the ones marked “Open now” in the directory, and start HEC attestation this week.";
+  function tierCard(item, showTools){
+    var sch = item.s, r = item.r;
+    var tools = "";
+    if(showTools){
+      var saved = window.__savedIds && window.__savedIds.has(sch.id);
+      var tracking = window.__appMap && window.__appMap.has(sch.id);
+      tools = '<div class="tier-tools"><button class="tool-btn' + (saved ? ' saved' : '') + '" data-save="' + sch.id + '" type="button">' + (saved ? '&check; Saved' : '&star; Save') + '</button>'
+        + '<button class="tool-btn' + (tracking ? ' tracking' : '') + '" data-track="' + sch.id + '" type="button">' + (tracking ? '&check; Tracking: ' + window.__appMap.get(sch.id).statusLabel : 'Track application') + '</button>'
+        + '<button class="btn ghost" data-open="' + sch.id + '" type="button" style="flex:0 1 auto">Full details</button></div>';
+    }
+    return '<div class="tier-card"><h5>' + sch.name + '</h5>'
+      + '<p class="tier-sub">' + sch.country + ' · ' + sch.levelLabel + ' · ' + fundingTypeLabel(sch) + ' · ' + sch.deadlineLabel + '</p>'
+      + '<ul>' + r.reasons.map(reasonHTML).join("") + '</ul>' + tools + '</div>';
   }
-  document.getElementById("cNote").textContent=note;
+  function groupHTML(cls, pill, title, items, showTools){
+    if(!items.length) return "";
+    return '<div class="tier-group ' + cls + '"><h4><span class="tier-pill">' + pill + '</span> ' + title + ' (' + items.length + ')</h4>'
+      + items.map(function(it){ return tierCard(it, showTools); }).join("") + '</div>';
+  }
+  var box = document.getElementById("cResults"); box.style.display = "block";
+  var total = eligible.length + possibly.length + notElig.length + upcoming.length;
+  document.getElementById("cTitle").textContent = "Your results for " + LEVEL_NAMES[f.level] + " study — " + total + " programme" + (total === 1 ? "" : "s") + " at your level";
+  var html = "";
+  html += groupHTML("tier-eligible", "Eligible", "Eligible — you can apply now", eligible, true);
+  html += groupHTML("tier-possibly", "Possibly Eligible", "Possibly Eligible — check the gaps below first", possibly, true);
+  html += groupHTML("tier-upcoming", "Opening soon", "Opening soon — prepare now (not open yet)", upcoming.map(function(it){ return {s:it.s, r:it.r}; }), true);
+  html += groupHTML("tier-not", "Not Eligible", "Not Eligible for this cycle", notElig, false);
+  if(closed.length){
+    html += '<div class="tier-group tier-closed"><h4><span class="tier-pill">Closed — next cycle</span> Closed for this cycle (' + closed.length + ')</h4>'
+      + closed.map(function(it){
+          var sch = it.s;
+          var when = sch.deadlineKind === "expected" ? "Next cycle expected around " + fmtDate(sch.deadline) : (sch.deadlineKind === "varies" ? "Next cycle — date not announced yet" : sch.deadlineLabel);
+          return '<div class="tier-card"><h5>' + sch.name + '</h5><p class="tier-sub">' + sch.country + ' · ' + sch.levelLabel + ' · ' + when + '. These are shown only so you can prepare — do not apply now.</p></div>';
+        }).join("") + '</div>';
+  }
+  if(!total && !closed.length) html = '<p>No programmes at ' + LEVEL_NAMES[f.level] + ' level on this site.</p>';
+  document.getElementById("cList").innerHTML = html;
+  document.getElementById("cNote").innerHTML = '<strong>Guidance only — not a guarantee.</strong> These results are based on the published criteria shown on this site and the answers you gave. They do not guarantee eligibility or admission — the official provider decides, and criteria change between cycles. Always confirm on the official page before applying. Your answers (including age, province, domicile and financial need) are used only in this browser to produce these results — they are not sent to analytics or stored on the site.';
+  if(window.__gaEvent) window.__gaEvent("eligibility_check", {level:f.level, eligible_count:eligible.length, possibly_count:possibly.length, not_eligible_count:notElig.length});
   bindCards();
   box.scrollIntoView({behavior:"smooth",block:"nearest"});
 });
@@ -1507,6 +1764,7 @@ window.__refreshAuthButtons = function(){
 };
 
 function gaEvent(name, params){ try{ if(typeof window.gtag==="function"){ window.gtag("event", name, params||{}); } }catch(e){} }
+window.__gaEvent = gaEvent; /* classic scripts (checker) can log aggregate counts only — never personal answers */
 
 /* ---------- save / track ---------- */
 async function toggleSave(id){
