@@ -237,6 +237,30 @@
     .ctable td:first-child{font-size:1.02rem}
   }
 
+  /* dashboard (Stage 4) — same palette, existing responsive patterns */
+  .dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+  .dash-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .dash-card h4{margin:0 0 6px;font-size:1.05rem}
+  .dash-card p{margin:4px 0;font-size:.9rem;color:var(--ink2)}
+  .dash-card .fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .dash-card label{font-size:.82rem;font-weight:700;color:var(--ink2);display:flex;flex-direction:column;gap:6px}
+  .dash-card select,.dash-card input{font:inherit;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:9px;padding:9px 10px}
+  .progress{height:10px;background:var(--surface2);border-radius:999px;overflow:hidden;margin:8px 0}
+  .progress i{display:block;height:100%;background:var(--green)}
+  .notif{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:10px 14px;margin-bottom:8px}
+  .notif.hot{border-left-color:var(--red)}
+  .notif p{margin:2px 0;font-size:.88rem;color:var(--ink2)}
+  .notif .tool-btn{flex:none;padding:6px 12px;margin-top:6px}
+  .checklist label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line);font-weight:400;cursor:pointer}
+  .checklist label:last-child{border-bottom:0}
+  .checklist input{width:18px;height:18px;min-height:18px;margin-top:2px;flex:none}
+  .checklist label.done span span{color:var(--ink2)}
+  .checklist label.done b{text-decoration:line-through;color:var(--ink2)}
+  .rec-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .rec-item h4{margin:0 0 4px;font-size:1.05rem}
+  .rec-item p{margin:2px 0;font-size:.9rem;color:var(--ink2)}
+  @media(max-width:640px){.dash-grid{grid-template-columns:1fr}.dash-card .fields{grid-template-columns:1fr}}
+
   /* login / save / track */
   .auth-area{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
   .auth-btn{background:#f3efe2;color:var(--green);border:0;border-radius:8px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
@@ -351,6 +375,128 @@
     <div id="mySpaceLoginPrompt" class="my-prompt">Please <button class="auth-btn" id="loginBtn2" type="button" style="background:var(--green);color:#fff">log in / sign up</button> to see your saved scholarships and applications.</div>
     <div id="mySpaceContent" hidden>
       <p id="cloudNote" class="cloud-note" hidden></p>
+      <div class="dash-grid">
+        <div class="dash-card">
+          <h4>My profile</h4>
+          <p>Your academic profile. It is stored under your own account (or on this device if cloud saving is unavailable) and it pre-fills the eligibility checker. It is never sent to analytics.</p>
+          <div class="fields">
+            <label>I want to study
+              <select id="pLevel">
+                <option value="bachelor">Bachelor&rsquo;s degree</option>
+                <option value="master" selected>Master&rsquo;s degree</option>
+                <option value="phd">PhD</option>
+                <option value="postdoc">Postdoc / research stay</option>
+              </select>
+            </label>
+            <label>My academic discipline
+              <select id="pDiscipline">
+                <option value="any" selected>Any / not sure yet</option>
+                <option value="engineering">Engineering &amp; Technology</option>
+                <option value="cs">Computer Science / IT</option>
+                <option value="science">Natural Sciences</option>
+                <option value="medicine">Medicine &amp; Health Sciences</option>
+                <option value="agriculture">Agriculture</option>
+                <option value="social">Social Sciences</option>
+                <option value="business">Business &amp; Economics</option>
+                <option value="law">Law</option>
+                <option value="arts">Arts &amp; Humanities</option>
+                <option value="education">Education</option>
+              </select>
+            </label>
+            <label>My age (years)
+              <input id="pAge" type="number" min="14" max="80" inputmode="numeric" placeholder="e.g. 22">
+            </label>
+            <label>My province
+              <select id="pProvince">
+                <option value="punjab" selected>Punjab</option>
+                <option value="sindh">Sindh</option>
+                <option value="kp">Khyber Pakhtunkhwa</option>
+                <option value="balochistan">Balochistan</option>
+                <option value="gb">Gilgit-Baltistan</option>
+                <option value="ajk">Azad Jammu &amp; Kashmir</option>
+                <option value="islamabad">Islamabad</option>
+                <option value="exfata">Ex-FATA / merged districts</option>
+              </select>
+            </label>
+            <label>My legal domicile
+              <select id="pDomicile">
+                <option value="punjab" selected>Punjab</option>
+                <option value="sindh">Sindh</option>
+                <option value="kp">Khyber Pakhtunkhwa</option>
+                <option value="balochistan">Balochistan</option>
+                <option value="gb">Gilgit-Baltistan</option>
+                <option value="ajk">Azad Jammu &amp; Kashmir</option>
+                <option value="islamabad">Islamabad</option>
+                <option value="exfata">Ex-FATA / merged districts</option>
+              </select>
+            </label>
+            <label>Do I need financial help?
+              <select id="pNeed">
+                <option value="yes" selected>Yes &mdash; I need financial help</option>
+                <option value="some">Some help would help</option>
+                <option value="no">No &mdash; I can afford the fees</option>
+              </select>
+            </label>
+            <label>Am I an orphan? (father passed away)
+              <select id="pOrphan">
+                <option value="no" selected>No</option>
+                <option value="yes">Yes</option>
+                <option value="unsure">Prefer not to say</option>
+              </select>
+            </label>
+            <label>My last CGPA / marks
+              <select id="pCgpa">
+                <option value="high">3.5+ / first division</option>
+                <option value="mid" selected>3.0 &ndash; 3.49</option>
+                <option value="low">2.5 &ndash; 2.99</option>
+                <option value="vlow">Below 2.5</option>
+              </select>
+            </label>
+            <label>Work experience after my degree
+              <select id="pWork">
+                <option value="0">None yet / student</option>
+                <option value="1">Under 2 years</option>
+                <option value="2" selected>2 years or more</option>
+                <option value="5">5 years or more</option>
+              </select>
+            </label>
+            <label>English test
+              <select id="pIelts">
+                <option value="yes">I have IELTS / TOEFL</option>
+                <option value="moi" selected>I only have an English Proficiency / MOI certificate</option>
+                <option value="none">No test, no certificate yet</option>
+              </select>
+            </label>
+          </div>
+          <div class="auth-row">
+            <button class="btn primary" id="saveProfileBtn" type="button">Save my profile</button>
+            <button class="btn ghost" id="useProfileBtn" type="button">Use profile in checker</button>
+          </div>
+          <p id="profileSavedMsg" style="color:var(--ok);font-weight:700" hidden>Profile saved.</p>
+        </div>
+        <div class="dash-card">
+          <h4>Application progress</h4>
+          <div id="progressSummary"><p>No applications tracked yet &mdash; tap &ldquo;Track application&rdquo; on any scholarship card.</p></div>
+          <h4 style="margin-top:18px">My upcoming deadlines</h4>
+          <p>Deadlines for your saved, tracked and recommended programmes only, soonest first (Asia/Karachi).</p>
+          <div id="upcomingList"><p>No upcoming deadlines yet &mdash; save a scholarship or get recommendations.</p></div>
+        </div>
+        <div class="dash-card">
+          <h4>Notifications &mdash; deadline reminders</h4>
+          <p>Checked every time you visit this site: reminders at <strong>30, 15, 7 and 3 days</strong> before a deadline, for your saved, tracked and recommended programmes. A reminder is shown once per programme per threshold &mdash; dismiss it and it will not come back for that threshold.</p>
+          <div id="notifList"><p>No reminders right now.</p></div>
+          <button class="tool-btn" id="markAllNotifBtn" type="button">Mark all as read</button>
+        </div>
+        <div class="dash-card">
+          <h4>My document checklist (<span id="docCount">0/9</span>)</h4>
+          <p>Tick each document off as you prepare it. Your ticks are saved under your account (or on this device).</p>
+          <div id="docChecklist" class="checklist"></div>
+        </div>
+      </div>
+      <h3>Recommended for me (<span id="recCount">0</span>)</h3>
+      <p style="color:var(--ink2)">Based on your saved profile &mdash; Eligible and Possibly Eligible only, closed programmes excluded. Guidance only, not a guarantee.</p>
+      <div class="auth-row" style="margin-bottom:10px"><button class="btn primary" id="runRecsBtn" type="button">Get my recommendations</button></div>
+      <div id="recList" class="my-list"><p style="color:var(--ink2)">Save your profile above, then tap &ldquo;Get my recommendations&rdquo;.</p></div>
       <h3>Saved scholarships (<span id="savedCount2">0</span>)</h3>
       <div id="savedList" class="my-list"><p style="color:var(--ink2)">Nothing saved yet — tap &ldquo;Save&rdquo; on any scholarship card.</p></div>
       <h3>My applications (<span id="appCount2">0</span>)</h3>
@@ -662,7 +808,7 @@
     <div class="policy">
       <h3>Privacy Policy</h3>
       <p><b>Last updated: 6 December 2026.</b></p>
-      <p><b>What we collect.</b> If you browse without logging in, we collect only anonymous usage information through Google Analytics — such as which pages were visited, the country and city of the visit, and the type of device and browser. Google Analytics uses cookies to do this. If you log in, we also store the email address and name from your Google account or the email address you sign up with, plus the scholarships you save and the applications you track. That saved information is stored under your own account (Firebase Authentication and Firestore) and is visible only to you when you are signed in.</p>
+      <p><b>What we collect.</b> If you browse without logging in, we collect only anonymous usage information through Google Analytics — such as which pages were visited, the country and city of the visit, and the type of device and browser. Google Analytics uses cookies to do this. If you log in, we also store the email address and name from your Google account or the email address you sign up with, plus the scholarships you save and the applications you track. If you fill in your student profile, tick your document checklist, dismiss a deadline reminder or report incorrect information, that information is also stored under your own account (or on this device if cloud saving is unavailable) and is visible only to you when you are signed in. Your profile answers, checklist ticks, notes and reports are never sent to Google Analytics.</p>
       <p><b>Advertising.</b> In future, this site may show ads served by Google AdSense. Google and its partners may use cookies to show ads based on your visits to this site and other sites. You can opt out of personalised advertising at <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">google.com/settings/ads</a>. No advertising code is shown on this page until an ad account is approved and added.</p>
       <p><b>What we do not do.</b> We do not sell your personal data. We do not share your saved scholarships or application notes with other users, sponsors or advertisers. We do not ask for your password, bank details, CNIC number or any payment information on this site.</p>
       <p><b>Contact.</b> If you have a question about your data or this policy, email <a href="mailto:danyaltajori@gmail.com">danyaltajori@gmail.com</a>.</p>
@@ -737,6 +883,30 @@
   </div>
 </div>
 
+<div class="overlay" id="reportOverlay" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+  <div class="sheet" id="reportSheet">
+    <button class="close" id="reportClose" type="button">&times; Close</button>
+    <h2 id="reportTitle">Report incorrect information</h2>
+    <p id="reportSub" style="color:var(--ink2)"></p>
+    <label class="auth-field">What is wrong?
+      <select id="reportField">
+        <option value="deadline">Deadline</option>
+        <option value="funding">Funding / stipend</option>
+        <option value="eligibility">Eligibility criteria</option>
+        <option value="apply-link">Apply / official link</option>
+        <option value="other">Something else</option>
+      </select>
+    </label>
+    <label class="auth-field">Details (what is wrong, and what should it say?)
+      <textarea id="reportMsg" rows="4" maxlength="500" placeholder="e.g. The deadline on the official page is 10 December, not 8 December."></textarea>
+    </label>
+    <div class="auth-row"><button class="btn primary" id="reportSubmitBtn" type="button">Send report</button><button class="btn ghost" id="reportCloseBtn" type="button">Cancel</button></div>
+    <p class="auth-error" id="reportError" role="alert" hidden></p>
+    <p id="reportDone" class="auth-note" hidden></p>
+    <p class="auth-note">Your report is saved under your account (or on this device if you are not logged in). There is no automatic backend for reports yet &mdash; to make sure the site owner sees it, you can also email it directly: <a id="reportMailto" href="mailto:danyaltajori@gmail.com">email danyaltajori@gmail.com</a>.</p>
+  </div>
+</div>
+
 <div class="overlay" id="trackOverlay" role="dialog" aria-modal="true" aria-labelledby="trackTitle">
   <div class="sheet" id="trackSheet">
     <button class="close" id="trackClose" type="button">&times; Close</button>
@@ -752,7 +922,7 @@
       </select>
     </label>
     <label class="auth-field">Applied date<input type="date" id="trackDate" /></label>
-    <label class="auth-field">Notes (private)<textarea id="trackNotes" rows="3" placeholder="e.g. Submitted on the HEC portal, waiting for the foreign portal."></textarea></label>
+    <label class="auth-field">Notes (private)<textarea id="trackNotes" rows="3" maxlength="500" placeholder="e.g. Submitted on the HEC portal, waiting for the foreign portal."></textarea></label>
     <div class="auth-row"><button class="btn primary" id="trackSaveBtn" type="button">Save tracking</button><button class="btn ghost" id="trackRemoveBtn" type="button">Remove</button></div>
     <p class="auth-error" id="trackError" role="alert" hidden></p>
   </div>
@@ -1178,6 +1348,10 @@ function renderStats(){
 }
 renderStats();
 
+/* Stage 4: guarded analytics helper for classic scripts. Never sends personal
+   data — only aggregate counts, ids and result counts. */
+function __ga(name, params){ try{ if(window.__gaEvent){ window.__gaEvent(name, params); } else if(typeof window.gtag==="function"){ window.gtag("event", name, params||{}); } }catch(e){} }
+
 var grid = document.getElementById("grid");
 function cardHTML(s){
   return '<article class="card">'
@@ -1196,7 +1370,7 @@ function cardHTML(s){
     + '<p style="font-size:.8rem;color:var(--ink2);margin:6px 0 0">Last verified: '+(s.lastVerified||"6 Dec 2026")+'</p>'
     + '<div class="card-tools"><button class="tool-btn'+((window.__savedIds && window.__savedIds.has(s.id)) ? ' saved' : '')+'" data-save="'+s.id+'" type="button">'+((window.__savedIds && window.__savedIds.has(s.id)) ? '&check; Saved' : '&star; Save')+'</button><button class="tool-btn'+((window.__appMap && window.__appMap.has(s.id)) ? ' tracking' : '')+'" data-track="'+s.id+'" type="button">'+((window.__appMap && window.__appMap.has(s.id)) ? '&check; Tracking: '+window.__appMap.get(s.id).statusLabel : 'Track application')+'</button></div>'
     + '<div class="actions"><button class="btn ghost" data-open="'+s.id+'" type="button">Full details</button>'
-    + '<a class="btn primary" href="'+s.url+'" target="_blank" rel="noopener">'+(s.directApply===false ? 'Official page ↗' : 'Apply / Official ↗')+'</a></div>'
+    + '<a class="btn primary" data-apply="'+s.id+'" href="'+s.url+'" target="_blank" rel="noopener">'+(s.directApply===false ? 'Official page ↗' : 'Apply / Official ↗')+'</a></div>'
     + '</article>';
 }
 
@@ -1281,6 +1455,7 @@ var overlay=document.getElementById("overlay"), sheet=document.getElementById("s
 function openSheet(id){
   var s=null; SCHOLARSHIPS.forEach(function(x){ if(x.id===id) s=x; });
   if(!s) return;
+  __ga("view_scholarship_detail", {scholarship_id:id});
   var cov=s.coverage.map(function(c){return "<li>"+c+"</li>";}).join("");
   var eli=s.eligibility.map(function(c){return "<li>"+c+"</li>";}).join("");
   sheet.innerHTML='<button class="close" id="sheetClose" type="button">✕ Close</button>'
@@ -1301,7 +1476,8 @@ function openSheet(id){
     +'<p><strong>Deadline:</strong> '+s.deadlineLabel+' <em style="font-size:.85rem">('+deadlineKindLabel(s)+')</em></p>'
     +'<p style="font-size:.85rem;color:var(--ink2)">Last verified: '+(s.lastVerified||"6 Dec 2026")+' — confirm the deadline and eligibility on the official page before applying.</p>'
     +(s.directApply===false ? '<p style="font-size:.85rem;color:var(--ink2)"><strong>No direct online application:</strong> this scheme has no online application portal (or its portal is currently closed). Use the official page below and follow the steps under “How to apply”.</p>' : '')
-    +'<a class="apply" href="'+s.url+'" target="_blank" rel="noopener">'+(s.directApply===false ? 'Go to the official programme page ↗' : 'Go to the official page ↗')+'</a>'
+    +'<a class="apply" data-apply="'+s.id+'" href="'+s.url+'" target="_blank" rel="noopener">'+(s.directApply===false ? 'Go to the official programme page ↗' : 'Go to the official page ↗')+'</a>'
+    +'<div style="margin-top:14px"><button class="tool-btn" data-report="'+s.id+'" type="button">Report incorrect information</button></div>'
     +'<div class="card-tools" style="margin-top:16px"><button class="tool-btn'+((window.__savedIds && window.__savedIds.has(s.id)) ? ' saved' : '')+'" data-save="'+s.id+'" type="button">'+((window.__savedIds && window.__savedIds.has(s.id)) ? '&check; Saved' : '&star; Save')+'</button><button class="tool-btn'+((window.__appMap && window.__appMap.has(s.id)) ? ' tracking' : '')+'" data-track="'+s.id+'" type="button">'+((window.__appMap && window.__appMap.has(s.id)) ? '&check; Tracking: '+window.__appMap.get(s.id).statusLabel : 'Track application')+'</button></div>'
     +'<p style="font-size:.85rem;color:var(--ink2);margin-top:14px">Details checked 6 December 2026. Programmes change terms between cycles — confirm stipend, deadline and eligibility on the official page before applying. Any eligibility result shown on this site is guidance only, based on the published criteria here — it does not guarantee eligibility or admission; the official provider decides.</p>';
   overlay.classList.add("open");
@@ -1322,6 +1498,17 @@ function bindCards(){
     if(b) openSheet(b.getAttribute("data-open"));
   });
 }
+
+/* Stage 4: official-apply-link clicks (id only, no personal data). */
+document.addEventListener("click", function(e){
+  var a = (e.target && e.target.closest) ? e.target.closest("[data-apply]") : null;
+  if(a) __ga("apply_link_click", {scholarship_id:a.getAttribute("data-apply")});
+});
+/* Stage 4: scholarship searches — result count only, never the query text. */
+document.getElementById("fSearch").addEventListener("change", function(){
+  var q = (this.value||"").trim();
+  if(q) __ga("scholarship_search", {result_count: document.querySelectorAll("#grid .card").length});
+});
 
 /* calendar */
 var calItems = SCHOLARSHIPS.filter(function(s){ var d=derivedStatus(s); return (d==="open"||d==="closing") && s.deadlineKind==="verified"; })
@@ -1355,6 +1542,7 @@ document.getElementById("heroSearch").addEventListener("submit",function(e){
   e.preventDefault();
   document.getElementById("fSearch").value=document.getElementById("heroQuery").value;
   render();
+  __ga("scholarship_search", {result_count: document.querySelectorAll("#grid .card").length});
   document.getElementById("directory").scrollIntoView({behavior:"smooth"});
 });
 document.querySelectorAll("[data-chip]").forEach(function(btn){
@@ -1594,6 +1782,302 @@ document.getElementById("cGo").addEventListener("click",function(){
   box.scrollIntoView({behavior:"smooth",block:"nearest"});
 });
 
+
+/* ---- Stage 4: student dashboard ----
+   Profile, recommendations, upcoming deadlines, notifications (30/15/7/3 days,
+   in-app only), interactive document checklist, application progress, and
+   Report Incorrect Information. All per-user state is stored under the
+   signed-in user's id (localStorage first; the Firebase module also tries
+   Firestore via window.__persistDashboard, best-effort — if Firestore rules
+   do not allow the new subcollections, local storage remains the record).
+   No personal data is sent to analytics from any of this code. */
+var DOC_CHECKLIST = [
+  {id:"cnic", title:"CNIC & passport", detail:"Passport valid 18+ months. No passport yet? Apply now — several portals ask for the number."},
+  {id:"degrees", title:"Degrees & transcripts — HEC attested", detail:"Matric and FSc via your BISE board / IBCC; degrees and transcripts via HEC. Keep colour scans of both sides."},
+  {id:"english", title:"English proficiency proof", detail:"IELTS/TOEFL where required, otherwise a Medium of Instruction (MOI) certificate from your university."},
+  {id:"cv", title:"CV in Europass or academic format", detail:"Education, work experience with dates and hours, publications, awards — Chevening counts work experience in hours (2,800 minimum)."},
+  {id:"sop", title:"Statement of purpose / study plan", detail:"Why this country, this course, this university — and what you will do for Pakistan afterwards."},
+  {id:"refs", title:"Two recommendation letters", detail:"From professors or employers who know your work. Give referees your CV and at least three weeks."},
+  {id:"proposal", title:"Research proposal (PhD & research routes)", detail:"2–5 pages: question, method, why it matters. DAAD and Fulbright Scholar applications stand or fall on this."},
+  {id:"pakdocs", title:"For Pakistan-based schemes: income & orphan documents", detail:"Income certificate / salary slip, latest electricity bill, bonafide certificate from your institute, and — for orphan-priority schemes — your father's death certificate and your mother's / guardian's CNIC."},
+  {id:"hat", title:"HAT / USAT score (HEC-nominated routes)", detail:"Minimum 50% for CSC China and Stipendium Hungaricum nominations. Register on etc.hec.gov.pk when tests are announced."}
+];
+var STATUS_PROGRESS = {interested:20, preparing:40, applied:60, interview:80, offer:100};
+var DASH = {profile:null, checklist:new Set(), notifSeen:new Set(), reports:[], recIds:[]};
+window.__dashboardState = DASH;
+window.STATUS_PROGRESS = STATUS_PROGRESS;
+function schById(id){ for(var i=0;i<SCHOLARSHIPS.length;i++){ if(SCHOLARSHIPS[i].id===id) return SCHOLARSHIPS[i]; } return null; }
+function dashUid(){ return (window.__currentUser && window.__currentUser.uid) || "guest"; }
+function dashKey(kind){ return "sp_" + kind + "_" + dashUid(); }
+function dashLoadLocal(){
+  try{
+    var p = JSON.parse(localStorage.getItem(dashKey("profile")) || "null");
+    if(p && typeof p === "object") DASH.profile = p;
+    var c = JSON.parse(localStorage.getItem(dashKey("checklist")) || "[]");
+    DASH.checklist = new Set(Array.isArray(c) ? c.filter(function(x){ return DOC_CHECKLIST.some(function(d){ return d.id===x; }); }) : []);
+    var n = JSON.parse(localStorage.getItem(dashKey("notifseen")) || "[]");
+    DASH.notifSeen = new Set(Array.isArray(n) ? n : []);
+    var r = JSON.parse(localStorage.getItem(dashKey("reports")) || "[]");
+    DASH.reports = Array.isArray(r) ? r : [];
+  }catch(e){}
+}
+function dashSaveLocal(kind){
+  try{
+    if(kind==="profile") localStorage.setItem(dashKey("profile"), JSON.stringify(DASH.profile||{}));
+    if(kind==="checklist") localStorage.setItem(dashKey("checklist"), JSON.stringify(Array.from(DASH.checklist)));
+    if(kind==="notifseen") localStorage.setItem(dashKey("notifseen"), JSON.stringify(Array.from(DASH.notifSeen)));
+    if(kind==="reports") localStorage.setItem(dashKey("reports"), JSON.stringify(DASH.reports));
+  }catch(e){}
+  if(window.__persistDashboard){ try{ window.__persistDashboard(kind); }catch(e){} }
+}
+dashLoadLocal();
+window.__dashLoadLocal = dashLoadLocal;
+
+function profileFromForm(){
+  function g(id){ var el=document.getElementById(id); return el ? el.value : ""; }
+  var ageRaw = (document.getElementById("pAge") ? document.getElementById("pAge").value : "").trim();
+  var age = ageRaw === "" ? null : parseInt(ageRaw, 10);
+  if(age !== null && (isNaN(age) || age < 14 || age > 80)) age = null;
+  return {level:g("pLevel")||"master", discipline:g("pDiscipline")||"any", age:age,
+    province:g("pProvince")||"punjab", domicile:g("pDomicile")||"punjab",
+    need:g("pNeed")||"yes", orphan:g("pOrphan")||"no", cgpa:g("pCgpa")||"mid",
+    work:parseInt(g("pWork")||"0", 10), ielts:g("pIelts")||"moi"};
+}
+function fillProfileForm(p){
+  if(!p) return;
+  function s(id,v){ var el=document.getElementById(id); if(el && v!==undefined && v!==null) el.value=v; }
+  s("pLevel",p.level); s("pDiscipline",p.discipline); s("pAge", p.age===null||p.age===undefined?"":p.age);
+  s("pProvince",p.province); s("pDomicile",p.domicile); s("pNeed",p.need); s("pOrphan",p.orphan);
+  s("pCgpa",p.cgpa); s("pWork", String(p.work==null?0:p.work)); s("pIelts",p.ielts);
+}
+function fillCheckerFromProfile(p){
+  if(!p) return;
+  function s(id,v){ var el=document.getElementById(id); if(el && v!==undefined && v!==null) el.value=v; }
+  s("cLevel",p.level); s("cDiscipline",p.discipline); s("cAge", p.age===null||p.age===undefined?"":p.age);
+  s("cProvince",p.province); s("cDomicile",p.domicile); s("cNeed",p.need); s("cOrphan",p.orphan);
+  s("cCgpa",p.cgpa); s("cWork", String(p.work==null?0:p.work)); s("cIelts",p.ielts);
+}
+function checkerProfileFromInputs(){
+  function g(id){ var el=document.getElementById(id); return el ? el.value : ""; }
+  var ageRaw = (document.getElementById("cAge") ? document.getElementById("cAge").value : "").trim();
+  var age = ageRaw === "" ? null : parseInt(ageRaw, 10);
+  if(age !== null && (isNaN(age) || age < 14 || age > 80)) age = null;
+  return {level:g("cLevel")||"master", discipline:g("cDiscipline")||"any", age:age,
+    province:g("cProvince")||"punjab", domicile:g("cDomicile")||"punjab",
+    need:g("cNeed")||"yes", orphan:g("cOrphan")||"no", cgpa:g("cCgpa")||"mid",
+    work:parseInt(g("cWork")||"0", 10), ielts:g("cIelts")||"moi"};
+}
+window.__fillProfileForm = fillProfileForm;
+window.__fillCheckerFromProfile = fillCheckerFromProfile;
+
+function renderChecklist(){
+  var el = document.getElementById("docChecklist"); if(!el) return;
+  el.innerHTML = DOC_CHECKLIST.map(function(it){
+    var done = DASH.checklist.has(it.id);
+    return '<label class="'+(done?"done":"")+'"><input type="checkbox" data-doc="'+it.id+'"'+(done?" checked":"")+'><span><b>'+it.title+'</b><br><span style="font-size:.88rem;color:var(--ink2)">'+it.detail+'</span></span></label>';
+  }).join("");
+  var c = document.getElementById("docCount"); if(c) c.textContent = DASH.checklist.size + "/" + DOC_CHECKLIST.length;
+}
+function renderProgress(){
+  var el = document.getElementById("progressSummary"); if(!el) return;
+  var apps = window.__appMap || new Map();
+  if(!apps.size){ el.innerHTML = '<p>No applications tracked yet &mdash; tap &ldquo;Track application&rdquo; on any scholarship card.</p>'; return; }
+  var total = 0, counts = {};
+  apps.forEach(function(v){
+    var p = STATUS_PROGRESS[v.status] || 20; total += p;
+    counts[v.statusLabel || v.status] = (counts[v.statusLabel || v.status] || 0) + 1;
+  });
+  var avg = Math.round(total / apps.size);
+  el.innerHTML = '<p><strong>' + avg + '% average progress</strong> across ' + apps.size + ' application' + (apps.size===1?"":"s") + '</p>'
+    + '<div class="progress"><i style="width:' + avg + '%"></i></div>'
+    + '<p>' + Object.keys(counts).map(function(k){ return k + ': ' + counts[k]; }).join(' &middot; ') + '</p>'
+    + '<p style="font-size:.85rem">Interested 20% &rarr; Preparing 40% &rarr; Applied 60% &rarr; Interview 80% &rarr; Offer 100%.</p>';
+}
+function dashTrackedIds(){
+  var ids = new Set();
+  if(window.__savedIds) window.__savedIds.forEach(function(id){ ids.add(id); });
+  if(window.__appMap) window.__appMap.forEach(function(v,k){ ids.add(k); });
+  DASH.recIds.forEach(function(id){ ids.add(id); });
+  return ids;
+}
+function renderUpcoming(){
+  var el = document.getElementById("upcomingList"); if(!el) return;
+  var items = [];
+  dashTrackedIds().forEach(function(id){
+    var s = schById(id); if(!s) return;
+    var d = derivedStatus(s);
+    if(d==="closed" || d==="rolling") return;
+    items.push({s:s, d:d, n: (s.deadlineKind==="verified") ? daysUntil(s.deadline) : null});
+  });
+  items.sort(function(a,b){
+    if(a.n===null && b.n===null) return a.s.deadline < b.s.deadline ? -1 : 1;
+    if(a.n===null) return 1; if(b.n===null) return -1; return a.n-b.n;
+  });
+  if(!items.length){ el.innerHTML = '<p>No upcoming deadlines yet &mdash; save a scholarship or get recommendations.</p>'; return; }
+  el.innerHTML = items.map(function(it){
+    var s = it.s;
+    var when = it.n===null ? 'Expected around ' + fmtDate(s.deadline) : (it.n===0 ? 'Closes today' : (it.n===1 ? '1 day left' : it.n + ' days left')) + ' &middot; ' + fmtDate(s.deadline);
+    var hot = (it.n!==null && it.n<=14) ? ' style="color:var(--red);font-weight:700"' : '';
+    return '<div class="notif' + ((it.n!==null && it.n<=14) ? ' hot' : '') + '"><b>' + s.name + '</b><p' + hot + '>' + when + ' &middot; ' + s.deadlineLabel + '</p><p><button class="tool-btn" data-open="' + s.id + '" type="button">Full details</button></p></div>';
+  }).join("");
+}
+/* One reminder per programme per threshold: the nearest threshold at or
+   above the days remaining (30, then 15, then 7, then 3). A dismissed
+   (id:threshold) pair never fires again for that threshold. */
+function notifThreshold(days){
+  if(days===null || days<0) return null;
+  if(days<=3) return 3; if(days<=7) return 7; if(days<=15) return 15; if(days<=30) return 30; return null;
+}
+function computeNotifications(){
+  var out = [];
+  dashTrackedIds().forEach(function(id){
+    var s = schById(id); if(!s) return;
+    var d = derivedStatus(s);
+    if(!(d==="open" || d==="closing")) return;
+    if(s.deadlineKind!=="verified") return;
+    var n = daysUntil(s.deadline);
+    var th = notifThreshold(n); if(th===null) return;
+    var key = id + ":" + th;
+    if(DASH.notifSeen.has(key)) return;
+    out.push({id:id, name:s.name, days:n, threshold:th, key:key, deadline:s.deadlineLabel});
+  });
+  out.sort(function(a,b){ return a.days-b.days; });
+  return out;
+}
+function renderNotifications(){
+  var el = document.getElementById("notifList"); if(!el) return;
+  var list = computeNotifications();
+  if(!list.length){ el.innerHTML = '<p>No reminders right now. Reminders appear here 30, 15, 7 and 3 days before a deadline.</p>'; return; }
+  el.innerHTML = list.map(function(x){
+    return '<div class="notif' + (x.days<=7 ? ' hot' : '') + '"><b>' + x.name + '</b>'
+      + '<p>' + x.threshold + '-day reminder: deadline in ' + (x.days===0 ? 'today' : (x.days===1 ? '1 day' : x.days + ' days')) + ' &middot; ' + x.deadline + '</p>'
+      + '<button class="tool-btn" data-dismiss-notif="' + x.key + '" type="button">Dismiss</button> '
+      + '<button class="tool-btn" data-open="' + x.id + '" type="button">Full details</button></div>';
+  }).join("");
+}
+window.__renderNotifications = renderNotifications;
+window.__computeNotifications = computeNotifications;
+
+function runRecommendations(){
+  var f = DASH.profile || checkerProfileFromInputs();
+  var eligible = [], possibly = [], upcoming = [];
+  SCHOLARSHIPS.forEach(function(sch){
+    if(sch.levels.indexOf(f.level) < 0) return;
+    var d = derivedStatus(sch);
+    if(d === "closed") return; /* closed programmes are never recommended */
+    var r = evaluateEligibility(sch, f);
+    if(d === "upcoming" && r.tier !== "not"){ upcoming.push({s:sch, r:r}); return; }
+    if(r.tier === "eligible") eligible.push({s:sch, r:r});
+    else if(r.tier === "possibly") possibly.push({s:sch, r:r});
+  });
+  DASH.recIds = eligible.concat(possibly, upcoming).map(function(it){ return it.s.id; });
+  var box = document.getElementById("recList");
+  var rc = document.getElementById("recCount");
+  if(rc) rc.textContent = eligible.length + possibly.length;
+  if(box){
+    function card(it, pill){
+      var sch = it.s;
+      var reasons = it.r.reasons.slice(0,2).map(function(r){ return '<li>' + r.text + '</li>'; }).join("");
+      var saved = window.__savedIds && window.__savedIds.has(sch.id);
+      var tracking = window.__appMap && window.__appMap.has(sch.id);
+      return '<div class="rec-item"><h4>' + sch.name + '</h4>'
+        + '<p><strong>' + pill + '</strong> &middot; ' + sch.country + ' &middot; ' + sch.levelLabel + ' &middot; ' + fundingTypeLabel(sch) + ' &middot; ' + sch.deadlineLabel + '</p>'
+        + (reasons ? '<ul style="margin:6px 0;padding-left:18px;font-size:.88rem">' + reasons + '</ul>' : '')
+        + '<div class="card-tools"><button class="tool-btn' + (saved?' saved':'') + '" data-save="' + sch.id + '" type="button">' + (saved?'&check; Saved':'&star; Save') + '</button>'
+        + '<button class="tool-btn' + (tracking?' tracking':'') + '" data-track="' + sch.id + '" type="button">' + (tracking?'&check; Tracking':'Track application') + '</button>'
+        + '<button class="btn ghost" data-open="' + sch.id + '" type="button" style="flex:0 1 auto">Full details</button></div></div>';
+    }
+    var html = "";
+    html += eligible.map(function(it){ return card(it, "Eligible"); }).join("");
+    html += possibly.map(function(it){ return card(it, "Possibly Eligible"); }).join("");
+    html += upcoming.map(function(it){ return card(it, "Opening soon — prepare now"); }).join("");
+    box.innerHTML = html || '<p style="color:var(--ink2)">No Eligible or Possibly Eligible programmes for this profile at this level. Try the full eligibility checker for the detailed reasons.</p>';
+  }
+  __ga("eligibility_check", {level:f.level, eligible_count:eligible.length, possibly_count:possibly.length, not_eligible_count:0});
+  renderUpcoming(); renderNotifications();
+  bindCards();
+}
+window.__runRecommendations = runRecommendations;
+
+function renderDashboard(){
+  fillProfileForm(DASH.profile);
+  renderChecklist(); renderProgress(); renderUpcoming(); renderNotifications();
+  if(DASH.profile) runRecommendations();
+}
+window.__renderDashboard = renderDashboard;
+
+/* Report Incorrect Information */
+var reportId = null;
+function openReport(id){
+  var s = schById(id); if(!s) return;
+  reportId = id;
+  var sub = document.getElementById("reportSub");
+  if(sub) sub.textContent = s.name + " — " + s.country + " · " + s.deadlineLabel;
+  var m = document.getElementById("reportMsg"); if(m) m.value = "";
+  var d = document.getElementById("reportDone"); if(d) d.hidden = true;
+  var e = document.getElementById("reportError"); if(e) e.hidden = true;
+  var mail = document.getElementById("reportMailto");
+  if(mail) mail.href = "mailto:danyaltajori@gmail.com?subject=" + encodeURIComponent("Incorrect information: " + s.name) + "&body=" + encodeURIComponent("Programme: " + s.name + " (" + s.id + ")\nWhat is wrong:\nWhat it should say:\n");
+  var o = document.getElementById("reportOverlay"); if(o) o.classList.add("open");
+}
+window.__openReport = openReport;
+function closeReport(){ var o=document.getElementById("reportOverlay"); if(o) o.classList.remove("open"); }
+
+/* Dashboard clicks (delegated once). */
+document.addEventListener("click", function(e){
+  var t = e.target && e.target.closest ? e.target.closest("[data-report],[data-dismiss-notif]") : null;
+  if(t && t.hasAttribute("data-report")){ e.preventDefault(); openReport(t.getAttribute("data-report")); return; }
+  if(t && t.hasAttribute("data-dismiss-notif")){
+    DASH.notifSeen.add(t.getAttribute("data-dismiss-notif"));
+    dashSaveLocal("notifseen"); renderNotifications(); return;
+  }
+  var b = e.target && e.target.closest ? e.target.closest("#saveProfileBtn,#useProfileBtn,#runRecsBtn,#markAllNotifBtn,#reportSubmitBtn,#reportClose,#reportCloseBtn") : null;
+  if(!b) return;
+  if(b.id === "saveProfileBtn"){
+    DASH.profile = profileFromForm();
+    dashSaveLocal("profile");
+    fillCheckerFromProfile(DASH.profile);
+    var m = document.getElementById("profileSavedMsg"); if(m) m.hidden = false;
+    runRecommendations();
+  } else if(b.id === "useProfileBtn"){
+    fillCheckerFromProfile(DASH.profile || profileFromForm());
+    var chk = document.getElementById("checker"); if(chk && chk.scrollIntoView) chk.scrollIntoView({behavior:"smooth"});
+  } else if(b.id === "runRecsBtn"){
+    runRecommendations();
+  } else if(b.id === "markAllNotifBtn"){
+    computeNotifications().forEach(function(x){ DASH.notifSeen.add(x.key); });
+    dashSaveLocal("notifseen"); renderNotifications();
+  } else if(b.id === "reportClose" || b.id === "reportCloseBtn"){
+    closeReport();
+  } else if(b.id === "reportSubmitBtn"){
+    var fieldEl = document.getElementById("reportField");
+    var msgEl = document.getElementById("reportMsg");
+    var field = fieldEl ? fieldEl.value : "other";
+    var okFields = ["deadline","funding","eligibility","apply-link","other"];
+    if(okFields.indexOf(field) < 0) field = "other";
+    var msg = msgEl ? (msgEl.value || "").trim().slice(0, 500) : "";
+    var er = document.getElementById("reportError");
+    if(!reportId){ if(er){ er.textContent = "No programme selected."; er.hidden = false; } return; }
+    if(!msg){ if(er){ er.textContent = "Please write a short note about what is wrong."; er.hidden = false; } return; }
+    if(er) er.hidden = true;
+    DASH.reports.push({id:reportId, field:field, message:msg, at:new Date().toISOString()});
+    dashSaveLocal("reports");
+    var dn = document.getElementById("reportDone");
+    if(dn){ dn.textContent = "Thank you — your report is saved under your account (or on this device). To make sure the site owner sees it, please also email it using the link below."; dn.hidden = false; }
+  }
+});
+document.addEventListener("change", function(e){
+  var cb = e.target && e.target.closest ? e.target.closest("[data-doc]") : null;
+  if(!cb) return;
+  if(cb.checked) DASH.checklist.add(cb.getAttribute("data-doc"));
+  else DASH.checklist.delete(cb.getAttribute("data-doc"));
+  dashSaveLocal("checklist"); renderChecklist();
+});
+var ro = document.getElementById("reportOverlay");
+if(ro) ro.addEventListener("click", function(e){ if(e.target === ro) closeReport(); });
+
+renderDashboard();
+
 render();
 </script>
 
@@ -1710,6 +2194,50 @@ async function loadFromFirestore(uid){
     return false;
   }
 }
+/* ---------- Stage 4: dashboard data (profile / checklist / notifications) ----------
+   Best-effort Firestore sync. The published Firestore rules (as reported)
+   allow a signed-in user only their own users/{userId}/saved and
+   users/{userId}/applications. If the rules do not also allow the new
+   profile/checklist/notifications/reports subcollections, these writes are
+   denied and caught here — localStorage (per user) remains the record, and
+   nothing is lost. To enable cloud sync for them, the rules need the same
+   request.auth.uid == userId pattern for those subcollections. */
+async function loadDashboardFromFirestore(uid){
+  if(!db || !window.__dashboardState) return;
+  var D = window.__dashboardState;
+  try{
+    var p = await getDoc(doc(db, "users", uid, "profile", "main"));
+    if(p.exists()){ var pv = p.data()||{}; delete pv.updatedAt; D.profile = pv; }
+  }catch(e){}
+  try{
+    var c = await getDoc(doc(db, "users", uid, "checklist", "main"));
+    if(c.exists()){ var items = (c.data()||{}).items || []; D.checklist = new Set(Array.isArray(items)?items:[]); }
+  }catch(e){}
+  try{
+    var n = await getDoc(doc(db, "users", uid, "notifications", "seen"));
+    if(n.exists()){ var seen = (n.data()||{}).seen || []; D.notifSeen = new Set(Array.isArray(seen)?seen:[]); }
+  }catch(e){}
+  /* Save the merged state locally so the dashboard works offline too. */
+  try{
+    localStorage.setItem("sp_profile_" + uid, JSON.stringify(D.profile||{}));
+    localStorage.setItem("sp_checklist_" + uid, JSON.stringify(Array.from(D.checklist)));
+    localStorage.setItem("sp_notifseen_" + uid, JSON.stringify(Array.from(D.notifSeen)));
+  }catch(e){}
+}
+window.__persistDashboard = async function(kind){
+  if(!db || !currentUser || !window.__dashboardState) return;
+  var D = window.__dashboardState;
+  try{
+    if(kind === "profile" && D.profile) await setDoc(doc(db, "users", currentUser.uid, "profile", "main"), Object.assign({}, D.profile, {updatedAt: serverTimestamp()}));
+    if(kind === "checklist") await setDoc(doc(db, "users", currentUser.uid, "checklist", "main"), {items: Array.from(D.checklist), updatedAt: serverTimestamp()});
+    if(kind === "notifseen") await setDoc(doc(db, "users", currentUser.uid, "notifications", "seen"), {seen: Array.from(D.notifSeen), updatedAt: serverTimestamp()});
+    if(kind === "reports" && D.reports.length){
+      var last = D.reports[D.reports.length-1];
+      await setDoc(doc(db, "users", currentUser.uid, "reports", String(Date.now())), {id:last.id, field:last.field, message:last.message, at:last.at||"", uid:currentUser.uid, updatedAt: serverTimestamp()});
+    }
+  }catch(e){ /* rules may not allow these subcollections — local storage is the record */ }
+};
+
 function noteCloud(){
   var n=$("cloudNote");
   if(!n) return;
@@ -1745,6 +2273,7 @@ function renderMySpace(){
       }).join("");
     }
   }
+  if(window.__renderDashboard) window.__renderDashboard();
   var al=$("appList");
   if(al){
     if(!appMap.size){ al.innerHTML='<p style="color:var(--ink2)">Nothing tracked yet — tap &ldquo;Track application&rdquo; on any scholarship card.</p>'; }
@@ -1752,7 +2281,8 @@ function renderMySpace(){
       al.innerHTML = Array.from(appMap.entries()).map(function(pair){
         var id=pair[0], v=pair[1], s=byId(id);
         var name = s ? s.name : id;
-        return '<div class="my-item"><h4>'+esc(name)+'</h4><p>Status: <strong>'+esc(v.statusLabel)+'</strong>'+(v.appliedDate ? ' &middot; Applied: '+esc(v.appliedDate) : '')+'</p>'+(v.notes ? '<p>Notes: '+esc(v.notes)+'</p>' : '')+'<div class="row"><button class="tool-btn" data-track="'+id+'" type="button">Edit tracking</button><button class="tool-btn" data-open="'+id+'" type="button">Full details</button></div></div>';
+        var pct = (window.STATUS_PROGRESS && window.STATUS_PROGRESS[v.status]) || 20;
+        return '<div class="my-item"><h4>'+esc(name)+'</h4><p>Status: <strong>'+esc(v.statusLabel)+'</strong>'+(v.appliedDate ? ' &middot; Applied: '+esc(v.appliedDate) : '')+'</p><div class="progress"><i style="width:'+pct+'%"></i></div><p>'+pct+'% complete</p>'+(v.notes ? '<p>Notes: '+esc(v.notes)+'</p>' : '')+'<div class="row"><button class="tool-btn" data-track="'+id+'" type="button">Edit tracking</button><button class="tool-btn" data-open="'+id+'" type="button">Full details</button></div></div>';
       }).join("");
     }
   }
@@ -1773,6 +2303,7 @@ async function toggleSave(id){
   if(savedIds.has(id)){
     savedIds.delete(id); saveLocal(currentUser.uid);
     if(db){ try{ await deleteDoc(doc(db,"users",currentUser.uid,"saved",id)); }catch(e){ cloudFailed=true; } }
+    gaEvent("unsave_scholarship", {scholarship_id:id});
   } else {
     savedIds.add(id); saveLocal(currentUser.uid);
     if(db){ try{ await setDoc(doc(db,"users",currentUser.uid,"saved",id), {id:id, name:s.name, savedAt: serverTimestamp()}); }catch(e){ cloudFailed=true; } }
@@ -1783,10 +2314,15 @@ async function toggleSave(id){
 }
 async function saveApplication(id, data){
   if(!currentUser) return false;
-  appMap.set(id, {status:data.status, statusLabel:STATUS_LABELS[data.status]||data.status, appliedDate:data.appliedDate||"", notes:data.notes||""});
+  /* Stage 4 validation: whitelist the status, validate the date, cap notes. */
+  var st = STATUS_LABELS[data.status] ? data.status : "interested";
+  var dt = (data.appliedDate||"").trim();
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(dt) || isNaN(new Date(dt+"T00:00:00").getTime())) dt = "";
+  var nt = String(data.notes||"").slice(0, 500);
+  appMap.set(id, {status:st, statusLabel:STATUS_LABELS[st], appliedDate:dt, notes:nt});
   saveLocal(currentUser.uid);
-  if(db){ try{ await setDoc(doc(db,"users",currentUser.uid,"applications",id), {id:id, name:(byId(id)||{}).name||id, status:data.status, appliedDate:data.appliedDate||"", notes:data.notes||"", updatedAt: serverTimestamp()}); }catch(e){ cloudFailed=true; } }
-  gaEvent("track_application", {scholarship_id:id, status:data.status});
+  if(db){ try{ await setDoc(doc(db,"users",currentUser.uid,"applications",id), {id:id, name:(byId(id)||{}).name||id, status:st, appliedDate:dt, notes:nt, updatedAt: serverTimestamp()}); }catch(e){ cloudFailed=true; } }
+  gaEvent("track_application", {scholarship_id:id, status:st});
   renderMySpace();
   if(window.render) window.render();
   return true;
@@ -1824,14 +2360,26 @@ async function onSignedIn(user){
   if(lb) lb.hidden=true;
   if(nm) nm.textContent = user.displayName || user.email || "Signed in";
   loadLocal(user.uid);
+  if(window.__dashLoadLocal) window.__dashLoadLocal();
   renderMySpace();
   await loadFromFirestore(user.uid);
+  await loadDashboardFromFirestore(user.uid);
+  /* Registration event: only when this sign-in created the account (creation
+     and last sign-in within 60s). No email, name or profile data is sent. */
+  try{
+    var md = user.metadata || {};
+    if(md.creationTime && md.lastSignInTime && Math.abs(new Date(md.creationTime) - new Date(md.lastSignInTime)) < 60000){
+      var prov = (user.providerData && user.providerData[0] && user.providerData[0].providerId) || "email";
+      gaEvent("user_registration", {method: prov});
+    }
+  }catch(e){}
   renderMySpace();
   if(window.render) window.render();
   if(window.__closeAuth) window.__closeAuth();
 }
 function onSignedOut(){
   currentUser=null; window.__currentUser=null;
+  if(window.__dashLoadLocal) window.__dashLoadLocal();
   savedIds=new Set(); appMap=new Map();
   window.__savedIds=savedIds; window.__appMap=appMap;
   var info=$("userInfo"), lb=$("loginBtn");
@@ -1906,6 +2454,8 @@ if(trb) trb.addEventListener("click", async function(){
 
 /* Initial state: signed out, with any local fallback loaded for display after login. */
 loadLocal(null);
+if(window.__dashLoadLocal) window.__dashLoadLocal();
+if(window.__dashboardState && window.__dashboardState.profile && window.__fillCheckerFromProfile) window.__fillCheckerFromProfile(window.__dashboardState.profile);
 renderMySpace();
 </script>
 </body>
