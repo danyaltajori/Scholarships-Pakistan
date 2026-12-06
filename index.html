@@ -162,6 +162,17 @@
   details.faq summary{font-weight:700;cursor:pointer;padding:10px 0;font-size:1.02rem}
   details.faq p{margin:0 0 14px;color:var(--ink2)}
 
+
+  /* sponsored slot and policy pages */
+  .sponsored-slot{background:var(--surface);border:2px dashed var(--gold);border-radius:14px;padding:18px 20px;margin:0 0 22px}
+  .sponsor-badge{display:inline-block;background:var(--gold-bg);color:var(--amber);font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:4px 9px;margin-bottom:8px}
+  .sponsored-slot h3{margin:0 0 6px;font-size:1.15rem}
+  .sponsored-slot p{margin:0 0 8px;color:var(--ink2);font-size:.95rem}
+  .policy{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:22px}
+  .policy h3{margin:0 0 8px;font-size:1.25rem}
+  .policy p,.policy li{color:var(--ink2);font-size:.95rem}
+  .policy ul{margin:8px 0;padding-left:20px}
+  .policy li{margin:5px 0}
   footer{margin-top:48px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--ink2);font-size:.88rem}
   footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
   footer h4{color:var(--ink);margin:0 0 8px;font-size:.95rem}
@@ -252,6 +263,9 @@
       <a href="#documents">Documents</a>
       <a href="#hec">Via HEC</a>
       <a href="#faq">FAQ</a>
+      <a href="#about">About</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#advertise">Advertise</a>
       <a href="#mySpace">My saved</a>
     </nav>
     <div class="auth-area" id="authArea">
@@ -321,6 +335,13 @@
   <section id="directory">
     <div class="sec-head"><h2>Scholarship directory</h2><p>Filter by level, country, funding and status. Open any card for full eligibility, coverage, documents and step-by-step application guidance.</p></div>
     <div class="sec-rule"></div>
+
+    <div class="sponsored-slot" aria-label="Sponsored listing">
+      <span class="sponsor-badge">Sponsored</span>
+      <h3>Featured scholarship — your programme here?</h3>
+      <p>This is a paid sponsored slot. No sponsor is listed here yet. A sponsored listing is clearly marked as Sponsored and is separate from the verified scholarship directory below — it does not change the deadlines, stipends or eligibility shown for any verified programme.</p>
+      <p><a href="#advertise">Contact us to feature a scholarship here</a></p>
+    </div>
 
     <div class="toolbar">
       <div class="row">
@@ -530,6 +551,40 @@
     <details class="faq"><summary>How many scholarships can I apply to at once?</summary><p>As many as you are eligible for — there is no cross-programme limit. The exception is inside Pakistan: some local schemes (for example, certain need-based awards) require you not to hold another scholarship at the same time. For international programmes, applying to 3–5 in one season is normal and sensible.</p></details>
   </section>
 
+  <section id="about" aria-label="About this site">
+    <div class="sec-head"><h2>About this site</h2><p>Who runs this directory, and why it is free.</p></div>
+    <div class="sec-rule"></div>
+    <div class="policy">
+      <h3>About</h3>
+      <p>This site is run by Danyal Ahmad, a student of Agricultural Engineering at the University of Engineering and Technology (UET) Peshawar, Pakistan. It was built to help Pakistani students find real scholarships — for study abroad and for study inside Pakistan — without paying agents and without chasing rumours.</p>
+      <p>Every programme in the directory is checked against its official page for its deadline, stipend, eligibility and how to apply. Deadlines and amounts change between cycles, so the official page linked on each card is always the final word. This site is free to use. It does not charge students for information, does not submit applications for anyone, and does not guarantee any scholarship.</p>
+    </div>
+  </section>
+
+  <section id="privacy" aria-label="Privacy policy">
+    <div class="sec-head"><h2>Privacy Policy</h2><p>What this site collects, and what it does not.</p></div>
+    <div class="sec-rule"></div>
+    <div class="policy">
+      <h3>Privacy Policy</h3>
+      <p><b>Last updated: 6 December 2026.</b></p>
+      <p><b>What we collect.</b> If you browse without logging in, we collect only anonymous usage information through Google Analytics — such as which pages were visited, the country and city of the visit, and the type of device and browser. Google Analytics uses cookies to do this. If you log in, we also store the email address and name from your Google account or the email address you sign up with, plus the scholarships you save and the applications you track. That saved information is stored under your own account (Firebase Authentication and Firestore) and is visible only to you when you are signed in.</p>
+      <p><b>Advertising.</b> In future, this site may show ads served by Google AdSense. Google and its partners may use cookies to show ads based on your visits to this site and other sites. You can opt out of personalised advertising at <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">google.com/settings/ads</a>. No advertising code is shown on this page until an ad account is approved and added.</p>
+      <p><b>What we do not do.</b> We do not sell your personal data. We do not share your saved scholarships or application notes with other users, sponsors or advertisers. We do not ask for your password, bank details, CNIC number or any payment information on this site.</p>
+      <p><b>Contact.</b> If you have a question about your data or this policy, email <a href="mailto:danyalmarwatdm@gmail.com">danyalmarwatdm@gmail.com</a>.</p>
+    </div>
+  </section>
+
+  <section id="advertise" aria-label="Advertise with us">
+    <div class="sec-head"><h2>Advertise with us</h2><p>Feature a scholarship at the top of this directory.</p></div>
+    <div class="sec-rule"></div>
+    <div class="policy">
+      <h3>Contact / Advertise with us</h3>
+      <p>Universities, scholarship providers and education consultants can pay to feature a scholarship in the Sponsored slot at the top of the directory. A featured listing is always clearly marked <b>Sponsored</b>, is separate from the verified scholarship directory, and does not change the deadlines, stipends or eligibility shown for any verified programme.</p>
+      <p>To feature a scholarship, or to ask about rates and availability, email <a href="mailto:danyalmarwatdm@gmail.com">danyalmarwatdm@gmail.com</a>. Please include the name of the scholarship, who can apply, the deadline, and a link to the official programme page.</p>
+      <p>We only feature genuine programmes with a real official application page. We do not accept listings that ask students to pay an agent, or that promise a guaranteed scholarship.</p>
+    </div>
+  </section>
+
 </main>
 
 <footer>
@@ -556,6 +611,10 @@
           <li><a href="#checker">Eligibility checker</a></li>
           <li><a href="#calendar">Deadline calendar</a></li>
           <li><a href="#documents">Documents checklist</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#privacy">Privacy Policy</a></li>
+          <li><a href="#advertise">Advertise with us</a></li>
+          <li><a href="mailto:danyalmarwatdm@gmail.com">Contact: danyalmarwatdm@gmail.com</a></li>
         </ul>
       </div>
     </div>
