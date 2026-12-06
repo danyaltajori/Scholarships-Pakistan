@@ -379,6 +379,15 @@
             <option value="no">No IELTS required</option>
           </select>
         </label>
+        <label>Funding type
+          <select id="fFunding">
+            <option value="all">All funding types</option>
+            <option value="full">Fully Funded</option>
+            <option value="partial">Partially Funded</option>
+            <option value="tuition">Tuition Only</option>
+            <option value="need">Need-Based</option>
+          </select>
+        </label>
         <label>Sort
           <select id="fSort">
             <option value="deadline">Open first, then soonest deadline</option>
@@ -692,7 +701,8 @@ var SCHOLARSHIPS = [
   coverage:["Full approved tuition fees","Return airfare to the UK","£1,712/month stipend (£2,000/month in London)","Thesis & study travel grants","Child allowance for eligible single parents (£622/month first child)"],
   eligibility:["Citizen of an eligible Commonwealth country — Pakistan included","Available to start study in the UK by Sept/Oct 2027","Hold a first degree of at least upper second class (2:1), or lower second + relevant postgraduate qualification","Unable to afford UK study without this scholarship","Apply for an approved course at a participating UK university as well"],
   apply:"Apply on CSC Central AND apply for admission to the approved course at the university. Both must be done by the deadline.",
-  url:"https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/", via:"Commonwealth Scholarship Commission (CSC)"
+  url:"https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/", via:"Commonwealth Scholarship Commission (CSC)",
+  institution:"Multiple UK universities (participating)", fundingType:"full", portal:"CSC Central online application system"
 },
 {
   id:"gates-cambridge", name:"Gates Cambridge Scholarship", country:"United Kingdom", region:"UK",
@@ -703,7 +713,8 @@ var SCHOLARSHIPS = [
   coverage:["Full Cambridge tuition (University Composition Fee)","£23,152/year maintenance (2026–27 rate)","Return economy airfare","Visa & Immigration Health Surcharge costs","Academic development funding"],
   eligibility:["Citizen of any country outside the UK — Pakistanis eligible","Applying for a full-time PhD, MLitt or eligible one-year postgraduate course at Cambridge","Outstanding academic record plus a commitment to improving the lives of others","Meet Cambridge’s English requirement (IELTS/TOEFL as your course demands)"],
   apply:"One combined application through the Cambridge Graduate Application Portal — complete the Gates Cambridge section (statement + one extra referee) by your course’s funding deadline.",
-  url:"https://www.scholarship.ac.pk/scholarship/gates-cambridge/", via:"Gates Cambridge Trust, University of Cambridge"
+  url:"https://www.gatescambridge.org/apply/", via:"Gates Cambridge Trust, University of Cambridge",
+  institution:"University of Cambridge", fundingType:"full", portal:"Cambridge Graduate Application Portal"
 },
 {
   id:"csc-china", name:"Chinese Government Scholarship (CSC) — Type A via HEC", country:"China", region:"Asia",
@@ -714,7 +725,8 @@ var SCHOLARSHIPS = [
   coverage:["Full tuition waiver","Free university dormitory (or accommodation subsidy)","RMB 2,500/month (BS), 3,000 (MS), 3,500 (PhD)","Comprehensive medical insurance"],
   eligibility:["Pakistani / AJK national","Valid HAT (MS/PhD) or USAT (BS) score of at least 50%","Bachelor’s applicants also need a CSCA test score","Age limits apply per level (check the HEC call)","Apply on BOTH the HEC portal and the CSC portal (campuschina.org), Type A, agency number 5861"],
   apply:"Step 1: apply on scholarship.hec.gov.pk under “Learning Opportunities Abroad”. Step 2: apply on campuschina.org, Program Category Type A, Agency No. 5861. Deadline for both: 5 January 2027.",
-  url:"https://www.hec.gov.pk/english/HECAnnouncements/Pages/cgs.aspx", via:"China Scholarship Council · nominated by HEC Pakistan"
+  url:"https://www.hec.gov.pk/english/HECAnnouncements/Pages/cgs.aspx", via:"China Scholarship Council · nominated by HEC Pakistan",
+  institution:"Multiple Chinese universities", fundingType:"full", portal:"HEC scholarship portal + campuschina.org (Type A)"
 },
 {
   id:"stipendium", name:"Stipendium Hungaricum", country:"Hungary", region:"Europe",
@@ -725,7 +737,8 @@ var SCHOLARSHIPS = [
   coverage:["Full tuition exemption","Monthly stipend HUF 43,700 (BS/MS) — higher for PhD","Accommodation contribution / free dormitory","Medical insurance"],
   eligibility:["Pakistani / AJK national, nominated by HEC","At least 18 years old by 31 August 2027","HAT/USAT score of at least 50% for HEC nomination","Final-year students may apply; final transcript due by 1 August 2027","University entrance exams have a 56/100 pass mark"],
   apply:"Apply on BOTH portals by 15 Jan 2027: apply.stipendiumhungaricum.hu (choose up to 2 programmes) and the HEC portal for nomination.",
-  url:"https://apply.stipendiumhungaricum.hu", via:"Tempus Public Foundation · nominated by HEC Pakistan"
+  url:"https://apply.stipendiumhungaricum.hu", via:"Tempus Public Foundation · nominated by HEC Pakistan",
+  institution:"Hungarian universities", fundingType:"full", portal:"apply.stipendiumhungaricum.hu + HEC portal"
 },
 {
   id:"erasmus", name:"Erasmus Mundus Joint Masters", country:"Europe (2+ countries)", region:"Europe",
@@ -736,7 +749,8 @@ var SCHOLARSHIPS = [
   coverage:["Full participation costs / tuition","€1,400/month for up to 24 months (max €33,600)","Travel, visa and insurance costs covered from the grant"],
   eligibility:["Bachelor’s degree (or final-year, graduating before the programme starts)","Open to all nationalities — Pakistanis apply on equal terms","Each programme sets its own academic and English requirements","You may apply to up to 3 Erasmus Mundus programmes per cycle"],
   apply:"Browse the official Erasmus Mundus Catalogue, shortlist programmes in your field, and apply on each programme’s own website before ITS deadline.",
-  url:"https://www.scholarship.ac.pk/scholarship/erasmus-mundus-scholarship/", via:"European Union (EACEA) · apply per programme"
+  url:"https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en", via:"European Union (EACEA) · apply per programme",
+  institution:"Multiple European universities (consortium)", fundingType:"full", portal:"Each programme's own website — no central portal"
 },
 {
   id:"eiffel", name:"Eiffel Excellence Scholarship", country:"France", region:"Europe",
@@ -747,7 +761,8 @@ var SCHOLARSHIPS = [
   coverage:["€1,181/month for Master’s (12–36 months), €1,800/month for PhD (up to 12 months)","International travel, local transport and insurance allowances","Note: Eiffel does NOT pay tuition — many French public universities charge low fees"],
   eligibility:["Non-French national — Pakistanis eligible","Master’s applicants aged 25 or under; PhD applicants 30 or under (per current call)","Admission (or application) to a French institution, which submits your file","Fields: science & technology, economics, law, political science and more"],
   apply:"Apply for admission at a French institution and ask its international office to nominate you for Eiffel before the institution’s internal deadline (Campus France deadline: 6 Jan 2027).",
-  url:"https://crackexamprep.com/hidden-gem-scholarships-open-now-eth-eiffel-clarendon-gates/", via:"Campus France · French Ministry for Europe and Foreign Affairs"
+  url:"https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program", via:"Campus France · French Ministry for Europe and Foreign Affairs",
+  institution:"French higher education institutions (nominating)", fundingType:"partial", portal:"Campus France — your French institution submits"
 },
 {
   id:"turkiye", name:"Türkiye Burslari (Türkiye Scholarships)", country:"Türkiye", region:"Europe",
@@ -758,7 +773,8 @@ var SCHOLARSHIPS = [
   coverage:["Full tuition + university placement","Monthly stipend (Achievement rates 2026: ₺6,500 BS / ₺9,500 MS / ₺13,000 PhD)","Return flight ticket","Health insurance","Free 1-year Turkish language course"],
   eligibility:["Citizen of any country except Türkiye — Pakistanis eligible","Minimum marks: 70% (Bachelor’s), 75% (Master’s/PhD), 90% (health sciences)","Age: under 21 (BS), under 30 (MS), under 35 (PhD)","Graduated, or graduating before August of the application year","No IELTS required at any stage"],
   apply:"Apply free on the TBBS system at turkiyeburslari.gov.tr during the annual window (10 January – 20 February). YTB places you at a university — you choose 12 preferences.",
-  url:"https://www.turkiyeburslari.gov.tr/announcements/turkiye-scholarships-2026-applications-121", via:"YTB — Presidency for Turks Abroad"
+  url:"https://www.turkiyeburslari.gov.tr/announcements/turkiye-scholarships-2026-applications-121", via:"YTB — Presidency for Turks Abroad",
+  institution:"Turkish universities (YTB placement)", fundingType:"full", portal:"TBBS — turkiyeburslari.gov.tr"
 },
 {
   id:"australia-awards", name:"Australia Awards Scholarships", country:"Australia", region:"Oceania",
@@ -769,7 +785,8 @@ var SCHOLARSHIPS = [
   coverage:["Full tuition fees","Return air travel","One-off establishment allowance","Contribution to living expenses","Overseas Student Health Cover (OSHC)"],
   eligibility:["Pakistani citizen, residing in Pakistan","16 years of education completed","At least 5 years of relevant work experience","Age 45 or under","IELTS Academic 6.5 overall, no band below 6.0","Must return to Pakistan for at least 2 years after the award"],
   apply:"Apply online via OASIS when the round opens (1 February). Pakistan round for 2027 study ran 1 Feb – 30 Apr 2026; the next opens early 2027.",
-  url:"https://www.studyabroad.pk/news-event/australia-awards-scholarship-2026-for-pakistan-fully-funded-masters-in-australia-25399", via:"Australian Government (DFAT)"
+  url:"https://australiaawardspakistan.org/", via:"Australian Government (DFAT)",
+  institution:"Australian universities", fundingType:"full", portal:"OASIS — Australia Awards online system"
 },
 {
   id:"gks", name:"Global Korea Scholarship (GKS)", country:"South Korea", region:"Asia",
@@ -780,7 +797,8 @@ var SCHOLARSHIPS = [
   coverage:["Full tuition","Monthly living allowance + settlement & completion grants","Return economy airfare","Korean language training (1 year, graduate track)","Medical insurance"],
   eligibility:["Applicant and both parents must be non-Korean citizens","Under 40 for graduate programmes","CGPA at least 2.64/4.0 (80% scale equivalent)","Degree completed (or expected) by 31 July of the intake year","No IELTS required — MOI certificate accepted; TOPIK gives bonus points"],
   apply:"Embassy Track: apply online via studyinkorea.go.kr during the February window. University Track: apply directly to a GKS university (Feb–April).",
-  url:"https://overseas.mofa.go.kr/pk-en/brd/m_3150/view.do?seq=762165", via:"NIIED · Embassy of the Republic of Korea, Islamabad"
+  url:"https://overseas.mofa.go.kr/pk-en/brd/m_3150/view.do?seq=762165", via:"NIIED · Embassy of the Republic of Korea, Islamabad",
+  institution:"South Korean universities", fundingType:"full", portal:"Study in Korea — studyinkorea.go.kr"
 },
 {
   id:"fulbright", name:"Fulbright Degree Program (USEFP)", country:"United States", region:"North America",
@@ -791,7 +809,8 @@ var SCHOLARSHIPS = [
   coverage:["Full tuition","Living stipend","Return airfare","Health insurance","Required textbooks allowance"],
   eligibility:["Pakistani citizen residing in Pakistan throughout the process","Master’s: 16 years of education; PhD: 18 years (Master’s/MPhil)","GRE General required for ALL applicants — minimum 145 in each section","All disciplines except clinical medicine","Committed to returning to serve Pakistan (PhD scholars sign an HEC bond)"],
   apply:"Apply online at usefp.org when the call opens (usually announced late in the year, deadline around April). Take the GRE well before the deadline — USEFP code 9388.",
-  url:"https://www.usefp.org/scholarships/fulbright-degree.cfm", via:"USEFP · US Department of State"
+  url:"https://www.usefp.org/scholarships/fulbright-degree.cfm", via:"USEFP · US Department of State",
+  institution:"US universities", fundingType:"full", portal:"USEFP online application"
 },
 {
   id:"chevening", name:"Chevening Scholarship", country:"United Kingdom", region:"UK",
@@ -802,7 +821,8 @@ var SCHOLARSHIPS = [
   coverage:["Full tuition for a 1-year UK Master’s","Monthly living stipend","Return economy flight to the UK","Arrival & homeward allowances, visa fee covered"],
   eligibility:["Pakistani citizen (dual British citizens not eligible)","Undergraduate degree enabling UK postgraduate admission (≈ UK 2:1)","At least 2,800 hours of work experience AFTER your degree (≈2 years — jobs, internships, volunteering count)","Apply to 3 eligible UK courses; one unconditional offer needed by July","Must return to Pakistan for at least 2 years after the award"],
   apply:"Apply at chevening.org/apply in the August–October window. Four 500-word essays (leadership, networking, study plan, career plan) decide most applications.",
-  url:"https://www.scholarshipscentral.com/chevening-scholarship-pakistan", via:"UK Foreign, Commonwealth & Development Office (FCDO)"
+  url:"https://www.chevening.org/apply/", via:"UK Foreign, Commonwealth & Development Office (FCDO)",
+  institution:"UK universities", fundingType:"full", portal:"Chevening online application system"
 },
 {
   id:"commonwealth-masters", name:"Commonwealth Master’s & PhD Scholarships", country:"United Kingdom", region:"UK",
@@ -813,7 +833,8 @@ var SCHOLARSHIPS = [
   coverage:["Full tuition & examination fees","Return airfare","£1,712/month stipend (£2,000/month in London)","Study travel grant & warm clothing allowance","Child allowance for eligible scholars"],
   eligibility:["Pakistani / AJK national (dual nationals not eligible)","Strong first degree (first class / high upper second)","Apply on BOTH the CSC portal and the HEC portal by the deadline","Financial need: unable to afford UK study without the award","Available to start in the UK by Sept/Oct of the intake year"],
   apply:"When the call opens (September), apply on CSC Central and on scholarship.hec.gov.pk. HEC’s deadline is usually the same day, 16:00 PKT.",
-  url:"https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/", via:"Commonwealth Scholarship Commission · nominated by HEC"
+  url:"https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/", via:"Commonwealth Scholarship Commission · nominated by HEC",
+  institution:"UK universities (via HEC nomination)", fundingType:"full", portal:"CSC Central + HEC portal"
 },
 {
   id:"daad", name:"DAAD — EPOS & Research Grants", country:"Germany", region:"Europe",
@@ -824,7 +845,8 @@ var SCHOLARSHIPS = [
   coverage:["€992/month (Master’s) or €1,400/month (PhD)","Health, accident & liability insurance","Travel allowance","Possible rent subsidy & family supplements","EPOS: tuition where a course charges it"],
   eligibility:["EPOS: Bachelor’s (≤6 years old) + at least 2 years of relevant work experience","Upper-third academic record; course-specific IELTS (often 6.0–7.0) for English-taught courses","PhD grants: Master’s degree + a German supervisor’s written acceptance + research proposal","General DAAD Master’s study scholarships are NOT open to Pakistan — EPOS/Helmut-Schmidt are the Master’s routes"],
   apply:"EPOS/Helmut-Schmidt: apply to the university course (it forwards your file to DAAD). PhD: apply on the DAAD portal, 1 June – 31 August (Pakistan).",
-  url:"https://teamonline.study/guides/daad-scholarship-pakistan-complete-guide", via:"DAAD — German Academic Exchange Service"
+  url:"https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50076777", via:"DAAD — German Academic Exchange Service",
+  institution:"German universities (EPOS courses)", fundingType:"full", portal:"EPOS course application — apply to the course, not to DAAD"
 },
 {
   id:"mext", name:"MEXT Scholarship (Japan)", country:"Japan", region:"Asia",
@@ -835,7 +857,8 @@ var SCHOLARSHIPS = [
   coverage:["Full tuition & exam fee exemption","¥117,000/month (UG), ¥144,000 (Master’s), ¥145,000 (PhD)","Return air ticket to Japan","Regional supplemental allowances"],
   eligibility:["Pakistani citizen, born on/after 2 April of the cut-off year for your level","12 years of schooling (UG) or a Bachelor’s degree (research students)","No IELTS/Japanese test required at application","Embassy track: written test (English, Maths, sciences by field) then interview","University track: a Japanese university nominates you directly"],
   apply:"Embassy track: submit the application package to the Embassy of Japan, Islamabad, by the May/June deadline. Start from the embassy’s MEXT page when the 2027 call posts.",
-  url:"https://www.scholarpak.com/scholarships/mext-japan-government-scholarship", via:"Government of Japan (MEXT) · Embassy of Japan in Pakistan"
+  url:"https://www.pk.emb-japan.go.jp/itpr_en/education.html", via:"Government of Japan (MEXT) · Embassy of Japan in Pakistan",
+  institution:"Japanese universities", fundingType:"full", portal:"Embassy of Japan, Islamabad — paper application"
 },
 {
   id:"fulbright-scholar", name:"Fulbright Scholar Program (USEFP)", country:"United States", region:"North America",
@@ -846,7 +869,8 @@ var SCHOLARSHIPS = [
   coverage:["International airfare","Living stipend","Incidental research allowance","Health insurance","Funding for one accompanying dependent"],
   eligibility:["PhD or terminal degree in your field (clinical medicine excluded)","PhD completed MORE than 2 years ago","No long-term US research/education stay in the last 5 years","Excellent written & spoken English — no English test required","At least one invitation letter from a US university; the research proposal is the most important part"],
   apply:"Apply online via USEFP when the summer call opens. Paper applications are not accepted.",
-  url:"https://www.usefp.org/scholarships/fulbright-scholar.cfm", via:"USEFP · US Department of State"
+  url:"https://www.usefp.org/scholarships/fulbright-scholar.cfm", via:"USEFP · US Department of State",
+  institution:"US universities", fundingType:"full", portal:"USEFP online application"
 },
 {
   id:"hec-overseas", name:"HEC Overseas Scholarships (Phase-III)", country:"Worldwide — Top 200 universities", region:"Multiple",
@@ -857,7 +881,8 @@ var SCHOLARSHIPS = [
   coverage:["Maintenance up to $1,600/month (24 months MS / 48 months PhD)","Tuition contribution up to $4,000/year","Health insurance up to $600/year","Airfare up to PKR 250,000 per one-way journey"],
   eligibility:["Pakistani / AJK national","MS: 16 years of education; PhD: 18 years","CGPA 3.0 or first division","Admission at a top-200 university in one of 8 priority thematic areas","You must secure any tuition waiver above $4,000/year yourself, and sign a return-service bond"],
   apply:"Apply on scholarship.hec.gov.pk when a batch is announced (application fee Rs 3,000 via 1LINK in the last batch). Secure your own university admission in parallel.",
-  url:"https://scholarships.link/hec-scholarships", via:"Higher Education Commission (HEC), Pakistan"
+  url:"https://www.hec.gov.pk/english/scholarshipsgrants/OSSPhase-III/Pages/default.aspx", via:"Higher Education Commission (HEC), Pakistan",
+  institution:"QS/THE Top 200 universities worldwide", fundingType:"full", portal:"HEC e-Services Scholarship Portal (scholarship.hec.gov.pk)"
 },
 {
   id:"knowledge-corridor", name:"US–Pakistan Knowledge Corridor (PhD)", country:"United States", region:"North America",
@@ -868,7 +893,8 @@ var SCHOLARSHIPS = [
   coverage:["Tuition support at partner US universities","Living stipend","Health insurance","Return airfare"],
   eligibility:["Pakistani / AJK national with 16 years of education","Confirmed admission to a QS top-100 US university in a priority subject","GRE ≈300 or HAT ≈60% (per HEC criteria)","Signed bond to return and serve Pakistan after the PhD"],
   apply:"Secure admission at a top-100 US university first, then apply on the HEC scholarship portal under the Knowledge Corridor programme.",
-  url:"https://scholarships.link/hec-scholarships", via:"Higher Education Commission (HEC), Pakistan"
+  url:"https://www.hec.gov.pk/english/scholarshipsgrants/US-Pakcorridor/Pages/default.aspx", via:"Higher Education Commission (HEC), Pakistan",
+  institution:"QS Top 100 US universities", fundingType:"full", portal:"HEC scholarship portal (scholarships.hec.gov.pk)"
 },
 {
   id:"hec-need", name:"HEC Need-Based Scholarships", country:"Pakistan (study at home)", region:"Pakistan",
@@ -879,7 +905,8 @@ var SCHOLARSHIPS = [
   coverage:["Tuition fee support","Monthly stipend contribution","Administered by your own university"],
   eligibility:["Enrolled at a participating Pakistani public-sector university","Demonstrated family financial need","Satisfactory academic standing (per your university’s rules)"],
   apply:"Visit your university’s Financial Aid / Student Affairs office and apply on their form when the semester call opens. There is no central online application.",
-  url:"https://scholarships.link/hec-scholarships", via:"HEC · your university’s Financial Aid Office"
+  url:"https://www.hec.gov.pk/english/scholarshipsgrants/NBS/Pages/default.aspx", via:"HEC · your university’s Financial Aid Office",
+  institution:"Participating Pakistani public universities", fundingType:"need", portal:"Your university's Financial Aid Office — no central portal", directApply:false
 },
 {
   id:"ramzan-talent", name:"Ramzan Talent Scholarship", country:"Pakistan (study at home)", region:"Pakistan",
@@ -890,7 +917,8 @@ var SCHOLARSHIPS = [
   coverage:["25% to 100% of tuition fees — percentage decided by the selection board","One year per award — you reapply each year","Paid to your guardian’s bank account, JazzCash or Easypaisa","No application fee at any stage"],
   eligibility:["Admitted to a recognised diploma, Bachelor’s or Master’s programme in Pakistan","Demonstrated financial need — no minimum percentage and no income limit published","Orphans are given priority","You must NOT already hold another scholarship (PEEF, HEC, Benazir/Ehsaas, Zakat or any other)","If your father has passed away: submit his death certificate + mother’s / guardian’s CNIC"],
   apply:"Apply online only at apply.ramzan.org.pk before 18 December 2026. Create an account, fill the form and upload documents in one sitting. WhatsApp for queries: +92 331 6204332. Never pay anyone — applying is free.",
-  url:"https://www.ramzan.org.pk/scholarship", via:"Ramzan Talent Scholarship (Qazi Family) — private, not government"
+  url:"https://www.ramzan.org.pk/scholarship", via:"Ramzan Talent Scholarship (Qazi Family) — private, not government",
+  institution:"Recognised institutions in Pakistan", fundingType:"tuition", portal:"apply.ramzan.org.pk"
 },
 {
   id:"peef", name:"PEEF — Punjab Educational Endowment Fund", country:"Pakistan (study at home)", region:"Pakistan",
@@ -901,7 +929,8 @@ var SCHOLARSHIPS = [
   coverage:["Monthly stipend — e.g. Graduation Rs 2,500 (day scholar) / Rs 4,000 (boarder); Master’s Rs 7,500 / Rs 9,000 on published PEEF rates (check current call)","Tuition support at partner institutions","Special Quota seats for orphans, minorities, disabled students, children of BPS 1–4 government servants and children of civilians martyred in terrorism"],
   eligibility:["Punjab domicile for the main scheme (the current KP call needs a KP / FATA merged-districts domicile)","At least 60% in Matric or Intermediate annual exam (BISE / FBISE)","Family monthly income at or below Rs 60,000 for the main scheme (Rs 100,000 in the current KP call — check the call you use)","Full-time student at a recognised institution in the same academic year","Not receiving any other scholarship in the same year","Passed in the annual exam — supplementary / improvement cases are not eligible on general merit"],
   apply:"Outreach (Intermediate/Graduation): PEEF obtains board toppers’ data itself and contacts you — keep your board contact details current. Special Quota & Master’s: download the prescribed form from peef.org.pk and submit it as the call directs. KP merged-districts call (Intermediate/BS): form from peef.org.pk, submit via KP Higher Education Department — must reach the Civil Secretariat, Peshawar by 15 December 2026. Master’s call (KP merged districts, ad INF(P) 5548/26): same form and address, must reach by 30 December 2026.",
-  url:"https://www.peef.org.pk", via:"Government of Punjab — Punjab Educational Endowment Fund"
+  url:"https://www.peef.org.pk", via:"Government of Punjab — Punjab Educational Endowment Fund",
+  institution:"Recognised institutions in Punjab / Pakistan", fundingType:"need", portal:"peef.org.pk — prescribed form, as the call directs"
 },
 {
   id:"hec-balochistan-fata", name:"HEC Undergraduate Scholarships — Balochistan & Erstwhile FATA (Phase-III, Batch-V)", country:"Pakistan (study at home)", region:"Pakistan",
@@ -912,7 +941,8 @@ var SCHOLARSHIPS = [
   coverage:["1,000 awards: 500 for Balochistan, 500 for erstwhile FATA","Undergraduate study in any discipline at HEC-recognised public or private universities / degree-awarding institutions","HEC provides scholarship funding only — you secure your own admission"],
   eligibility:["Valid domicile / local certificate of Balochistan or erstwhile FATA (you and your father)","At least 60% in FSc or an equivalent 12-year qualification","Age 22 or younger on 14 December 2026","Rs 2,000 non-refundable aptitude test fee, and sit the HEC/ETC aptitude test (date announced later)"],
   apply:"Apply online only on the HEC scholarship portal (scholarship.hec.gov.pk) — select Balochistan/FATA (Phase-III), Undergraduate Scholarships, Batch-V. Pay the Rs 2,000 test fee and submit before 14 December 2026. Read the advertisement and FAQs on hec.gov.pk/site/bf3 first — no changes are possible after final submission.",
-  url:"https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx", via:"Higher Education Commission (HEC), Pakistan"
+  url:"https://www.hec.gov.pk/english/scholarshipsgrants/BF-III/Pages/default.aspx", via:"Higher Education Commission (HEC), Pakistan",
+  institution:"HEC-recognised universities in Pakistan", fundingType:"full", portal:"scholarship.hec.gov.pk"
 },
 {
   id:"diya-pakistan", name:"Diya Pakistan Scholarship", country:"Pakistan (study at home)", region:"Pakistan",
@@ -923,7 +953,8 @@ var SCHOLARSHIPS = [
   coverage:["Partial financial assistance toward education costs — amount depends on your need, costs and available funds","Cheque is sent through your institute after approval","School / Intermediate students are covered too — but only through their government school, not online"],
   eligibility:["Enrolled in a Graduation (BS) or Master’s programme at a recognised institution in Pakistan","At least 60% marks at Matric, Intermediate and Graduation (where applicable)","Genuine financial need","You are NOT eligible if you already get more than Rs 25,000/year from another organisation","PhD students are not eligible; MPhil is generally not eligible (except direct MPhil straight after Graduation — check Diya’s current rules)","Warning: if a case is ever marked ‘Not Accepted’ or documents are found fake, Diya bars you from ever applying again — upload clear, genuine colour scans only"],
   apply:"Graduation/Master’s: apply online at diyapak.org/apply-scholarship, then email your documents (Head of Institute attestation form, CNICs, result cards, income proof) exactly as Diya instructs. Review normally takes 20–45 days; check your status on the Diya website. School/Inter students: ask your head teacher — the school contacts Diya.",
-  url:"https://diyapak.org/apply-scholarship/", via:"Diya Pakistan (registered charity), Rawalpindi"
+  url:"https://diyapak.org/apply-scholarship/", via:"Diya Pakistan (registered charity), Rawalpindi",
+  institution:"Recognised institutions in Pakistan", fundingType:"need", portal:"diyapak.org — online application"
 },
 {
   id:"papa-jani", name:"Papa Jani (Parwaaz) Scholarship — Pakistan Sweet Home", country:"Pakistan (study at home)", region:"Pakistan",
@@ -934,7 +965,8 @@ var SCHOLARSHIPS = [
   coverage:["100% of tuition fees — paid directly to your institution, never via an agent","Admission fees and exam fees covered","Books covered","Support can continue from school through university (Bachelor’s)"],
   eligibility:["You must be an orphan — students with both parents alive are not eligible","Studying in Class 9 or above, up to Bachelor’s level, anywhere in Pakistan","A guardian can apply on the student’s behalf","Father’s death certificate is the key document — have it ready before you start"],
   apply:"Go to pakistansweethome.org.pk → Admissions → Papa Jani Scholarship → Apply Now. Create an account and complete the 6 steps: student info, education details, guardian & family details, personal statement (75–400 words in the current form), documents (photo, CNIC/B-Form, father’s death certificate, result card, enrolment proof, fee challan), then review & submit. The team reviews and contacts you — helpline +92 333 8410011.",
-  url:"https://www.pakistansweethome.org.pk/papa-jani-scholarship", via:"Pakistan Sweet Home — Parwaaz (Papa Jani)"
+  url:"https://www.pakistansweethome.org.pk/papa-jani-scholarship", via:"Pakistan Sweet Home — Parwaaz (Papa Jani)",
+  institution:"Schools, colleges & universities in Pakistan", fundingType:"full", portal:"pakistansweethome.org.pk — Papa Jani application"
 },
 {
   id:"bait-ul-mal", name:"Pakistan Bait-ul-Mal — Education Assistance (IFA)", country:"Pakistan (study at home)", region:"Pakistan",
@@ -945,7 +977,8 @@ var SCHOLARSHIPS = [
   coverage:["University / college fees paid directly to the institution by crossed cheque","Boarding / hostel charges included","Orphans are a priority group across Bait-ul-Mal programmes"],
   eligibility:["Regular student on a merit seat at a public-sector college, university or technical institute","Household monthly income below Rs 74,000 (PBM projects page)","Self-finance students and private-institute students are NOT eligible","Children of government employees are not covered under IFA rules","You must keep passing — a student who fails a subject after receiving help is not eligible for further help"],
   apply:"You do not apply to PBM directly. Ask your institution’s admin / Financial Aid Office who handles Bait-ul-Mal cases: write an application to the MD, Pakistan Bait-ul-Mal, attach your CNIC (B-Form if under 18), get the PBM bonafide certificate filled by your institution (no cutting/overwriting), and attach the affidavit, attested certificates and fee details. Your institution forwards the case. Track it on the PBM MIS portal or helpline 0800-66666. Forms are free on pbm.gov.pk.",
-  url:"https://www.scholarships.com.pk/scholarship/pakistan-bait-ul-mal-individual-financial-assistance-education", via:"Pakistan Bait-ul-Mal (Government of Pakistan)"
+  url:"https://www.pbm.gov.pk/", via:"Pakistan Bait-ul-Mal (Government of Pakistan)",
+  institution:"Public-sector institutions in Pakistan", fundingType:"need", portal:"No online portal — apply via your institution (forms on pbm.gov.pk)", directApply:false
 },
 {
   id:"alkhidmat", name:"Alkhidmat Academic Scholarship (Alfalah Scheme)", country:"Pakistan (study at home)", region:"Pakistan",
@@ -956,7 +989,8 @@ var SCHOLARSHIPS = [
   coverage:["Monthly stipend up to Rs 9,000 (annual ceiling Rs 108,000) — published tier rates include ~Rs 8,000/month for medical & engineering, ~Rs 6,500 for BS (Hons)/Master’s, ~Rs 4,000 for Intermediate/DAE (confirm the current call)","Semester fees paid directly to the university for selected higher-education scholars","Mentorship, career counselling and talent awards for position holders"],
   eligibility:["Genuine financial hardship — orphans and low-income families are prioritised","At least 70% in your last board/university exam (60–65% for minority students, per the current call)","Bona fide student of a recognised government / public-sector institution (private-college students are generally not eligible)","Students already receiving PEEF, HEC or Ehsaas/Benazir support are not eligible"],
   apply:"Apply online through Alkhidmat / the Alfalah Scholarship portal when the annual window opens (1 August – 31 October). Prepare: attested result cards, student & father/guardian CNIC, income certificate or salary slip, recent electricity bill and a bonafide certificate signed by your Principal/HOD.",
-  url:"https://alkhidmat.net/programs/education", via:"Alkhidmat Foundation Pakistan"
+  url:"https://alkhidmat.net/programs/education", via:"Alkhidmat Foundation Pakistan",
+  institution:"Government / public-sector institutions in Pakistan", fundingType:"partial", portal:"scholarships.alkhidmat.org (when the annual window opens)"
 },
 {
   id:"benazir-undergrad", name:"Benazir Undergraduate Scholarship (formerly Ehsaas)", country:"Pakistan (study at home)", region:"Pakistan",
@@ -967,7 +1001,8 @@ var SCHOLARSHIPS = [
   coverage:["100% of semester tuition fee (as per actual)","Rs 40,000 per year living stipend (HEC’s published figure)","Covers the full 4–5 years of your degree if you keep meeting the progress rules","50% of awards reserved for female students; 2% for students with disabilities"],
   eligibility:["Newly admitted, regular full-time undergraduate at an HEC-recognised public-sector university","Admitted on open merit — self-finance, evening and distance-learning students are NOT eligible","Genuine financial need (guides commonly cite a family income ceiling around Rs 45,000/month — HEC publishes no figure on its programme page, so check the round’s own notice)","Not receiving any other scholarship at the same time"],
   apply:"When HEC opens a round: apply online on the HEC Ehsaas/Benazir portal, then submit the printed form to YOUR university’s Financial Aid Office (not to HEC). Right now the portal is closed — watch your university’s Financial Aid Office and HEC announcements, and ignore any site claiming a round is open without an HEC notice.",
-  url:"https://www.scholarship.ac.pk/scholarship/ehsaas-undergraduate-scholarship/", via:"Benazir Income Support Programme (BISP) · implemented with HEC"
+  url:"https://www.hec.gov.pk/english/scholarshipsgrants/Ehsaas/Pages/default.aspx", via:"Benazir Income Support Programme (BISP) · implemented with HEC",
+  institution:"HEC-recognised public universities in Pakistan", fundingType:"need", portal:"HEC portal — currently closed, no new round announced", directApply:false
 },
 {
   id:"honhaar", name:"CM Punjab Honhaar Scholarship", country:"Pakistan (study at home)", region:"Pakistan",
@@ -978,7 +1013,8 @@ var SCHOLARSHIPS = [
   coverage:["100% of tuition fees for the full 4–5 year degree","Tuition only — hostel, transport and books are not covered","No age limit; open to male and female students"],
   eligibility:["Punjab domicile","Enrolled in a selected discipline at a selected institution (new Fall entrants, plus continuing students at public institutions in later phases)","Minimum Intermediate marks: 70% (science) / 65% (arts & social sciences) at public-sector universities — other institution types have their own cut-offs","Family monthly income below Rs 350,000 (public institutions) / below Rs 500,000 (federal & private institutions), proven by an income affidavit on e-stamp paper"],
   apply:"Apply online only at honhaarscholarship.punjabhec.gov.pk when a phase opens: register with your CNIC/B-Form, enter Matric & Intermediate details exactly as printed, add your university registration number and the e-stamp income affidavit, and submit. No hard copy and no fee.",
-  url:"https://honhaarscholarship.punjabhec.gov.pk/", via:"Punjab Higher Education Commission (PHEC)"
+  url:"https://honhaarscholarship.punjabhec.gov.pk/", via:"Punjab Higher Education Commission (PHEC)",
+  institution:"Selected institutions in Punjab", fundingType:"tuition", portal:"honhaarscholarship.punjabhec.gov.pk"
 }
 ];
 
@@ -1035,6 +1071,10 @@ function daysChip(s){
   var txt = n===0 ? "Closes today" : (n===1 ? "1 day left" : n+" days left");
   return '<span class="days-left '+cls+'">'+txt+' · '+fmtDate(s.deadline)+'</span>';
 }
+/* Funding-type labels for the filter and the cards. fundingType is set per
+   record from its existing funding/stipend text — never invented. */
+var FUNDING_TYPE_LABELS = {full:"Fully Funded", partial:"Partially Funded", tuition:"Tuition Only", need:"Need-Based"};
+function fundingTypeLabel(s){ return FUNDING_TYPE_LABELS[s.fundingType] || s.funding; }
 function deadlineKindLabel(s){
   if(s.deadlineKind==="verified") return "Verified deadline";
   if(s.deadlineKind==="expected") return "Expected date — not a confirmed deadline";
@@ -1069,13 +1109,16 @@ function cardHTML(s){
     + '<dl class="meta">'
     + '<div><dt>Level</dt><dd>'+s.levelLabel+'</dd></div>'
     + '<div><dt>Funding</dt><dd>'+s.funding+'</dd></div>'
+    + '<div><dt>Institution</dt><dd>'+(s.institution||"—")+'</dd></div>'
+    + '<div><dt>Funding type</dt><dd>'+fundingTypeLabel(s)+'</dd></div>'
     + '<div class="wide"><dt>Stipend / value</dt><dd>'+s.stipend+'</dd></div>'
     + '<div class="wide"><dt>Deadline</dt><dd>'+s.deadlineLabel+'</dd></div>'
     + '</dl>'
     + daysChip(s)
+    + '<p style="font-size:.8rem;color:var(--ink2);margin:6px 0 0">Last verified: '+(s.lastVerified||"6 Dec 2026")+'</p>'
     + '<div class="card-tools"><button class="tool-btn'+((window.__savedIds && window.__savedIds.has(s.id)) ? ' saved' : '')+'" data-save="'+s.id+'" type="button">'+((window.__savedIds && window.__savedIds.has(s.id)) ? '&check; Saved' : '&star; Save')+'</button><button class="tool-btn'+((window.__appMap && window.__appMap.has(s.id)) ? ' tracking' : '')+'" data-track="'+s.id+'" type="button">'+((window.__appMap && window.__appMap.has(s.id)) ? '&check; Tracking: '+window.__appMap.get(s.id).statusLabel : 'Track application')+'</button></div>'
     + '<div class="actions"><button class="btn ghost" data-open="'+s.id+'" type="button">Full details</button>'
-    + '<a class="btn primary" href="'+s.url+'" target="_blank" rel="noopener">Apply / Official ↗</a></div>'
+    + '<a class="btn primary" href="'+s.url+'" target="_blank" rel="noopener">'+(s.directApply===false ? 'Official page ↗' : 'Apply / Official ↗')+'</a></div>'
     + '</article>';
 }
 
@@ -1091,6 +1134,7 @@ function currentFilters(){
     country:fCountry.value,
     status:document.getElementById("fStatus").value,
     ielts:document.getElementById("fIelts").value,
+    funding:document.getElementById("fFunding").value,
     sort:document.getElementById("fSort").value
   };
 }
@@ -1111,6 +1155,7 @@ function matches(s,f){
     if(f.status==="soon" && d!=="upcoming") return false; /* legacy value */
   }
   if(f.ielts==="no" && s.ielts!=="no") return false;
+  if(f.funding!=="all" && s.fundingType!==f.funding) return false;
   if(f.q){
     var q = normText(f.q);
     /* "no IELTS" / "no-ielts" is a requirement, not words to match literally. */
@@ -1122,7 +1167,8 @@ function matches(s,f){
     if(q){
       var ieltsText = s.ielts==="no" ? "no ielts ielts not required" : (s.ielts==="required" ? "ielts required" : "ielts varies");
       var hay = normText(s.name+" "+s.country+" "+s.region+" "+s.levelLabel+" "+s.blurb+" "+s.funding
-        +" "+s.stipend+" "+(s.stipendNum||"")+" "+s.deadlineLabel+" "+s.apply+" "+s.via+" "
+        +" "+fundingTypeLabel(s)+" "+(s.institution||"")+" "+(s.portal||"")+" "
+        +s.stipend+" "+(s.stipendNum||"")+" "+s.deadlineLabel+" "+s.apply+" "+s.via+" "
         + s.coverage.join(" ")+" "+s.eligibility.join(" ")+" "+ieltsText+" "+derivedStatus(s)
         +" "+(derivedStatus(s)==="closing" ? "closing soon" : ""));
       var words = q.split(/\s+/);
@@ -1147,7 +1193,7 @@ function render(){
   bindCards();
   if(window.__refreshAuthButtons){ window.__refreshAuthButtons(); }
 }
-["fSearch","fLevel","fCountry","fStatus","fIelts","fSort"].forEach(function(id){
+["fSearch","fLevel","fCountry","fStatus","fIelts","fFunding","fSort"].forEach(function(id){
   document.getElementById(id).addEventListener("input",render);
   document.getElementById(id).addEventListener("change",render);
 });
@@ -1165,6 +1211,10 @@ function openSheet(id){
     + statusBadge(s) + ' &nbsp;' + daysChip(s)
     +'<div class="kv"><div><dt>Level</dt><dd>'+s.levelLabel+'</dd></div>'
     +'<div><dt>Funding</dt><dd>'+s.funding+'</dd></div>'
+    +'<div><dt>Funding type</dt><dd>'+fundingTypeLabel(s)+'</dd></div>'
+    +'<div><dt>Institution</dt><dd>'+(s.institution||"—")+'</dd></div>'
+    +'<div><dt>Funded by</dt><dd>'+s.via+'</dd></div>'
+    +'<div><dt>Application portal</dt><dd>'+(s.portal||"See the official page")+'</dd></div>'
     +'<div><dt>Stipend / value</dt><dd>'+s.stipend+'</dd></div></div>'
     +'<p>'+s.blurb+'</p>'
     +'<h3>What it covers</h3><ul>'+cov+'</ul>'
@@ -1172,7 +1222,8 @@ function openSheet(id){
     +'<h3>How to apply</h3><p>'+s.apply+'</p>'
     +'<p><strong>Deadline:</strong> '+s.deadlineLabel+' <em style="font-size:.85rem">('+deadlineKindLabel(s)+')</em></p>'
     +'<p style="font-size:.85rem;color:var(--ink2)">Last verified: '+(s.lastVerified||"6 Dec 2026")+' — confirm the deadline and eligibility on the official page before applying.</p>'
-    +'<a class="apply" href="'+s.url+'" target="_blank" rel="noopener">Go to the official page ↗</a>'
+    +(s.directApply===false ? '<p style="font-size:.85rem;color:var(--ink2)"><strong>No direct online application:</strong> this scheme has no online application portal (or its portal is currently closed). Use the official page below and follow the steps under “How to apply”.</p>' : '')
+    +'<a class="apply" href="'+s.url+'" target="_blank" rel="noopener">'+(s.directApply===false ? 'Go to the official programme page ↗' : 'Go to the official page ↗')+'</a>'
     +'<div class="card-tools" style="margin-top:16px"><button class="tool-btn'+((window.__savedIds && window.__savedIds.has(s.id)) ? ' saved' : '')+'" data-save="'+s.id+'" type="button">'+((window.__savedIds && window.__savedIds.has(s.id)) ? '&check; Saved' : '&star; Save')+'</button><button class="tool-btn'+((window.__appMap && window.__appMap.has(s.id)) ? ' tracking' : '')+'" data-track="'+s.id+'" type="button">'+((window.__appMap && window.__appMap.has(s.id)) ? '&check; Tracking: '+window.__appMap.get(s.id).statusLabel : 'Track application')+'</button></div>'
     +'<p style="font-size:.85rem;color:var(--ink2);margin-top:14px">Details checked 6 December 2026. Programmes change terms between cycles — confirm stipend, deadline and eligibility on the official page before applying.</p>';
   overlay.classList.add("open");
@@ -1235,6 +1286,7 @@ document.querySelectorAll("[data-chip]").forEach(function(btn){
     document.getElementById("fLevel").value="all";
     document.getElementById("fStatus").value="all";
     document.getElementById("fIelts").value="all";
+    document.getElementById("fFunding").value="all";
     fCountry.value="all";
     if(c==="open") document.getElementById("fStatus").value="open";
     if(c==="bachelor") document.getElementById("fLevel").value="bachelor";
