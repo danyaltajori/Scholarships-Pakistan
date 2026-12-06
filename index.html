@@ -97,6 +97,9 @@
   .badge.open{background:var(--ok-bg);color:var(--ok)}
   .badge.soon{background:var(--amber-bg);color:var(--amber)}
   .badge.closed{background:var(--surface2);color:var(--ink2)}
+  .badge.closing{background:var(--red-bg);color:var(--red)}
+  .badge.upcoming{background:var(--gold-bg);color:var(--amber)}
+  .badge.rolling{background:var(--ok-bg);color:var(--ok)}
   .card h3{margin:0;font-size:1.32rem;line-height:1.2;font-weight:700}
   .card .blurb{margin:0;color:var(--ink2);font-size:.93rem;flex:0}
   .meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;font-size:.86rem;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);padding:10px 0}
@@ -303,16 +306,16 @@
     </div>
 
     <div class="stats">
-      <div class="stat"><b>27</b><span>programmes listed — 17 abroad + 10 for studying in Pakistan</span></div>
-      <div class="stat"><b>13</b><span>destination countries &amp; regions covered</span></div>
-      <div class="stat"><b>13</b><span>programmes open for application right now</span></div>
-      <div class="stat"><b>100%</b><span>of listings link to the official application route</span></div>
+      <div class="stat"><b id="statTotal">27</b><span>programmes listed — <span id="statSplit">17 abroad + 10 for studying in Pakistan</span></span></div>
+      <div class="stat"><b id="statCountries">13</b><span>destination countries &amp; regions covered</span></div>
+      <div class="stat"><b id="statOpen">14</b><span>programmes open for application right now</span></div>
+      <div class="stat"><b id="statClosing">5</b><span>closing within the next 14 days — apply first</span></div>
     </div>
 
     <div class="urgent" role="alert">
       <div>
-        <h3>Closing in days: Commonwealth Shared Scholarships (UK)</h3>
-        <p>Fully funded UK Master’s — £1,712/month stipend (£2,000 in London), full tuition and return airfare. Applications close <strong>8 December 2026, 16:00 GMT</strong>. If your documents are ready, this is the one to finish first.</p>
+        <h3 id="urgentTitle">Closing in days: Commonwealth Shared Scholarships (UK)</h3>
+        <p id="urgentText">Fully funded UK Master’s — £1,712/month stipend (£2,000 in London), full tuition and return airfare. Applications close <strong>8 December 2026, 16:00 GMT</strong>. If your documents are ready, this is the one to finish first.</p>
       </div>
       <div class="days"><b id="urgentDays">—</b><span>days left</span></div>
     </div>
@@ -363,8 +366,10 @@
         <label>Status
           <select id="fStatus">
             <option value="all">Any status</option>
-            <option value="open">Open now</option>
-            <option value="soon">Opening soon</option>
+            <option value="open">Open now — can apply</option>
+            <option value="closing">Closing soon (within 14 days)</option>
+            <option value="upcoming">Opening soon</option>
+            <option value="rolling">Rolling — no deadline</option>
             <option value="closed">Closed — prepare for next cycle</option>
           </select>
         </label>
@@ -396,9 +401,9 @@
     <table class="ctable">
       <thead><tr><th>Scheme</th><th>Who it is for</th><th>What you get</th><th>Status (6 Dec 2026)</th></tr></thead>
       <tbody>
-        <tr><td><button data-open="ramzan-talent" type="button" style="background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--green2);cursor:pointer;text-align:left">Ramzan Talent Scholarship</button></td><td>Diploma / BS / Master’s students in need, anywhere in Pakistan. Orphans prioritised. No other scholarship allowed.</td><td>25%–100% of tuition for one year (reapply yearly)</td><td><strong>OPEN — closes 18 Dec 2026</strong></td></tr>
-        <tr><td><button data-open="peef" type="button" style="background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--green2);cursor:pointer;text-align:left">PEEF (Punjab)</button></td><td>Punjab domicile, 60%+, family income ≤ Rs 60,000/month. Special Quota: orphans, minorities, disabled, BPS 1–4 children.</td><td>Monthly stipend Rs 2,500–9,000 by level + tuition support</td><td><strong>OPEN — KP/FATA call closes 15 Dec 2026</strong>; Master’s call closes 30 Dec 2026; Punjab outreach is proactive</td></tr>
-        <tr><td><button data-open="hec-balochistan-fata" type="button" style="background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--green2);cursor:pointer;text-align:left">HEC Balochistan &amp; FATA (Phase-III, Batch-V)</button></td><td>Balochistan or erstwhile FATA domicile, 60%+ in FSc or equivalent, age 22 or younger. 1,000 awards — 500 each region.</td><td>Tuition + living support (HEC terms), any discipline at HEC-recognised universities</td><td><strong>OPEN — closes 14 Dec 2026</strong></td></tr>
+        <tr><td><button data-open="ramzan-talent" type="button" style="background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--green2);cursor:pointer;text-align:left">Ramzan Talent Scholarship</button></td><td>Diploma / BS / Master’s students in need, anywhere in Pakistan. Orphans prioritised. No other scholarship allowed.</td><td>25%–100% of tuition for one year (reapply yearly)</td><td><strong>CLOSING SOON — closes 18 Dec 2026</strong></td></tr>
+        <tr><td><button data-open="peef" type="button" style="background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--green2);cursor:pointer;text-align:left">PEEF (Punjab)</button></td><td>Punjab domicile, 60%+, family income ≤ Rs 60,000/month. Special Quota: orphans, minorities, disabled, BPS 1–4 children.</td><td>Monthly stipend Rs 2,500–9,000 by level + tuition support</td><td><strong>CLOSING SOON — KP/FATA call closes 15 Dec 2026</strong>; Master’s call closes 30 Dec 2026; Punjab outreach is proactive</td></tr>
+        <tr><td><button data-open="hec-balochistan-fata" type="button" style="background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--green2);cursor:pointer;text-align:left">HEC Balochistan &amp; FATA (Phase-III, Batch-V)</button></td><td>Balochistan or erstwhile FATA domicile, 60%+ in FSc or equivalent, age 22 or younger. 1,000 awards — 500 each region.</td><td>Tuition + living support (HEC terms), any discipline at HEC-recognised universities</td><td><strong>CLOSING SOON — closes 14 Dec 2026</strong></td></tr>
         <tr><td><button data-open="diya-pakistan" type="button" style="background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--green2);cursor:pointer;text-align:left">Diya Pakistan</button></td><td>BS / Master’s students with 60%+ and genuine need. School &amp; Inter via government schools only.</td><td>Partial help, case by case — cheque via your institute</td><td><strong>OPEN — rolling, no deadline</strong></td></tr>
         <tr><td><button data-open="papa-jani" type="button" style="background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--green2);cursor:pointer;text-align:left">Papa Jani (Parwaaz)</button></td><td><strong>Orphans only</strong> — Class 9 to Bachelor’s, anywhere in Pakistan.</td><td>100% of fees + admission, exam fees &amp; books, paid to the institution</td><td><strong>OPEN ALL YEAR — no deadline</strong></td></tr>
         <tr><td><button data-open="bait-ul-mal" type="button" style="background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--green2);cursor:pointer;text-align:left">Pakistan Bait-ul-Mal (IFA Education)</button></td><td>Merit-seat students in government institutions, household income &lt; Rs 74,000/month.</td><td>Fees incl. boarding paid directly to your institution</td><td><strong>OPEN — rolling, via your institution</strong></td></tr>
@@ -668,13 +673,20 @@
 
 
 <script>
-var TODAY = new Date(); TODAY.setHours(0,0,0,0);
+/* "Today" in Asia/Karachi (UTC+5, no daylight saving), so every deadline
+   countdown is calculated in PKT no matter where the visitor is. */
+function pktToday(){
+  var now = new Date();
+  var pkt = new Date(now.getTime() + (now.getTimezoneOffset() + 300) * 60000);
+  return new Date(pkt.getFullYear(), pkt.getMonth(), pkt.getDate());
+}
+var TODAY = pktToday();
 
 var SCHOLARSHIPS = [
 {
   id:"commonwealth-shared", name:"Commonwealth Shared Scholarships", country:"United Kingdom", region:"UK",
   levels:["master"], levelLabel:"Master’s", funding:"Fully Funded", status:"open",
-  deadline:"2026-12-08", deadlineLabel:"8 December 2026 · 16:00 GMT", stipend:"£1,712 / month", stipendNum:1712,
+  deadline:"2026-12-08", deadlineKind:"verified", lastVerified:"6 Dec 2026", deadlineLabel:"8 December 2026 · 16:00 GMT", stipend:"£1,712 / month", stipendNum:1712,
   ielts:"varies", work:0, minCgpa:"mid",
   blurb:"Joint CSC + UK university award for students who could not otherwise afford a UK Master’s. Pakistan is an eligible country.",
   coverage:["Full approved tuition fees","Return airfare to the UK","£1,712/month stipend (£2,000/month in London)","Thesis & study travel grants","Child allowance for eligible single parents (£622/month first child)"],
@@ -685,7 +697,7 @@ var SCHOLARSHIPS = [
 {
   id:"gates-cambridge", name:"Gates Cambridge Scholarship", country:"United Kingdom", region:"UK",
   levels:["master","phd"], levelLabel:"Master’s · PhD", funding:"Fully Funded", status:"open",
-  deadline:"2026-12-08", deadlineLabel:"8 Dec 2026 or 6 Jan 2027 — set by your course", stipend:"£23,152 / year", stipendNum:1929,
+  deadline:"2026-12-08", deadlineKind:"verified", lastVerified:"6 Dec 2026", deadlineLabel:"8 Dec 2026 or 6 Jan 2027 — set by your course", stipend:"£23,152 / year", stipendNum:1929,
   ielts:"required", work:0, minCgpa:"high",
   blurb:"Full-cost award for outstanding postgraduate study at the University of Cambridge. ~70 scholarships a year, two-thirds for PhD students.",
   coverage:["Full Cambridge tuition (University Composition Fee)","£23,152/year maintenance (2026–27 rate)","Return economy airfare","Visa & Immigration Health Surcharge costs","Academic development funding"],
@@ -696,7 +708,7 @@ var SCHOLARSHIPS = [
 {
   id:"csc-china", name:"Chinese Government Scholarship (CSC) — Type A via HEC", country:"China", region:"Asia",
   levels:["bachelor","master","phd"], levelLabel:"Bachelor’s · Master’s · PhD", funding:"Fully Funded", status:"open",
-  deadline:"2027-01-05", deadlineLabel:"5 January 2027 · 16:00 PKT (HEC portal)", stipend:"RMB 2,500–3,500 / month", stipendNum:410,
+  deadline:"2027-01-05", deadlineKind:"verified", lastVerified:"6 Dec 2026", deadlineLabel:"5 January 2027 · 16:00 PKT (HEC portal)", stipend:"RMB 2,500–3,500 / month", stipendNum:410,
   ielts:"no", work:0, minCgpa:"low",
   blurb:"China’s flagship award, nominated through HEC. 61 seats for Pakistan in 2027–28: 25 Bachelor’s, 21 Master’s, 15 PhD.",
   coverage:["Full tuition waiver","Free university dormitory (or accommodation subsidy)","RMB 2,500/month (BS), 3,000 (MS), 3,500 (PhD)","Comprehensive medical insurance"],
@@ -707,7 +719,7 @@ var SCHOLARSHIPS = [
 {
   id:"stipendium", name:"Stipendium Hungaricum", country:"Hungary", region:"Europe",
   levels:["bachelor","master","phd"], levelLabel:"Bachelor’s · Master’s · PhD", funding:"Fully Funded", status:"open",
-  deadline:"2027-01-15", deadlineLabel:"15 January 2027 · 14:00 CET", stipend:"HUF 43,700 / month + housing support", stipendNum:120,
+  deadline:"2027-01-15", deadlineKind:"verified", lastVerified:"6 Dec 2026", deadlineLabel:"15 January 2027 · 14:00 CET", stipend:"HUF 43,700 / month + housing support", stipendNum:120,
   ielts:"varies", work:0, minCgpa:"low",
   blurb:"Hungary’s flagship scholarship and one of the largest for Pakistanis — around 400 seats (200 BS, 100 MS, 30 PhD + one-tier masters).",
   coverage:["Full tuition exemption","Monthly stipend HUF 43,700 (BS/MS) — higher for PhD","Accommodation contribution / free dormitory","Medical insurance"],
@@ -718,7 +730,7 @@ var SCHOLARSHIPS = [
 {
   id:"erasmus", name:"Erasmus Mundus Joint Masters", country:"Europe (2+ countries)", region:"Europe",
   levels:["master"], levelLabel:"Master’s", funding:"Fully Funded", status:"open",
-  deadline:"2027-01-31", deadlineLabel:"Varies by programme — most close Oct 2026 – Jan 2027", stipend:"€1,400 / month", stipendNum:1400,
+  deadline:"2027-01-31", deadlineKind:"varies", lastVerified:"6 Dec 2026", deadlineLabel:"Varies by programme — most close Oct 2026 – Jan 2027", stipend:"€1,400 / month", stipendNum:1400,
   ielts:"varies", work:0, minCgpa:"mid",
   blurb:"Study a joint Master’s at universities in at least two European countries and graduate with a joint degree. 200+ programmes, each with its own deadline.",
   coverage:["Full participation costs / tuition","€1,400/month for up to 24 months (max €33,600)","Travel, visa and insurance costs covered from the grant"],
@@ -729,7 +741,7 @@ var SCHOLARSHIPS = [
 {
   id:"eiffel", name:"Eiffel Excellence Scholarship", country:"France", region:"Europe",
   levels:["master","phd"], levelLabel:"Master’s · PhD", funding:"Partial — monthly allowance", status:"open",
-  deadline:"2027-01-06", deadlineLabel:"6 January 2027 — French institutions submit to Campus France", stipend:"€1,181 / month (Master’s)", stipendNum:1181,
+  deadline:"2027-01-06", deadlineKind:"verified", lastVerified:"6 Dec 2026", deadlineLabel:"6 January 2027 — French institutions submit to Campus France", stipend:"€1,181 / month (Master’s)", stipendNum:1181,
   ielts:"varies", work:0, minCgpa:"mid",
   blurb:"France’s award for top international students. You cannot apply yourself — a French university must nominate you, so secure admission first.",
   coverage:["€1,181/month for Master’s (12–36 months), €1,800/month for PhD (up to 12 months)","International travel, local transport and insurance allowances","Note: Eiffel does NOT pay tuition — many French public universities charge low fees"],
@@ -740,7 +752,7 @@ var SCHOLARSHIPS = [
 {
   id:"turkiye", name:"Türkiye Burslari (Türkiye Scholarships)", country:"Türkiye", region:"Europe",
   levels:["bachelor","master","phd"], levelLabel:"Bachelor’s · Master’s · PhD", funding:"Fully Funded", status:"soon",
-  deadline:"2027-02-20", deadlineLabel:"Expected 10 Jan – 20 Feb 2027 (same window every year)", stipend:"₺6,500–13,000 / month by level", stipendNum:300,
+  deadline:"2027-02-20", deadlineKind:"expected", lastVerified:"6 Dec 2026", deadlineLabel:"Expected 10 Jan – 20 Feb 2027 (same window every year)", stipend:"₺6,500–13,000 / month by level", stipendNum:300,
   ielts:"no", work:0, minCgpa:"low",
   blurb:"One of the world’s most complete scholarships: tuition, stipend, flights, health insurance AND a free one-year Turkish language course. No IELTS, no application fee.",
   coverage:["Full tuition + university placement","Monthly stipend (Achievement rates 2026: ₺6,500 BS / ₺9,500 MS / ₺13,000 PhD)","Return flight ticket","Health insurance","Free 1-year Turkish language course"],
@@ -751,7 +763,7 @@ var SCHOLARSHIPS = [
 {
   id:"australia-awards", name:"Australia Awards Scholarships", country:"Australia", region:"Oceania",
   levels:["master"], levelLabel:"Master’s only", funding:"Fully Funded", status:"soon",
-  deadline:"2027-04-30", deadlineLabel:"Next round: 1 Feb – 30 Apr 2027 (for 2028 start)", stipend:"Full tuition + living contribution", stipendNum:900,
+  deadline:"2027-04-30", deadlineKind:"expected", lastVerified:"6 Dec 2026", deadlineLabel:"Next round: 1 Feb – 30 Apr 2027 (for 2028 start)", stipend:"Full tuition + living contribution", stipendNum:900,
   ielts:"required", work:5, minCgpa:"mid",
   blurb:"Australian Government award for mid-career Pakistani professionals. Master’s only, with a strict experience and IELTS bar — and a 2-year return condition.",
   coverage:["Full tuition fees","Return air travel","One-off establishment allowance","Contribution to living expenses","Overseas Student Health Cover (OSHC)"],
@@ -762,7 +774,7 @@ var SCHOLARSHIPS = [
 {
   id:"gks", name:"Global Korea Scholarship (GKS)", country:"South Korea", region:"Asia",
   levels:["bachelor","master","phd"], levelLabel:"Bachelor’s · Master’s · PhD", funding:"Fully Funded", status:"soon",
-  deadline:"2027-02-25", deadlineLabel:"Expected February 2027 (2026 window: 12–25 Feb)", stipend:"₩1,000,000+ / month + airfare", stipendNum:700,
+  deadline:"2027-02-25", deadlineKind:"expected", lastVerified:"6 Dec 2026", deadlineLabel:"Expected February 2027 (2026 window: 12–25 Feb)", stipend:"₩1,000,000+ / month + airfare", stipendNum:700,
   ielts:"no", work:0, minCgpa:"low",
   blurb:"South Korea’s government scholarship with one of the lowest GPA floors of any flagship award (2.64/4.0). Pakistan’s 2026 graduate Embassy-Track quota was 8.",
   coverage:["Full tuition","Monthly living allowance + settlement & completion grants","Return economy airfare","Korean language training (1 year, graduate track)","Medical insurance"],
@@ -773,7 +785,7 @@ var SCHOLARSHIPS = [
 {
   id:"fulbright", name:"Fulbright Degree Program (USEFP)", country:"United States", region:"North America",
   levels:["master","phd"], levelLabel:"Master’s · PhD", funding:"Fully Funded", status:"closed",
-  deadline:"2027-04-01", deadlineLabel:"Last cycle closed 1 Apr 2026 — next call expected early 2027", stipend:"Tuition + living stipend (US rates)", stipendNum:2000,
+  deadline:"2027-04-01", deadlineKind:"expected", lastVerified:"6 Dec 2026", deadlineLabel:"Last cycle closed 1 Apr 2026 — next call expected early 2027", stipend:"Tuition + living stipend (US rates)", stipendNum:2000,
   ielts:"varies", work:0, minCgpa:"vlow",
   blurb:"The flagship US scholarship for Pakistanis, run by USEFP for 75+ years. Around 100 new scholars a year. No minimum CGPA — but GRE is compulsory.",
   coverage:["Full tuition","Living stipend","Return airfare","Health insurance","Required textbooks allowance"],
@@ -784,7 +796,7 @@ var SCHOLARSHIPS = [
 {
   id:"chevening", name:"Chevening Scholarship", country:"United Kingdom", region:"UK",
   levels:["master"], levelLabel:"Master’s (1 year)", funding:"Fully Funded", status:"closed",
-  deadline:"2027-10-06", deadlineLabel:"Last cycle closed 6 Oct 2026 — next opens August 2027", stipend:"Full tuition + monthly stipend", stipendNum:1600,
+  deadline:"2027-10-06", deadlineKind:"expected", lastVerified:"6 Dec 2026", deadlineLabel:"Last cycle closed 6 Oct 2026 — next opens August 2027", stipend:"Full tuition + monthly stipend", stipendNum:1600,
   ielts:"varies", work:2, minCgpa:"mid",
   blurb:"The UK Government’s flagship award for future leaders. Pakistan is consistently one of the largest Chevening countries in the world.",
   coverage:["Full tuition for a 1-year UK Master’s","Monthly living stipend","Return economy flight to the UK","Arrival & homeward allowances, visa fee covered"],
@@ -795,7 +807,7 @@ var SCHOLARSHIPS = [
 {
   id:"commonwealth-masters", name:"Commonwealth Master’s & PhD Scholarships", country:"United Kingdom", region:"UK",
   levels:["master","phd"], levelLabel:"Master’s · PhD", funding:"Fully Funded", status:"closed",
-  deadline:"2027-10-20", deadlineLabel:"Last cycle closed 20 Oct 2026 — next opens September 2027", stipend:"£1,712 / month", stipendNum:1712,
+  deadline:"2027-10-20", deadlineKind:"expected", lastVerified:"6 Dec 2026", deadlineLabel:"Last cycle closed 20 Oct 2026 — next opens September 2027", stipend:"£1,712 / month", stipendNum:1712,
   ielts:"varies", work:0, minCgpa:"high",
   blurb:"The main Commonwealth route for Pakistanis, nominated through HEC. You cannot apply to the CSC directly — HEC nomination is the only way in.",
   coverage:["Full tuition & examination fees","Return airfare","£1,712/month stipend (£2,000/month in London)","Study travel grant & warm clothing allowance","Child allowance for eligible scholars"],
@@ -806,7 +818,7 @@ var SCHOLARSHIPS = [
 {
   id:"daad", name:"DAAD — EPOS & Research Grants", country:"Germany", region:"Europe",
   levels:["master","phd","postdoc"], levelLabel:"Master’s · PhD · Research", funding:"Fully Funded", status:"closed",
-  deadline:"2026-10-15", deadlineLabel:"EPOS deadlines vary by course (many in Oct); PhD portal closed 31 Aug 2026", stipend:"€992 / month (MS) · €1,400 (PhD)", stipendNum:992,
+  deadline:"2026-10-15", deadlineKind:"varies", lastVerified:"6 Dec 2026", deadlineLabel:"EPOS deadlines vary by course (many in Oct); PhD portal closed 31 Aug 2026", stipend:"€992 / month (MS) · €1,400 (PhD)", stipendNum:992,
   ielts:"varies", work:2, minCgpa:"mid",
   blurb:"Germany’s route for Pakistanis runs through EPOS (development-related Master’s) and the Helmut-Schmidt programme — plus full PhD research grants. Public universities charge no tuition.",
   coverage:["€992/month (Master’s) or €1,400/month (PhD)","Health, accident & liability insurance","Travel allowance","Possible rent subsidy & family supplements","EPOS: tuition where a course charges it"],
@@ -817,7 +829,7 @@ var SCHOLARSHIPS = [
 {
   id:"mext", name:"MEXT Scholarship (Japan)", country:"Japan", region:"Asia",
   levels:["bachelor","master","phd"], levelLabel:"Bachelor’s · Master’s · PhD", funding:"Fully Funded", status:"closed",
-  deadline:"2027-05-26", deadlineLabel:"Next Embassy window expected Apr–May 2027 (2026: 26 May research / 5 Jun undergraduate)", stipend:"¥117,000–145,000 / month", stipendNum:950,
+  deadline:"2027-05-26", deadlineKind:"expected", lastVerified:"6 Dec 2026", deadlineLabel:"Next Embassy window expected Apr–May 2027 (2026: 26 May research / 5 Jun undergraduate)", stipend:"¥117,000–145,000 / month", stipendNum:950,
   ielts:"no", work:0, minCgpa:"mid",
   blurb:"Japan’s government scholarship with NO IELTS at any stage — selection runs on written exams and an interview at the Embassy of Japan in Islamabad.",
   coverage:["Full tuition & exam fee exemption","¥117,000/month (UG), ¥144,000 (Master’s), ¥145,000 (PhD)","Return air ticket to Japan","Regional supplemental allowances"],
@@ -828,7 +840,7 @@ var SCHOLARSHIPS = [
 {
   id:"fulbright-scholar", name:"Fulbright Scholar Program (USEFP)", country:"United States", region:"North America",
   levels:["postdoc"], levelLabel:"Postdoc / Lectureship", funding:"Fully Funded", status:"closed",
-  deadline:"2027-10-28", deadlineLabel:"Last cycle closed 28 Oct 2026 — announced each summer", stipend:"Living stipend + research allowance", stipendNum:1500,
+  deadline:"2027-10-28", deadlineKind:"expected", lastVerified:"6 Dec 2026", deadlineLabel:"Last cycle closed 28 Oct 2026 — announced each summer", stipend:"Living stipend + research allowance", stipendNum:1500,
   ielts:"no", work:5, minCgpa:"high",
   blurb:"For established Pakistani academics and professionals: up to 10 months of lecturing and/or postdoctoral research at a US university.",
   coverage:["International airfare","Living stipend","Incidental research allowance","Health insurance","Funding for one accompanying dependent"],
@@ -839,7 +851,7 @@ var SCHOLARSHIPS = [
 {
   id:"hec-overseas", name:"HEC Overseas Scholarships (Phase-III)", country:"Worldwide — Top 200 universities", region:"Multiple",
   levels:["master","phd"], levelLabel:"MS/MPhil · PhD", funding:"Fully Funded (HEC)", status:"closed",
-  deadline:"2027-08-28", deadlineLabel:"Batch-IV closed 28 Aug 2026 — watch HEC for Batch-V", stipend:"Up to $1,600 / month maintenance", stipendNum:1600,
+  deadline:"2027-08-28", deadlineKind:"expected", lastVerified:"6 Dec 2026", deadlineLabel:"Batch-IV closed 28 Aug 2026 — watch HEC for Batch-V", stipend:"Up to $1,600 / month maintenance", stipendNum:1600,
   ielts:"varies", work:0, minCgpa:"mid",
   blurb:"HEC’s own flagship: study at a QS/THE top-200 university in priority fields, with placement support via DAAD, Campus France, CSC and others.",
   coverage:["Maintenance up to $1,600/month (24 months MS / 48 months PhD)","Tuition contribution up to $4,000/year","Health insurance up to $600/year","Airfare up to PKR 250,000 per one-way journey"],
@@ -850,7 +862,7 @@ var SCHOLARSHIPS = [
 {
   id:"knowledge-corridor", name:"US–Pakistan Knowledge Corridor (PhD)", country:"United States", region:"North America",
   levels:["phd"], levelLabel:"PhD only", funding:"Fully Funded (HEC)", status:"open",
-  deadline:"2027-03-30", deadlineLabel:"Rolling — HEC lists Fall 2027 closing around 30 March", stipend:"Tuition + stipend at US partner rates", stipendNum:1800,
+  deadline:"2027-03-30", deadlineKind:"expected", lastVerified:"6 Dec 2026", deadlineLabel:"Rolling — HEC lists Fall 2027 closing around 30 March", stipend:"Tuition + stipend at US partner rates", stipendNum:1800,
   ielts:"varies", work:0, minCgpa:"mid",
   blurb:"HEC’s PhD-only corridor into QS top-100 US universities, in two categories: top-50 and 51–100. The most generous HEC route still listed open.",
   coverage:["Tuition support at partner US universities","Living stipend","Health insurance","Return airfare"],
@@ -861,7 +873,7 @@ var SCHOLARSHIPS = [
 {
   id:"hec-need", name:"HEC Need-Based Scholarships", country:"Pakistan (study at home)", region:"Pakistan",
   levels:["bachelor"], levelLabel:"Undergraduate", funding:"Tuition + stipend (local)", status:"open", rolling:true,
-  deadline:"2027-12-31", deadlineLabel:"Rolling — through your university’s Financial Aid Office", stipend:"Tuition support + monthly stipend", stipendNum:60,
+  deadline:"2027-12-31", deadlineKind:"rolling", lastVerified:"6 Dec 2026", deadlineLabel:"Rolling — through your university’s Financial Aid Office", stipend:"Tuition support + monthly stipend", stipendNum:60,
   ielts:"no", work:0, minCgpa:"vlow",
   blurb:"For students already enrolled at Pakistani public universities whose families cannot afford fees. Not glamorous — but real money, at home, every semester.",
   coverage:["Tuition fee support","Monthly stipend contribution","Administered by your own university"],
@@ -872,7 +884,7 @@ var SCHOLARSHIPS = [
 {
   id:"ramzan-talent", name:"Ramzan Talent Scholarship", country:"Pakistan (study at home)", region:"Pakistan",
   levels:["bachelor","master"], levelLabel:"Diploma · Bachelor’s · Master’s", funding:"Tuition 25%–100%", status:"open",
-  deadline:"2026-12-18", deadlineLabel:"18 December 2026 — apply online only", stipend:"25%–100% of tuition fees", stipendNum:250,
+  deadline:"2026-12-18", deadlineKind:"verified", lastVerified:"6 Dec 2026", deadlineLabel:"18 December 2026 — apply online only", stipend:"25%–100% of tuition fees", stipendNum:250,
   ielts:"no", work:0, minCgpa:"vlow",
   blurb:"Private family-funded (Qazi Family) tuition scholarship for students already admitted to a recognised college or university in Pakistan. Orphans get priority. Closes in days — apply now.",
   coverage:["25% to 100% of tuition fees — percentage decided by the selection board","One year per award — you reapply each year","Paid to your guardian’s bank account, JazzCash or Easypaisa","No application fee at any stage"],
@@ -883,7 +895,7 @@ var SCHOLARSHIPS = [
 {
   id:"peef", name:"PEEF — Punjab Educational Endowment Fund", country:"Pakistan (study at home)", region:"Pakistan",
   levels:["bachelor","master"], levelLabel:"Intermediate · Bachelor’s · Master’s", funding:"Stipend + tuition support", status:"open",
-  deadline:"2026-12-15", deadlineLabel:"15 December 2026 for the KP / FATA merged-districts call — Punjab calls run through the year", stipend:"Rs 3,000–9,000 / month by level", stipendNum:110,
+  deadline:"2026-12-15", deadlineKind:"verified", lastVerified:"6 Dec 2026", deadlineLabel:"15 December 2026 for the KP / FATA merged-districts call — Punjab calls run through the year", stipend:"Rs 3,000–9,000 / month by level", stipendNum:110,
   ielts:"no", work:0, minCgpa:"low",
   blurb:"Punjab’s big merit-cum-need fund. For most Punjab students PEEF contacts YOU from board results — plus advertised Special Quota and Master’s calls you apply for yourself. A separate KP merged-districts call closes 15 Dec 2026.",
   coverage:["Monthly stipend — e.g. Graduation Rs 2,500 (day scholar) / Rs 4,000 (boarder); Master’s Rs 7,500 / Rs 9,000 on published PEEF rates (check current call)","Tuition support at partner institutions","Special Quota seats for orphans, minorities, disabled students, children of BPS 1–4 government servants and children of civilians martyred in terrorism"],
@@ -894,7 +906,7 @@ var SCHOLARSHIPS = [
 {
   id:"hec-balochistan-fata", name:"HEC Undergraduate Scholarships — Balochistan & Erstwhile FATA (Phase-III, Batch-V)", country:"Pakistan (study at home)", region:"Pakistan",
   levels:["bachelor"], levelLabel:"Undergraduate", funding:"Tuition + living support (HEC)", status:"open",
-  deadline:"2026-12-14", deadlineLabel:"14 December 2026 — online applications only", stipend:"Tuition + living support (HEC terms)", stipendNum:100,
+  deadline:"2026-12-14", deadlineKind:"verified", lastVerified:"6 Dec 2026", deadlineLabel:"14 December 2026 — online applications only", stipend:"Tuition + living support (HEC terms)", stipendNum:100,
   ielts:"no", work:0, minCgpa:"low",
   blurb:"HEC’s 1,000 undergraduate scholarships for Balochistan and erstwhile FATA students — 500 seats each region — for any discipline at HEC-recognised universities across Pakistan. Closes 14 December 2026.",
   coverage:["1,000 awards: 500 for Balochistan, 500 for erstwhile FATA","Undergraduate study in any discipline at HEC-recognised public or private universities / degree-awarding institutions","HEC provides scholarship funding only — you secure your own admission"],
@@ -905,7 +917,7 @@ var SCHOLARSHIPS = [
 {
   id:"diya-pakistan", name:"Diya Pakistan Scholarship", country:"Pakistan (study at home)", region:"Pakistan",
   levels:["bachelor","master"], levelLabel:"Bachelor’s · Master’s", funding:"Partial — need-based", status:"open", rolling:true,
-  deadline:"2027-12-31", deadlineLabel:"Rolling — no fixed deadline; apply early in your academic year", stipend:"Partial help — amount set case by case", stipendNum:80,
+  deadline:"2027-12-31", deadlineKind:"rolling", lastVerified:"6 Dec 2026", deadlineLabel:"Rolling — no fixed deadline; apply early in your academic year", stipend:"Partial help — amount set case by case", stipendNum:80,
   ielts:"no", work:0, minCgpa:"low",
   blurb:"One of Pakistan’s oldest need-based charities (Rawalpindi). Modest, real help with education costs for BS and Master’s students in genuine financial difficulty — orphans and disabled students included.",
   coverage:["Partial financial assistance toward education costs — amount depends on your need, costs and available funds","Cheque is sent through your institute after approval","School / Intermediate students are covered too — but only through their government school, not online"],
@@ -916,7 +928,7 @@ var SCHOLARSHIPS = [
 {
   id:"papa-jani", name:"Papa Jani (Parwaaz) Scholarship — Pakistan Sweet Home", country:"Pakistan (study at home)", region:"Pakistan",
   levels:["bachelor"], levelLabel:"Class 9 to Bachelor’s", funding:"Fully Funded — 100% fees", status:"open", rolling:true,
-  deadline:"2027-12-31", deadlineLabel:"Open all year — no deadline, apply whenever your documents are ready", stipend:"100% of fees, paid to your institution", stipendNum:300,
+  deadline:"2027-12-31", deadlineKind:"rolling", lastVerified:"6 Dec 2026", deadlineLabel:"Open all year — no deadline, apply whenever your documents are ready", stipend:"100% of fees, paid to your institution", stipendNum:300,
   ielts:"no", work:0, minCgpa:"vlow",
   blurb:"For orphan students only. Pakistan Sweet Home’s Parwaaz programme pays 100% of tuition, admission, exam fees and books — directly to your school, college or university. 50+ active scholars; applications never close.",
   coverage:["100% of tuition fees — paid directly to your institution, never via an agent","Admission fees and exam fees covered","Books covered","Support can continue from school through university (Bachelor’s)"],
@@ -927,7 +939,7 @@ var SCHOLARSHIPS = [
 {
   id:"bait-ul-mal", name:"Pakistan Bait-ul-Mal — Education Assistance (IFA)", country:"Pakistan (study at home)", region:"Pakistan",
   levels:["bachelor","master"], levelLabel:"Undergraduate · Master’s (public sector)", funding:"Fees paid to institution", status:"open", rolling:true,
-  deadline:"2027-12-31", deadlineLabel:"Rolling — applications accepted through the year via your institution", stipend:"University fees incl. boarding, paid direct", stipendNum:150,
+  deadline:"2027-12-31", deadlineKind:"rolling", lastVerified:"6 Dec 2026", deadlineLabel:"Rolling — applications accepted through the year via your institution", stipend:"University fees incl. boarding, paid direct", stipendNum:150,
   ielts:"no", work:0, minCgpa:"low",
   blurb:"Federal welfare fund for poor and deserving students on merit seats in government colleges and universities. Bait-ul-Mal pays your fees (including hostel/boarding) straight to your institution.",
   coverage:["University / college fees paid directly to the institution by crossed cheque","Boarding / hostel charges included","Orphans are a priority group across Bait-ul-Mal programmes"],
@@ -938,7 +950,7 @@ var SCHOLARSHIPS = [
 {
   id:"alkhidmat", name:"Alkhidmat Academic Scholarship (Alfalah Scheme)", country:"Pakistan (study at home)", region:"Pakistan",
   levels:["bachelor","master"], levelLabel:"Intermediate · DAE · BS · Master’s · MBBS/Engineering", funding:"Monthly stipend", status:"closed",
-  deadline:"2027-10-31", deadlineLabel:"Last window closed 31 October 2026 — next window expected August–October 2027", stipend:"Up to Rs 9,000 / month (Rs 108,000 / year)", stipendNum:160,
+  deadline:"2027-10-31", deadlineKind:"expected", lastVerified:"6 Dec 2026", deadlineLabel:"Last window closed 31 October 2026 — next window expected August–October 2027", stipend:"Up to Rs 9,000 / month (Rs 108,000 / year)", stipendNum:160,
   ielts:"no", work:0, minCgpa:"mid",
   blurb:"Alkhidmat Foundation’s flagship merit-cum-need scholarship — 71,885+ beneficiaries to date. Pays a monthly stipend and, for university students, can pay semester fees directly to the university.",
   coverage:["Monthly stipend up to Rs 9,000 (annual ceiling Rs 108,000) — published tier rates include ~Rs 8,000/month for medical & engineering, ~Rs 6,500 for BS (Hons)/Master’s, ~Rs 4,000 for Intermediate/DAE (confirm the current call)","Semester fees paid directly to the university for selected higher-education scholars","Mentorship, career counselling and talent awards for position holders"],
@@ -949,7 +961,7 @@ var SCHOLARSHIPS = [
 {
   id:"benazir-undergrad", name:"Benazir Undergraduate Scholarship (formerly Ehsaas)", country:"Pakistan (study at home)", region:"Pakistan",
   levels:["bachelor"], levelLabel:"Undergraduate (4–5 year degrees)", funding:"Full tuition + Rs 40,000 / year", status:"closed",
-  deadline:"2027-06-30", deadlineLabel:"Portal currently closed — no new round announced by HEC yet", stipend:"Full tuition + Rs 40,000 / year stipend", stipendNum:220,
+  deadline:"2027-06-30", deadlineKind:"varies", lastVerified:"6 Dec 2026", deadlineLabel:"Portal currently closed — no new round announced by HEC yet", stipend:"Full tuition + Rs 40,000 / year stipend", stipendNum:220,
   ielts:"no", work:0, minCgpa:"vlow",
   blurb:"Pakistan’s largest need-based undergraduate programme (BISP-funded, run with HEC) for low-income students at public universities. When a round opens it fills fast — be document-ready before it does.",
   coverage:["100% of semester tuition fee (as per actual)","Rs 40,000 per year living stipend (HEC’s published figure)","Covers the full 4–5 years of your degree if you keep meeting the progress rules","50% of awards reserved for female students; 2% for students with disabilities"],
@@ -960,7 +972,7 @@ var SCHOLARSHIPS = [
 {
   id:"honhaar", name:"CM Punjab Honhaar Scholarship", country:"Pakistan (study at home)", region:"Pakistan",
   levels:["bachelor"], levelLabel:"Undergraduate (BS · MBBS · BDS)", funding:"100% tuition", status:"closed",
-  deadline:"2027-11-09", deadlineLabel:"Phase-IV closed 9 November 2026 — watch PHEC for the next phase", stipend:"100% of tuition for the full degree", stipendNum:400,
+  deadline:"2027-11-09", deadlineKind:"expected", lastVerified:"6 Dec 2026", deadlineLabel:"Phase-IV closed 9 November 2026 — watch PHEC for the next phase", stipend:"100% of tuition for the full degree", stipendNum:400,
   ielts:"no", work:0, minCgpa:"mid",
   blurb:"Punjab’s merit scholarship paying 100% of tuition for the full undergraduate degree — 50,000 new awards in the 2026 phase. Punjab domicile only; selection is pure merit (30% Matric + 70% Intermediate).",
   coverage:["100% of tuition fees for the full 4–5 year degree","Tuition only — hostel, transport and books are not covered","No age limit; open to male and female students"],
@@ -980,20 +992,73 @@ function fmtDate(iso){
   var d = new Date(iso+"T12:00:00");
   return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
 }
+/* Status is DERIVED from the deadline (in PKT), never hand-set:
+   rolling  = rolling admissions, no single deadline
+   upcoming = not open yet (application window is in the future)
+   closing  = verified deadline within 14 days and still open
+   open     = open with a verified deadline more than 14 days away,
+              or open with expected / varying dates
+   closed   = verified deadline has passed, or the cycle is closed.
+   s.status is only the cycle state from the source (open/soon/closed). */
+function derivedStatus(s){
+  if(s.rolling || s.deadlineKind==="rolling") return "rolling";
+  if(s.status==="soon") return "upcoming";
+  if(s.status==="closed") return "closed";
+  if(s.deadlineKind==="varies" || s.deadlineKind==="expected") return "open";
+  var n = daysUntil(s.deadline);
+  if(n < 0) return "closed";
+  if(n <= 14) return "closing";
+  return "open";
+}
 function statusBadge(s){
-  if(s.status==="open") return '<span class="badge open">● Open now</span>';
-  if(s.status==="soon") return '<span class="badge soon">Opening soon</span>';
+  var d = derivedStatus(s);
+  if(d==="open") return '<span class="badge open">● Open now</span>';
+  if(d==="closing") return '<span class="badge closing">● Closing soon</span>';
+  if(d==="upcoming") return '<span class="badge upcoming">○ Opening soon</span>';
+  if(d==="rolling") return '<span class="badge rolling">● Rolling — open all year</span>';
   return '<span class="badge closed">Closed — next cycle</span>';
 }
 function daysChip(s){
-  if(s.rolling) return '<span class="days-left cool">Rolling — no single deadline</span>';
+  var d = derivedStatus(s);
+  if(d==="rolling") return '<span class="days-left cool">Rolling — no single deadline</span>';
+  if(d==="upcoming") return '<span class="days-left warm">Upcoming — expected window, see details</span>';
+  if(d==="closed"){
+    if(s.deadlineKind==="expected") return '<span class="days-left">Next cycle (expected) · '+fmtDate(s.deadline)+'</span>';
+    if(s.deadlineKind==="varies") return '<span class="days-left">Next cycle — date not announced yet</span>';
+    return '<span class="days-left">See full details for next-cycle dates</span>';
+  }
+  if(s.deadlineKind==="expected") return '<span class="days-left warm">Expected around '+fmtDate(s.deadline)+'</span>';
+  if(s.deadlineKind==="varies") return '<span class="days-left warm">Dates vary by programme — see details</span>';
   var n = daysUntil(s.deadline);
-  if(s.status==="closed") return '<span class="days-left">See full details for next-cycle dates</span>';
-  if(n < 0) return '<span class="days-left warm">Window dates vary — see details</span>';
+  if(n < 0) return '<span class="days-left warm">Deadline has passed — see details</span>';
   var cls = n<=14 ? "hot" : (n<=60 ? "warm" : "cool");
   var txt = n===0 ? "Closes today" : (n===1 ? "1 day left" : n+" days left");
   return '<span class="days-left '+cls+'">'+txt+' · '+fmtDate(s.deadline)+'</span>';
 }
+function deadlineKindLabel(s){
+  if(s.deadlineKind==="verified") return "Verified deadline";
+  if(s.deadlineKind==="expected") return "Expected date — not a confirmed deadline";
+  if(s.deadlineKind==="rolling") return "Rolling admissions — no single deadline";
+  return "Dates vary by programme";
+}
+
+/* Hero statistics are computed from the actual records, so they can never
+   go stale the way the old hardcoded "13 open / 100% official" figures did. */
+function renderStats(){
+  var total = SCHOLARSHIPS.length;
+  var abroad = SCHOLARSHIPS.filter(function(s){ return s.region!=="Pakistan"; }).length;
+  var countries = {};
+  SCHOLARSHIPS.forEach(function(s){ countries[s.country]=1; });
+  var openNow = SCHOLARSHIPS.filter(function(s){ var d=derivedStatus(s); return d==="open"||d==="closing"||d==="rolling"; }).length;
+  var closing = SCHOLARSHIPS.filter(function(s){ return derivedStatus(s)==="closing"; }).length;
+  function set(id, v){ var el=document.getElementById(id); if(el) el.textContent=v; }
+  set("statTotal", total);
+  var sp=document.getElementById("statSplit"); if(sp) sp.textContent = abroad+" abroad + "+(total-abroad)+" for studying in Pakistan";
+  set("statCountries", Object.keys(countries).length);
+  set("statOpen", openNow);
+  set("statClosing", closing);
+}
+renderStats();
 
 var grid = document.getElementById("grid");
 function cardHTML(s){
@@ -1029,27 +1094,56 @@ function currentFilters(){
     sort:document.getElementById("fSort").value
   };
 }
+function normText(x){
+  return String(x == null ? "" : x).toLowerCase()
+    .replace(/[\u2019']/g,"").replace(/(\d),(\d)/g,"$1$2").replace(/[^a-z0-9]+/g," ").replace(/\s+/g," ").trim();
+}
 function matches(s,f){
   if(f.level!=="all" && s.levels.indexOf(f.level)<0) return false;
   if(f.country!=="all" && s.region!==f.country) return false;
-  if(f.status!=="all" && s.status!==f.status) return false;
+  if(f.status!=="all"){
+    var d = derivedStatus(s);
+    if(f.status==="open" && !(d==="open" || d==="closing" || d==="rolling")) return false;
+    if(f.status==="closing" && d!=="closing") return false;
+    if(f.status==="upcoming" && d!=="upcoming") return false;
+    if(f.status==="rolling" && d!=="rolling") return false;
+    if(f.status==="closed" && d!=="closed") return false;
+    if(f.status==="soon" && d!=="upcoming") return false; /* legacy value */
+  }
   if(f.ielts==="no" && s.ielts!=="no") return false;
   if(f.q){
-    var hay=(s.name+" "+s.country+" "+s.region+" "+s.levelLabel+" "+s.blurb+" "+s.funding).toLowerCase();
-    var words=f.q.split(/\s+/);
-    for(var i=0;i<words.length;i++){ if(hay.indexOf(words[i])<0) return false; }
+    var q = normText(f.q);
+    /* "no IELTS" / "no-ielts" is a requirement, not words to match literally. */
+    var noIelts = /\bno ielts\b/.test(q) || /\bwithout ielts\b/.test(q);
+    if(noIelts){
+      if(s.ielts!=="no") return false;
+      q = q.replace(/\bno ielts\b/g,"").replace(/\bwithout ielts\b/g,"").trim();
+    }
+    if(q){
+      var ieltsText = s.ielts==="no" ? "no ielts ielts not required" : (s.ielts==="required" ? "ielts required" : "ielts varies");
+      var hay = normText(s.name+" "+s.country+" "+s.region+" "+s.levelLabel+" "+s.blurb+" "+s.funding
+        +" "+s.stipend+" "+(s.stipendNum||"")+" "+s.deadlineLabel+" "+s.apply+" "+s.via+" "
+        + s.coverage.join(" ")+" "+s.eligibility.join(" ")+" "+ieltsText+" "+derivedStatus(s)
+        +" "+(derivedStatus(s)==="closing" ? "closing soon" : ""));
+      var words = q.split(/\s+/);
+      for(var i=0;i<words.length;i++){
+        var w = words[i];
+        if(hay.indexOf(w)<0) return false;
+      }
+    }
   }
   return true;
 }
 function render(){
   var f=currentFilters();
   var list=SCHOLARSHIPS.filter(function(s){return matches(s,f);});
-  if(f.sort==="deadline"){ var rank={open:0,soon:1,closed:2}; list.sort(function(a,b){ if(rank[a.status]!==rank[b.status]) return rank[a.status]-rank[b.status]; return a.deadline<b.deadline?-1:1; }); }
+  if(f.sort==="deadline"){ var rank={closing:0,open:1,rolling:2,upcoming:3,closed:4}; list.sort(function(a,b){ var ra=rank[derivedStatus(a)], rb=rank[derivedStatus(b)]; if(ra!==rb) return ra-rb; var da=(derivedStatus(a)==="rolling")?"9999-12-31":a.deadline, db=(derivedStatus(b)==="rolling")?"9999-12-31":b.deadline; return da<db?-1:1; }); }
   if(f.sort==="name"){ list.sort(function(a,b){ return a.name<b.name?-1:1; }); }
   grid.innerHTML=list.map(cardHTML).join("");
   document.getElementById("emptyState").style.display=list.length? "none":"block";
   document.getElementById("countLine").innerHTML="Showing <b>"+list.length+"</b> of "+SCHOLARSHIPS.length+" programmes"
-    + (f.status==="open" ? " — these are open right now. Apply early: portals slow down near deadlines." : "");
+    + (f.status==="open" ? " — these are open right now. Apply early: portals slow down near deadlines." : "")
+    + (f.status==="closing" ? " — closing within 14 days. Apply first." : "");
   bindCards();
   if(window.__refreshAuthButtons){ window.__refreshAuthButtons(); }
 }
@@ -1076,7 +1170,8 @@ function openSheet(id){
     +'<h3>What it covers</h3><ul>'+cov+'</ul>'
     +'<h3>Who can apply</h3><ul>'+eli+'</ul>'
     +'<h3>How to apply</h3><p>'+s.apply+'</p>'
-    +'<p><strong>Deadline:</strong> '+s.deadlineLabel+'</p>'
+    +'<p><strong>Deadline:</strong> '+s.deadlineLabel+' <em style="font-size:.85rem">('+deadlineKindLabel(s)+')</em></p>'
+    +'<p style="font-size:.85rem;color:var(--ink2)">Last verified: '+(s.lastVerified||"6 Dec 2026")+' — confirm the deadline and eligibility on the official page before applying.</p>'
     +'<a class="apply" href="'+s.url+'" target="_blank" rel="noopener">Go to the official page ↗</a>'
     +'<div class="card-tools" style="margin-top:16px"><button class="tool-btn'+((window.__savedIds && window.__savedIds.has(s.id)) ? ' saved' : '')+'" data-save="'+s.id+'" type="button">'+((window.__savedIds && window.__savedIds.has(s.id)) ? '&check; Saved' : '&star; Save')+'</button><button class="tool-btn'+((window.__appMap && window.__appMap.has(s.id)) ? ' tracking' : '')+'" data-track="'+s.id+'" type="button">'+((window.__appMap && window.__appMap.has(s.id)) ? '&check; Tracking: '+window.__appMap.get(s.id).statusLabel : 'Track application')+'</button></div>'
     +'<p style="font-size:.85rem;color:var(--ink2);margin-top:14px">Details checked 6 December 2026. Programmes change terms between cycles — confirm stipend, deadline and eligibility on the official page before applying.</p>';
@@ -1087,13 +1182,20 @@ function openSheet(id){
 function closeSheet(){ overlay.classList.remove("open"); }
 overlay.addEventListener("click",function(e){ if(e.target===overlay) closeSheet(); });
 document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeSheet(); });
+/* Delegated once: every [data-open] button (cards, calendar, Pakistan table,
+   checker results, My Space) is handled by this single listener, so re-rendering
+   can no longer stack duplicate listeners on the same button. */
+var __cardsBound = false;
 function bindCards(){
-  var btns=document.querySelectorAll("[data-open]");
-  for(var i=0;i<btns.length;i++){ btns[i].addEventListener("click",function(){ openSheet(this.getAttribute("data-open")); }); }
+  if(__cardsBound) return; __cardsBound = true;
+  document.addEventListener("click", function(e){
+    var b = (e.target && e.target.closest) ? e.target.closest("[data-open]") : null;
+    if(b) openSheet(b.getAttribute("data-open"));
+  });
 }
 
 /* calendar */
-var calItems = SCHOLARSHIPS.filter(function(s){ return s.status!=="closed" && !s.rolling; })
+var calItems = SCHOLARSHIPS.filter(function(s){ var d=derivedStatus(s); return (d==="open"||d==="closing") && s.deadlineKind==="verified"; })
   .sort(function(a,b){ return a.deadline<b.deadline?-1:1; }).slice(0,9);
 document.getElementById("calGrid").innerHTML = calItems.map(function(s){
   var d=new Date(s.deadline+"T12:00:00");
@@ -1103,10 +1205,20 @@ document.getElementById("calGrid").innerHTML = calItems.map(function(s){
 }).join("");
 bindCards();
 
-/* urgent countdown */
+/* Urgent strip: derived from the nearest verified deadline that is still
+   open (in PKT), not a hardcoded date — it updates itself as deadlines pass. */
 (function(){
-  var n=daysUntil("2026-12-08"); var el=document.getElementById("urgentDays");
-  el.textContent = n>0 ? n : (n===0 ? "0" : "—");
+  var box = document.querySelector(".urgent");
+  var upcoming = SCHOLARSHIPS.filter(function(s){ var d=derivedStatus(s); return (d==="open"||d==="closing") && s.deadlineKind==="verified"; })
+    .sort(function(a,b){ return a.deadline<b.deadline?-1:1; });
+  if(!upcoming.length){ if(box) box.style.display="none"; return; }
+  var s = upcoming[0], n = daysUntil(s.deadline);
+  var t = document.getElementById("urgentTitle");
+  if(t) t.textContent = "Closing in days: " + s.name + " (" + s.country + ")";
+  var p = document.getElementById("urgentText");
+  if(p) p.textContent = s.funding + " " + s.levelLabel + " — " + s.stipend + ". Applications close " + s.deadlineLabel + ". If your documents are ready, this is the one to finish first.";
+  var el = document.getElementById("urgentDays");
+  if(el) el.textContent = n>0 ? n : (n===0 ? "0" : "—");
 })();
 
 /* hero search + chips */
