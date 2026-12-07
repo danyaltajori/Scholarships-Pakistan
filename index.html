@@ -64,8 +64,8 @@
   .topbar{background:var(--green);color:#F4F6F8}
   .topbar .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px;font-size:.86rem}
   .topbar strong{letter-spacing:.02em}
-  .mainnav nav{display:flex;gap:4px;flex-wrap:wrap}
-  .mainnav nav a{color:#F4F6F8;text-decoration:none;padding:14px 10px;border-radius:6px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+  .mainnav nav{display:flex;gap:2px;flex-wrap:wrap}
+  .mainnav nav a{color:#F4F6F8;text-decoration:none;padding:12px 7px;border-radius:6px;font-weight:600;font-size:.92rem;min-height:44px;display:inline-flex;align-items:center}
   .mainnav nav a:hover{background:rgba(255,255,255,.14)}
 
   /* hero */
@@ -358,7 +358,7 @@
      within its parent's height). ---- */
   .topbar{position:static}
   .mainnav{position:sticky;top:0;z-index:50;background:var(--green);color:#F4F6F8;box-shadow:0 2px 14px rgba(0,0,0,.18)}
-  .mainnav .wrap{padding-top:0;padding-bottom:0}
+  .mainnav .wrap{padding-top:0;padding-bottom:0;max-width:1320px}
   .topbar .wrap{padding-top:8px;padding-bottom:8px}
   .brand{display:inline-flex;align-items:center;gap:10px;color:#F4F6F8;text-decoration:none;min-height:44px}
   .brand-name{font-weight:800;letter-spacing:.01em;line-height:1.15}
@@ -385,11 +385,16 @@
   .visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
   .topbar .wrap>*{min-width:0}
   .mainnav nav{min-width:0;max-width:100%}
+  /* Nav is one row at desktop widths (widened wrap + tighter links fit all
+     13 links at 1280px). Below 1280px it becomes the single-row scrollable
+     strip already used on mobile, instead of wrapping to two rows. */
+  @media (max-width:1280px){
+    .mainnav nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px;width:100%}
+    .mainnav nav::-webkit-scrollbar{display:none}
+    .mainnav nav a{white-space:nowrap;flex-shrink:0}
+  }
   @media (max-width:960px){
     .topbar .wrap{flex-direction:column;align-items:stretch;gap:6px}
-    .mainnav nav{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px;width:100%}
-    .mainnav nav::-webkit-scrollbar{display:none}
-    .mainnav nav a{white-space:nowrap}
     .topbar .auth-area{justify-content:flex-start}
   }
 
@@ -722,10 +727,10 @@
   .dash-welcome #profileCompletion{color:#D7DEE6}
   .dash-welcome .profile-bar{height:10px;background:rgba(255,255,255,.22)}
 
-  /* Dash nav: silver hover; scroll-margin so anchored sections land just below the sticky main nav (nav is 110px desktop — 13 links wrap to two rows, the pre-existing layout — and 55px tablet/mobile where it is one scrollable row, so 118px clears it everywhere). */
+  /* Dash nav: silver hover; scroll-margin so anchored sections land just below the sticky main nav (Phase 2 final QA: nav is one row, 47-49px at every width, so 65px clears it everywhere). */
   .dash-nav a:hover{border-color:var(--gold);color:var(--green2)}
   .dash-nav a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-  #mySpace,#mySpace .dash-card,#mySpaceContent>h3,#recList,#savedList,#appList{scroll-margin-top:118px}
+  #mySpace,#mySpace .dash-card,#mySpaceContent>h3,#recList,#savedList,#appList{scroll-margin-top:65px}
 
   /* Dash cards: silver top rule, Newsreader titles in navy. */
   .dash-card{border-top:3px solid var(--silver)}
