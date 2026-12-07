@@ -20,13 +20,29 @@ rules_version = '2';
 // (local data is never wiped by a failed cloud load), but cloud sync for the
 // dashboard does not work until these rules are published.
 //
+// FEEDBACK (added 8 Dec 2026):
+// Anonymous feedback lives in a top-level "feedback" collection (one
+// document per submission). Anyone — including signed-out visitors — may
+// CREATE a document, but only with exactly the five allowed fields and
+// valid values (rating 1-5, one of six categories, message 10-1000
+// characters, recommend true/false, createdAt timestamp). No name, email,
+// IP or identifier is ever stored. Only the site owner may READ feedback:
+// replace REPLACE_WITH_OWNER_UID below with the owner's Firebase Auth
+// UID before publishing. Until these rules are published, every feedback
+// submission fails with permission-denied and the form says so honestly.
+// There is no server-side rate limiting or CAPTCHA here — that needs
+// Cloud Functions (see BACKEND_PLAN.md). Client-side controls (honeypot,
+// 5-second minimum, one submission per browser per day) only slow abuse.
+//
 // DESIGN:
 // - There is NO public Firestore data. The scholarship directory is inline
 //   HTML, not Firestore. Every document lives under users/{userId}/... and
 //   belongs to exactly one signed-in user.
 // - A user can read/write ONLY their own documents: request.auth.uid must
-//   equal the {userId} in the path. There is no admin role, no client-side
-//   role flag, and no path any user can write to someone else's data.
+//   equal the {userId} in the path. There is no admin role flag on any user
+//   document; the only admin capability is reading the anonymous feedback
+//   collection, gated on a single owner UID written into these rules, and
+//   no path lets any user write to someone else's data.
 // - Unauthenticated access is denied everywhere (verified live 7 Dec 2026:
 //   unauthenticated REST reads, lists and writes all returned 403
 //   PERMISSION_DENIED against the currently published rules).
@@ -41,9 +57,12 @@ rules_version = '2';
 //
 // HOW TO PUBLISH (owner action, Firebase console):
 // 1. Open https://console.firebase.google.com/project/scholarships-pakistan/firestore/rules
-// 2. Replace the whole rules text with this file.
-// 3. Click Publish.
-// 4. Sign in on the live site (https://danyaltajori.github.io/Scholarships-Pakistan/)
+// 2. Replace REPLACE_WITH_OWNER_UID in the feedback rules below with your
+//    Firebase Auth UID (console > Authentication > Users > your account's
+//    User UID). Until you do, the feedback dashboard shows "not configured".
+// 3. Replace the whole rules text with this file.
+// 4. Click Publish.
+// 5. Sign in on the live site (https://danyaltajori.github.io/Scholarships-Pakistan/)
 //    and check that a save, a tracker update, a profile save and a checklist
 //    tick all persist after signing out and back in on a second device.
 //    If the "Cloud saving is not available right now" note appears under
@@ -124,6 +143,28 @@ service cloud.firestore {
       match /reports/{docId} {
         allow read, write: if isOwner(userId);
       }
+    }
+
+    // Anonymous feedback (top-level collection, not under users/{uid}/).
+    // Create is open to everyone, including signed-out visitors, but
+    // only with exactly the five allowed fields and valid values.
+    // rating uses "in [1,2,3,4,5]" rather than "is int" because the
+    // Firestore SDK may store a whole number as a double; numeric
+    // equality in rules treats 4 and 4.0 as the same value.
+    match /feedback/{docId} {
+      allow create: if request.resource.data.keys().hasOnly(['rating', 'category', 'message', 'recommend', 'createdAt'])
+        && request.resource.data.rating in [1, 2, 3, 4, 5]
+        && request.resource.data.category in ['website', 'information', 'search', 'checker', 'bug', 'suggestions']
+        && request.resource.data.message is string
+        && request.resource.data.message.size() >= 10
+        && request.resource.data.message.size() <= 1000
+        && request.resource.data.recommend is bool
+        && request.resource.data.createdAt is timestamp;
+      // Owner-only read. Replace REPLACE_WITH_OWNER_UID with the site
+      // owner's Firebase Auth UID before publishing these rules.
+      allow read: if request.auth != null
+        && request.auth.uid == "REPLACE_WITH_OWNER_UID";
+      allow update, delete: if false;
     }
 
     // Everything else: denied. No public collections, no admin collection,

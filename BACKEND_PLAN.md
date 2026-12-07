@@ -185,3 +185,22 @@ subcollections with `request.auth.uid == userId`. With an admin, add:
 - No migration of the directory into Firestore — the directory stays
   inline HTML until a separate decision is made; moving it would need
   its own plan (public read rules, admin-only writes, cache behaviour).
+
+## 8. Feedback & Rating — spam controls (implemented 8 Dec 2026)
+
+Anonymous feedback (top-level `feedback` collection) is live on the site
+with these controls, and no backend:
+
+- Firestore rules validate every create: exactly five fields, rating in
+  [1..5], category in the six-value enum, message 10–1000 chars, recommend
+  boolean, createdAt timestamp. Reads are owner-UID-only.
+- Client-side: hidden honeypot field, 5-second minimum between first
+  seeing the form and submitting, one submission per browser per 24 hours
+  (localStorage — per browser, not per person).
+- No average rating is published on the public site; the owner-only
+  dashboard shows totals only from real documents.
+
+NOT implemented (still needs Cloud Functions): server-side rate limiting,
+CAPTCHA / App Check, cross-browser duplicate detection, and abuse
+reporting on feedback. Until those exist, the rules validation is the
+real defence; the client-side controls only slow casual abuse.

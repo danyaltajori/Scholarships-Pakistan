@@ -69,8 +69,8 @@
   .topbar{background:var(--green);color:#F4F6F8}
   .topbar .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px;font-size:.86rem}
   .topbar strong{letter-spacing:.02em}
-  .mainnav nav{display:flex;gap:2px;flex-wrap:wrap}
-  .mainnav nav a{color:#F4F6F8;text-decoration:none;padding:12px 7px;border-radius:6px;font-weight:600;font-size:.92rem;min-height:44px;display:inline-flex;align-items:center}
+  .mainnav nav{display:flex;gap:0;flex-wrap:wrap}
+  .mainnav nav a{color:#F4F6F8;text-decoration:none;padding:12px 5px;border-radius:6px;font-weight:600;font-size:.90rem;min-height:44px;display:inline-flex;align-items:center}
   .mainnav nav a:hover{background:rgba(255,255,255,.14)}
 
   /* hero */
@@ -330,6 +330,38 @@
   .auth-row .btn{flex:1}
   .auth-error{background:var(--red-bg);color:var(--red);border:1px solid var(--red);border-radius:9px;padding:10px 14px;margin-top:14px;font-size:.92rem}
   .auth-note{font-size:.85rem;color:var(--ink2);margin-top:14px}
+
+  /* ---- Feedback & Rating (8 Dec 2026) ---- */
+  .fb-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .fb-form{max-width:46rem}
+  .fb-fieldset{border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 16px;background:var(--surface)}
+  .fb-fieldset legend{font-weight:800;font-size:.95rem;padding:0 6px}
+  .fb-fieldset p{margin:4px 0 10px;color:var(--ink2);font-size:.9rem}
+  .fb-stars{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:2px}
+  .fb-stars input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+  .fb-stars label{font-size:2rem;line-height:1;cursor:pointer;color:var(--silver);padding:6px;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px}
+  .fb-stars label:hover,.fb-stars label:hover~label{color:var(--green2)}
+  .fb-stars input:checked~label{color:var(--green2)}
+  .fb-stars input:focus-visible+label{outline:3px solid var(--gold);outline-offset:2px}
+  .fb-cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .fb-cats label{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:9px;padding:10px 12px;cursor:pointer;min-height:44px;font-weight:600;font-size:.92rem}
+  .fb-cats label:has(input:checked){border-color:var(--green2);background:var(--gold-bg)}
+  .fb-cats input{width:20px;height:20px;min-height:20px;accent-color:var(--green);flex:none}
+  .fb-field{display:block;font-size:.85rem;font-weight:700;color:var(--ink2);margin:0 0 16px}
+  .fb-field textarea{width:100%;font:inherit;font-weight:400;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:9px;padding:10px;margin-top:5px}
+  .fb-error{color:var(--red);font-size:.88rem;margin:6px 0 0;font-weight:700}
+  .fb-ok{background:var(--ok-bg);color:var(--ok);border:1.5px solid var(--ok);border-radius:9px;padding:12px 14px;font-size:.95rem}
+  .fb-hp{position:absolute!important;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  .fb-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+  .fb-stat{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .fb-stat b{display:block;font-size:1.4rem;font-family:"Newsreader",serif}
+  .fb-stat span{font-size:.78rem;color:var(--ink2)}
+  .fb-bar{display:grid;grid-template-columns:54px 1fr 40px;gap:8px;align-items:center;margin:6px 0;font-size:.88rem}
+  .fb-bar .track{height:12px;background:var(--surface2);border-radius:6px;overflow:hidden}
+  .fb-bar .track i{display:block;height:12px;background:var(--green2);border-radius:6px}
+  .fb-item{border-top:1px solid var(--line);padding:10px 0}
+  .fb-item p{margin:4px 0}
+  @media(max-width:640px){.fb-cats{grid-template-columns:1fr}.fb-stats{grid-template-columns:repeat(2,1fr)}}
   .auth-loading{font-size:.9rem;color:var(--ink2)}
 
   /* ================= UI/UX upgrade (frontend only) =================
@@ -845,6 +877,7 @@
       <a href="#privacy">Privacy</a>
       <a href="#advertise">Advertise</a>
       <a href="#mySpace">Dashboard</a>
+      <a href="#feedback">Feedback</a>
     </nav>
   </div>
 </div>
@@ -963,7 +996,7 @@
         <div class="profile-bar" aria-hidden="true"><i id="profileBarFill" style="width:0%"></i></div>
         <p id="profileCompletion">Profile completion: 0% — save your profile to get started.</p>
       </div>
-      <nav class="dash-nav" aria-label="Dashboard sections"><a href="#dashProfile">Profile</a><a href="#dashProgress">Progress &amp; deadlines</a><a href="#dashOutcomes">Outcomes</a><a href="#dashActivity">Activity</a><a href="#dashNotifs">Notifications</a><a href="#dashChecklist">Documents</a><a href="#recList">Recommended</a><a href="#savedList">Saved</a><a href="#appList">Applications</a><a href="#dashSettings">Settings</a></nav>
+      <nav class="dash-nav" aria-label="Dashboard sections"><a href="#dashProfile">Profile</a><a href="#dashProgress">Progress &amp; deadlines</a><a href="#dashOutcomes">Outcomes</a><a href="#dashActivity">Activity</a><a href="#dashNotifs">Notifications</a><a href="#dashChecklist">Documents</a><a href="#recList">Recommended</a><a href="#savedList">Saved</a><a href="#appList">Applications</a><a href="#dashSettings">Settings</a><a href="#dashFeedbackAdmin">Feedback</a></nav>
       <p id="cloudNote" class="cloud-note" hidden></p>
       <div class="dash-grid">
         <div class="dash-card" id="dashProfile">
@@ -1167,6 +1200,12 @@
           <label class="checklist" style="display:flex;gap:10px;align-items:center;cursor:pointer"><input type="checkbox" id="reduceMotionToggle" style="width:20px;height:20px"> Reduce animations</label>
           <p style="margin-top:10px">Your profile, saved scholarships and applications are stored under your own account (or on this device if cloud saving is unavailable). They are never sent to analytics.</p>
         </div>
+      </div>
+      <div class="dash-card" id="dashFeedbackAdmin" style="margin:14px 0">
+        <p class="dash-kicker">Site owner only</p>
+        <h4>Feedback &amp; ratings</h4>
+        <p>Anonymous feedback sent by visitors. Only the signed-in site owner can read it here.</p>
+        <div id="feedbackAdminBody"><p style="color:var(--ink2)">Loading feedback…</p></div>
       </div>
       <h3>Recommended for me (<span id="recCount">0</span>)</h3>
       <p style="color:var(--ink2)">Based on your saved profile &mdash; Eligible, Possibly Eligible and Opening soon programmes. The count above covers all three groups; closed programmes are excluded. Guidance only, not a guarantee.</p>
@@ -1573,9 +1612,10 @@
       <p><b>Phase 5 &mdash; Quality.</b> Search-engine listings, keyboard-friendly dialogs, a password-reset link and email verification, and clearer analytics that never include your personal answers.</p>
       <p><b>Final QA, Phase 4 &mdash; Clearer eligibility and dashboard (7 Dec 2026).</b> The checker now says when your age was not entered (the age limit is then unchecked, not passed), Not Eligible results also show the requirements you do meet, and every result shows the programme&rsquo;s application status next to its deadline. Dashboard recommendations use the same Required / Preference / Check reasons as the checker; the comparison table and calendar now mark the USEP CGPA minimum as unconfirmed and list deadlines that are unknown rather than hiding them.</p>
       <p><b>Final QA, Phase 5 &mdash; Backend plan, domain and launch checks (7 Dec 2026).</b> A written plan for the admin panel, owner inbox, email and SMS reminders, server-side statistics and scheduled deadline alerts &mdash; planned only, nothing built or simulated. A custom-domain recommendation (scholarships-pakistan.com, available) with prices re-checked. Share descriptions no longer claim all 28 scholarships are verified (three are still marked Not verified). A data-quality report for the owner lists every unverified record and every missing date.</p>
+      <p><b>Feedback &amp; rating (8 Dec 2026).</b> Visitors can now send anonymous feedback and a 1–5 star rating — no sign-in needed. Feedback is stored in Firestore and is only visible to the site owner in the dashboard; no average rating is published on the public site. Spam controls are basic (rules validation, a hidden honeypot field, a 5-second minimum and one submission per browser per day) — server-side rate limiting still needs Cloud Functions, as planned in BACKEND_PLAN.md.</p>
       <p><b>Install as an app (7 Dec 2026).</b> The site can now be installed from Chrome on Android as a standalone app, with an offline app shell. It uses the same Global Academic Emblem icon; sign-in, saved scholarships and the tracker still need a connection and are never served from the offline cache.</p>
       <h3>For the site owner</h3>
-      <p>Reports of incorrect information are saved under the reporting student&rsquo;s own account and the student is asked to email them to the owner as well. There is <b>no admin dashboard yet</b>: a secure one needs a backend &mdash; Firestore rules that name an admin, an admin identity, and a trusted server (for example Cloud Functions) to check reports and publish corrections. Until that backend exists, no admin panel is shown and none is faked. Backend features (a secure admin panel, an owner inbox for reports, email reminders) are planned in BACKEND_PLAN.md in the project repository &mdash; they are not built yet and are not simulated on this site.</p>
+      <p>Reports of incorrect information are saved under the reporting student&rsquo;s own account and the student is asked to email them to the owner as well. There is now an <b>owner-only feedback dashboard</b> in the dashboard area: it shows feedback totals, the average rating and recent anonymous messages, but only to the signed-in site owner (the owner&rsquo;s Firebase UID and the matching Firestore rules must be set up first — see firestore.rules in the project repository). Reports of incorrect information still have no inbox: they are saved under the reporting student&rsquo;s own account, so the student is asked to email them as well. A full admin panel for checking reports and publishing corrections still needs a backend — Firestore rules that name an admin, an admin identity, and a trusted server (for example Cloud Functions). Backend features (a secure admin panel, an owner inbox for reports, email reminders) are planned in BACKEND_PLAN.md in the project repository &mdash; they are not built yet and are not simulated on this site.</p>
     </div>
   </section>
 
@@ -1584,15 +1624,15 @@
     <div class="sec-rule"></div>
     <div class="policy">
       <h3>Privacy Policy</h3>
-      <p><b>Last updated: 7 December 2026.</b></p>
-      <p><b>What we collect.</b> If you browse without logging in, we collect usage information through Google Analytics — such as which pages were visited, the approximate country and city of the visit, and the type of device and browser. This is <b>pseudonymous, not anonymous</b>: Google Analytics identifies your browser with a cookie-based identifier, so visits from the same browser can be linked together, but we do not see your name, email address or anything you type into the site. If you log in, we also store the email address and name from your Google account, or the email address you sign up with, plus the scholarships you save and the applications you track. If you fill in your student profile, tick your document checklist, dismiss a deadline reminder, compare scholarships or report incorrect information, that information is also stored under your own account (or on this device if cloud saving is unavailable) and is visible only to you when you are signed in. Your profile answers, checklist ticks, notes and reports are never sent to Google Analytics. Your password is handled by Firebase Authentication and is never stored by, or visible to, this site.</p>
+      <p><b>Last updated: 8 December 2026.</b></p>
+      <p><b>What we collect.</b> If you browse without logging in, we collect usage information through Google Analytics — such as which pages were visited, the approximate country and city of the visit, and the type of device and browser. This is <b>pseudonymous, not anonymous</b>: Google Analytics identifies your browser with a cookie-based identifier, so visits from the same browser can be linked together, but we do not see your name, email address or anything you type into the site. If you log in, we also store the email address and name from your Google account, or the email address you sign up with, plus the scholarships you save and the applications you track. If you fill in your student profile, tick your document checklist, dismiss a deadline reminder, compare scholarships or report incorrect information, that information is also stored under your own account (or on this device if cloud saving is unavailable) and is visible only to you when you are signed in. Your profile answers, checklist ticks, notes and reports are never sent to Google Analytics. Anonymous feedback (a star rating, a category, your written message and whether you would recommend the site) is stored in Firestore with no name, email address or identifier attached, and is visible only to the site owner in the feedback dashboard. It is never sent to Google Analytics, and no average rating is shown publicly. Your password is handled by Firebase Authentication and is never stored by, or visible to, this site.</p>
       <p><b>Where your information is stored.</b> This is a static website hosted on GitHub Pages — it has no server database of its own. When you are signed in, your saved scholarships, applications, profile, checklist, notifications, activity, comparisons and reports are stored in two places: in your browser&rsquo;s local storage on this device (always), and in Google Firestore (region asia-south1) when cloud saving is available. Cloud saving is best-effort: if the site&rsquo;s Firestore rules do not allow a particular kind of data yet, that data stays on this device only and is not copied to the cloud. Your theme preference and reduced-motion setting are also stored in your browser only. Signing in keeps you signed in on this device until you tap Sign out; Firebase stores the session in your browser to do this.</p>
       <p><b>Cookies and identifiers.</b> Google Analytics sets cookies (such as <i>_ga</i>) that give your browser a random identifier so repeat visits can be counted. Firebase Authentication stores your sign-in session in your browser. This site itself sets no advertising cookies. The Google AdSense verification script is loaded on every page (see Advertising below), but it shows no adverts until the account is approved and an ad unit is added.</p>
       <p><b>Advertising.</b> This site may in future show ads served by Google AdSense (publisher ID ca-pub-2904709202122075). The AdSense script already loads on the page for site verification, but <b>no advert is displayed yet</b> — the account is still under review and no ad unit has been added. If adverts are added later, Google and its partners may use cookies to show ads based on your visits to this site and other sites. You can opt out of personalised advertising at <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">google.com/settings/ads</a>.</p>
       <p><b>Third-party services.</b> This site uses: Firebase Authentication and Firestore (Google) for sign-in and for storing your saved data; Google Analytics (measurement ID G-NXBPN2SKX5) for usage statistics; Google AdSense (script only, no adverts shown yet); GitHub Pages to host the website files; and the Google Fonts and Google static-content networks (fonts.googleapis.com, fonts.gstatic.com, www.gstatic.com) to load fonts and the Firebase software. Those services have their own privacy policies and may process your IP address and browser information when their code loads.</p>
       <p><b>How long we keep your data.</b> We do not set a fixed retention period, and we do not delete your data automatically. Your saved scholarships, applications, profile, checklist, notifications, activity, comparisons and reports are kept until you remove them yourself (in the dashboard) or ask for your account to be deleted. Data stored only in your browser stays there until you clear it or uninstall the browser — signing out does not erase it.</p>
       <p><b>Deleting your account.</b> There is no delete-account button in the site yet. To delete your account, email <a href="mailto:danyaltajori@gmail.com">danyaltajori@gmail.com</a> from the email address you signed up with and ask for your account to be deleted. The site owner will delete your sign-in account and your stored data in the Firebase console. After that, also clear this site&rsquo;s data in your own browser if you want the copies stored on this device removed.</p>
-      <p><b>What we do not do.</b> We do not sell your personal data. We do not share your saved scholarships or application notes with other users, sponsors or advertisers. There is no admin dashboard and no administrator can browse your data. Reports of incorrect information are saved under your own account, but the site owner has no inbox to read them — so if you report something, please also email it to the address above, or the owner may never see it. We do not ask for your password, bank details, CNIC number or any payment information on this site.</p>
+      <p><b>What we do not do.</b> We do not sell your personal data. We do not share your saved scholarships or application notes with other users, sponsors or advertisers. No administrator can browse your saved scholarships, profile, applications or reports. The site owner can read anonymous feedback (rating, category, message and recommendation only — no name, email or identifier) in the feedback dashboard. Reports of incorrect information are saved under your own account, but the site owner has no inbox to read them — so if you report something, please also email it to the address above, or the owner may never see it. We do not ask for your password, bank details, CNIC number or any payment information on this site.</p>
       <p><b>Contact.</b> If you have a question about your data or this policy, email <a href="mailto:danyaltajori@gmail.com">danyaltajori@gmail.com</a>.</p>
     </div>
   </section>
@@ -1608,6 +1648,56 @@
     </div>
   </section>
 
+  <section id="feedback" aria-label="Feedback and rating">
+    <div class="sec-head"><h2>Feedback &amp; rating</h2><p>Help us improve Scholarships Pakistan — it takes less than a minute, and you do not need to log in.</p></div>
+    <div class="sec-rule"></div>
+    <p style="color:var(--ink2);max-width:46rem">Your feedback is <b>anonymous</b>: we do not ask for your name or email, and we store no identifier with it. One submission per browser per day. Ratings are only shown to the site owner — no average rating is published on this site.</p>
+    <form class="fb-form" id="fbForm" novalidate>
+      <fieldset class="fb-fieldset">
+        <legend>How would you rate this website?</legend>
+        <p>1 star is poor, 5 stars is excellent. Required.</p>
+        <div class="fb-stars">
+          <input type="radio" id="fbStar5" name="fbRating" value="5"><label for="fbStar5" title="5 stars — Excellent"><span aria-hidden="true">&#9733;</span><span class="fb-sr">5 stars — Excellent</span></label>
+          <input type="radio" id="fbStar4" name="fbRating" value="4"><label for="fbStar4" title="4 stars — Good"><span aria-hidden="true">&#9733;</span><span class="fb-sr">4 stars — Good</span></label>
+          <input type="radio" id="fbStar3" name="fbRating" value="3"><label for="fbStar3" title="3 stars — Average"><span aria-hidden="true">&#9733;</span><span class="fb-sr">3 stars — Average</span></label>
+          <input type="radio" id="fbStar2" name="fbRating" value="2"><label for="fbStar2" title="2 stars — Poor"><span aria-hidden="true">&#9733;</span><span class="fb-sr">2 stars — Poor</span></label>
+          <input type="radio" id="fbStar1" name="fbRating" value="1"><label for="fbStar1" title="1 star — Very poor"><span aria-hidden="true">&#9733;</span><span class="fb-sr">1 star — Very poor</span></label>
+        </div>
+        <p class="fb-error" id="fbErrRating" hidden></p>
+      </fieldset>
+      <fieldset class="fb-fieldset">
+        <legend>What is your feedback about?</legend>
+        <p>Choose one. Required.</p>
+        <div class="fb-cats">
+          <label><input type="radio" name="fbCategory" value="website"><span>Website Experience</span></label>
+          <label><input type="radio" name="fbCategory" value="information"><span>Scholarship Information</span></label>
+          <label><input type="radio" name="fbCategory" value="search"><span>Search &amp; Filters</span></label>
+          <label><input type="radio" name="fbCategory" value="checker"><span>Eligibility Checker</span></label>
+          <label><input type="radio" name="fbCategory" value="bug"><span>Bug Report</span></label>
+          <label><input type="radio" name="fbCategory" value="suggestions"><span>Suggestions</span></label>
+        </div>
+        <p class="fb-error" id="fbErrCategory" hidden></p>
+      </fieldset>
+      <label class="fb-field">Your feedback
+        <textarea id="fbMessage" rows="4" maxlength="1000" placeholder="Tell us what worked, what did not, or what is missing. At least 10 characters."></textarea>
+      </label>
+      <p class="fb-error" id="fbErrMessage" hidden></p>
+      <fieldset class="fb-fieldset">
+        <legend>Would you recommend this website to another student?</legend>
+        <div class="fb-cats">
+          <label><input type="radio" name="fbRecommend" value="yes"><span>Yes</span></label>
+          <label><input type="radio" name="fbRecommend" value="no"><span>No</span></label>
+        </div>
+        <p class="fb-error" id="fbErrRecommend" hidden></p>
+      </fieldset>
+      <p class="fb-hp" aria-hidden="true"><label>Website <input type="text" id="fbWebsite" name="fbWebsite" tabindex="-1" autocomplete="off"></label></p>
+      <div class="auth-row" style="max-width:22rem"><button class="btn primary" id="fbSubmitBtn" type="submit">Send feedback</button></div>
+      <p class="fb-error" id="fbError" role="alert" hidden></p>
+      <p class="fb-ok" id="fbDone" hidden></p>
+      <p class="auth-note" id="fbCooldown" hidden></p>
+    </form>
+  </section>
+
 </main>
 
 <footer>
@@ -1616,7 +1706,7 @@
       <div>
         <h3>About this directory</h3>
         <p>Compiled for Pakistani students on 6 December 2026 from official programme pages (USEFP, HEC, CSC, Tempus Public Foundation, YTB, Korean Embassy Islamabad, DFAT) and cross-checked guides. Deadlines and stipends change between cycles — the official page linked on every card is the final word. Verify before you apply.</p>
-      <p><b>Scholarships Pakistan v1.1</b> — last updated 7 December 2026.</p>
+      <p><b>Scholarships Pakistan v1.1</b> — last updated 8 December 2026.</p>
       </div>
       <div>
         <h3>Official portals</h3>
@@ -1638,6 +1728,7 @@
           <li><a href="#about">About</a></li>
           <li><a href="#privacy">Privacy Policy</a></li>
           <li><a href="#advertise">Advertise with us</a></li>
+          <li><a href="#feedback">Feedback &amp; rating</a></li>
           <li><a href="mailto:danyaltajori@gmail.com">Contact: danyaltajori@gmail.com</a></li>
         </ul>
       </div>
@@ -3523,6 +3614,7 @@ function renderDashboard(){
   renderWelcome(); renderOutcomes(); renderMissingDocs(); renderActivity();
   renderChecklist(); renderProgress(); renderUpcoming(); renderNotifications();
   renderCompare(); renderCalendarMonth();
+  if(window.__refreshFeedbackAdmin) window.__refreshFeedbackAdmin();
   if(DASH.profile) runRecommendations();
 }
 window.__renderDashboard = renderDashboard;
@@ -3639,6 +3731,105 @@ document.addEventListener("change", function(e){
     if(map[key]){ DASH.notifPrefs[map[key]] = !!el.checked; dashSaveLocal("notifprefs"); renderNotifications(); }
   }
 });
+/* Feedback & Rating (8 Dec 2026): anonymous, no sign-in. Validation and
+   spam controls live here; the Firebase module (window.__submitFeedback)
+   does the actual Firestore write and validates again. */
+var FB_CATS = {website:"Website Experience", information:"Scholarship Information", search:"Search & Filters", checker:"Eligibility Checker", bug:"Bug Report", suggestions:"Suggestions"};
+var FB_COOLDOWN_KEY = "sp_feedback_last";
+var fbFirstSeenAt = 0;
+function fbSetErr(id, msg){ var e=document.getElementById(id); if(!e) return; if(msg){ e.textContent=msg; e.hidden=false; } else { e.hidden=true; } }
+function fbCooldownLeft(){
+  try{ var last = parseInt(localStorage.getItem(FB_COOLDOWN_KEY) || "0", 10); if(!last) return 0; var left = 24*60*60*1000 - (Date.now()-last); return left > 0 ? left : 0; }catch(e){ return 0; }
+}
+function fbShowCooldown(){
+  var left = fbCooldownLeft(); var n = document.getElementById("fbCooldown"); var b = document.getElementById("fbSubmitBtn");
+  if(left > 0){
+    var hrs = Math.ceil(left/3600000);
+    if(n){ n.textContent = "Thank you — you already sent feedback in the last 24 hours. You can send more feedback in about " + hrs + " hour" + (hrs===1?"":"s") + "."; n.hidden = false; }
+    if(b) b.disabled = true;
+    return true;
+  }
+  if(n) n.hidden = true; if(b) b.disabled = false; return false;
+}
+function fbInit(){
+  var form = document.getElementById("fbForm"); if(!form) return;
+  /* "Form open" time: first time the section scrolls into view, or the
+     first interaction with the form — whichever is earlier. Submissions
+     faster than 5 seconds after that are treated as automated. */
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){ entries.forEach(function(en){ if(en.isIntersecting && !fbFirstSeenAt){ fbFirstSeenAt = Date.now(); io.disconnect(); } }); });
+    io.observe(form);
+  }
+  form.addEventListener("focusin", function(){ if(!fbFirstSeenAt) fbFirstSeenAt = Date.now(); });
+  form.addEventListener("input", function(){ if(!fbFirstSeenAt) fbFirstSeenAt = Date.now(); });
+  /* Keyboard order: the stars are in the DOM 5..1 (row-reverse, so the
+     hover-fill works), but the native radio arrow keys follow DOM order
+     and would jump 1 -> 5 -> 4. Handle arrows here in visual order
+     (Right/Up = more stars, Left/Down = fewer) and cancel the native
+     move. Tab / Space / Enter still work natively. */
+  var fbStars = form.querySelector(".fb-stars");
+  if(fbStars) fbStars.addEventListener("keydown", function(e){
+    var key = e.key;
+    if(key !== "ArrowRight" && key !== "ArrowLeft" && key !== "ArrowUp" && key !== "ArrowDown" && key !== "Home" && key !== "End") return;
+    e.preventDefault();
+    var cur = 0;
+    var act = document.activeElement;
+    if(act && act.name === "fbRating") cur = parseInt(act.value, 10) || 0;
+    else { var chk = form.querySelector('input[name="fbRating"]:checked'); if(chk) cur = parseInt(chk.value, 10) || 0; }
+    var next;
+    if(key === "ArrowRight" || key === "ArrowUp") next = cur ? Math.min(5, cur + 1) : 1;
+    else if(key === "ArrowLeft" || key === "ArrowDown") next = cur ? Math.max(1, cur - 1) : 5;
+    else if(key === "Home") next = 1;
+    else next = 5;
+    var el = document.getElementById("fbStar" + next);
+    if(el){ el.checked = true; el.focus(); }
+  });
+  fbShowCooldown();
+  form.addEventListener("submit", async function(e){
+    e.preventDefault();
+    var btn = document.getElementById("fbSubmitBtn");
+    fbSetErr("fbErrRating",""); fbSetErr("fbErrCategory",""); fbSetErr("fbErrMessage",""); fbSetErr("fbErrRecommend",""); fbSetErr("fbError","");
+    var done = document.getElementById("fbDone"); if(done) done.hidden = true;
+    /* Honeypot: a filled hidden field means an automated submission.
+       Pretend it worked, but send nothing — never reveal the trap. */
+    var hp = document.getElementById("fbWebsite");
+    if(hp && hp.value){ if(done){ done.textContent = "Thank you — your feedback has been sent."; done.hidden = false; } form.reset(); return; }
+    if(fbShowCooldown()) return;
+    var ratingEl = form.querySelector('input[name="fbRating"]:checked');
+    var catEl = form.querySelector('input[name="fbCategory"]:checked');
+    var recEl = form.querySelector('input[name="fbRecommend"]:checked');
+    var msgEl = document.getElementById("fbMessage");
+    var msg = msgEl ? (msgEl.value || "").trim() : "";
+    var firstBad = null;
+    if(!ratingEl){ fbSetErr("fbErrRating","Please choose a star rating from 1 to 5."); firstBad = firstBad || document.getElementById("fbStar1"); }
+    if(!catEl){ fbSetErr("fbErrCategory","Please choose what your feedback is about."); firstBad = firstBad || form.querySelector('input[name="fbCategory"]'); }
+    if(msg.length < 10){ fbSetErr("fbErrMessage","Please write at least 10 characters so we can understand your feedback."); firstBad = firstBad || msgEl; }
+    else if(msg.length > 1000){ fbSetErr("fbErrMessage","Please keep your feedback under 1000 characters."); firstBad = firstBad || msgEl; }
+    if(!recEl){ fbSetErr("fbErrRecommend","Please tell us whether you would recommend this website."); firstBad = firstBad || form.querySelector('input[name="fbRecommend"]'); }
+    if(firstBad){ if(firstBad.focus) firstBad.focus(); return; }
+    if(!fbFirstSeenAt) fbFirstSeenAt = Date.now();
+    if(Date.now() - fbFirstSeenAt < 5000){ fbSetErr("fbError","Please take a moment to review your feedback before sending it."); return; }
+    if(window.__firebaseReady !== true){ fbSetErr("fbError","The feedback service did not load — check your connection and refresh the page, then try again."); return; }
+    if(typeof window.__submitFeedback !== "function"){ fbSetErr("fbError","The feedback service is not available right now — please try again later."); return; }
+    if(btn){ btn.disabled = true; btn.textContent = "Sending…"; }
+    var res;
+    try{ res = await window.__submitFeedback({rating: parseInt(ratingEl.value,10), category: catEl.value, message: msg, recommend: recEl.value === "yes"}); }
+    catch(err){ res = {ok:false, code:"error"}; }
+    if(btn){ btn.disabled = false; btn.textContent = "Send feedback"; }
+    if(res && res.ok){
+      try{ localStorage.setItem(FB_COOLDOWN_KEY, String(Date.now())); }catch(err2){}
+      form.reset();
+      if(done){ done.textContent = "Thank you — your feedback has been sent. It is anonymous and only the site owner reads it."; done.hidden = false; }
+      __ga("feedback_submitted", {category: catEl.value});
+      fbShowCooldown();
+    } else if(res && res.code === "permission-denied"){
+      fbSetErr("fbError","Your feedback could not be saved — the site owner has not published the feedback rules yet. Please try again later.");
+    } else {
+      fbSetErr("fbError","Your feedback could not be sent — check your connection and try again.");
+    }
+  });
+}
+fbInit();
 renderDashboard();
 renderCompare();
 
@@ -3722,7 +3913,7 @@ render();
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, sendPasswordResetEmail, sendEmailVerification } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, setDoc, getDoc, getDocs, deleteDoc, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, doc, setDoc, getDoc, getDocs, addDoc, deleteDoc, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* Firebase web config for project scholarships-pakistan.
    This apiKey is a public client identifier, as Firebase requires it in the page.
@@ -3923,6 +4114,103 @@ window.__persistDashboard = async function(kind){
   }catch(e){ /* rules may not allow these subcollections — local storage is the record */ }
 };
 
+/* ---------- Feedback & Rating (8 Dec 2026) ----------
+   Anonymous feedback lives in a top-level "feedback" collection — NOT
+   under users/{uid}/ — because no sign-in is required and no identifier
+   is stored with it. Writes are validated again here (the Firestore
+   rules validate a third time). Reads are owner-only:
+   FEEDBACK_ADMIN_UID below must be replaced with the site owner's
+   Firebase Auth UID, and the matching firestore.rules must be published.
+   Until both are done, the dashboard below honestly says "not
+   configured" and no feedback is shown to anyone. */
+var FEEDBACK_ADMIN_UID = "REPLACE_WITH_OWNER_UID";
+var FB_CATEGORIES = ["website","information","search","checker","bug","suggestions"];
+var FB_CATEGORY_LABELS = {website:"Website Experience", information:"Scholarship Information", search:"Search & Filters", checker:"Eligibility Checker", bug:"Bug Report", suggestions:"Suggestions"};
+var fbAdminLoadedAt = 0;
+window.__submitFeedback = async function(data){
+  if(!db) return {ok:false, code:"not-loaded"};
+  var rating = data && data.rating;
+  var category = data && data.category;
+  var message = data && typeof data.message === "string" ? data.message.trim() : "";
+  var recommend = data && data.recommend;
+  if(!(rating >= 1 && rating <= 5 && Math.floor(rating) === rating)) return {ok:false, code:"invalid"};
+  if(FB_CATEGORIES.indexOf(category) < 0) return {ok:false, code:"invalid"};
+  if(message.length < 10 || message.length > 1000) return {ok:false, code:"invalid"};
+  if(typeof recommend !== "boolean") return {ok:false, code:"invalid"};
+  try{
+    await addDoc(collection(db, "feedback"), {rating: rating, category: category, message: message, recommend: recommend, createdAt: serverTimestamp()});
+    return {ok:true};
+  }catch(e){
+    var c = e && e.code ? e.code : "";
+    if(c === "permission-denied") return {ok:false, code:"permission-denied"};
+    if(c === "unavailable") return {ok:false, code:"unavailable"};
+    return {ok:false, code:"error"};
+  }
+};
+window.__refreshFeedbackAdmin = async function(force){
+  var body = $("feedbackAdminBody"); if(!body) return;
+  if(FEEDBACK_ADMIN_UID === "REPLACE_WITH_OWNER_UID"){
+    body.innerHTML = '<p style="color:var(--ink2)">The feedback dashboard is not configured yet. The site owner must add their Firebase Auth UID to the site code (FEEDBACK_ADMIN_UID) and publish the matching Firestore rules before any feedback can be read here. Feedback submitted by visitors is still saved — it is simply not visible to anyone until then.</p>';
+    return;
+  }
+  if(!currentUser){
+    body.innerHTML = '<p style="color:var(--ink2)">Sign in as the site owner to view feedback. This panel is only visible to the site owner.</p>';
+    return;
+  }
+  if(currentUser.uid !== FEEDBACK_ADMIN_UID){
+    body.innerHTML = '<p style="color:var(--ink2)">This panel is only visible to the site owner.</p>';
+    return;
+  }
+  if(!force && fbAdminLoadedAt && (Date.now() - fbAdminLoadedAt < 60000)) return;
+  body.innerHTML = '<p style="color:var(--ink2)">Loading feedback…</p>';
+  if(!db){ body.innerHTML = '<p style="color:var(--red)">The feedback service did not load — check your connection and refresh.</p>'; return; }
+  try{
+    var snap = await getDocs(collection(db, "feedback"));
+    var items = [];
+    snap.forEach(function(d){ var v = d.data() || {}; if(typeof v.rating === "number" && v.rating >= 1 && v.rating <= 5 && FB_CATEGORIES.indexOf(v.category) >= 0 && typeof v.message === "string"){ items.push({rating:v.rating, category:v.category, message:String(v.message).slice(0,1000), recommend:v.recommend === true, at:(v.createdAt && v.createdAt.toMillis) ? v.createdAt.toMillis() : (v.createdAt && v.createdAt.seconds ? v.createdAt.seconds*1000 : 0)}); } });
+    items.sort(function(a,b){ return b.at - a.at; });
+    fbAdminLoadedAt = Date.now();
+    if(!items.length){
+      body.innerHTML = '<p style="color:var(--ink2)">No feedback yet. When visitors send feedback, totals, the average rating and the latest messages will appear here. No average rating is published anywhere on the public site.</p>';
+      return;
+    }
+    var total = items.length;
+    var sum = 0; var dist = {1:0,2:0,3:0,4:0,5:0}; var cats = {};
+    FB_CATEGORIES.forEach(function(c){ cats[c] = 0; });
+    items.forEach(function(x){ sum += x.rating; dist[x.rating]++; cats[x.category]++; });
+    var avg = (sum/total).toFixed(1);
+    var rec = items.filter(function(x){ return x.recommend; }).length;
+    var html = '<div class="fb-stats">'
+      + '<div class="fb-stat"><b>' + total + '</b><span>Total submissions</span></div>'
+      + '<div class="fb-stat"><b>' + avg + ' / 5</b><span>Average rating</span></div>'
+      + '<div class="fb-stat"><b>' + rec + '</b><span>Would recommend</span></div>'
+      + '<div class="fb-stat"><b>' + (total - rec) + '</b><span>Would not recommend</span></div></div>';
+    html += '<h4 style="margin:12px 0 4px">Rating distribution</h4>';
+    [5,4,3,2,1].forEach(function(st){
+      var pct = total ? Math.round(dist[st]/total*100) : 0;
+      html += '<div class="fb-bar"><span>' + st + ' star' + (st===1?'':'s') + '</span><span class="track"><i style="width:' + pct + '%"></i></span><span>' + dist[st] + '</span></div>';
+    });
+    html += '<h4 style="margin:12px 0 4px">Feedback by category</h4><ul style="margin:4px 0;padding-left:18px">';
+    FB_CATEGORIES.forEach(function(c){ html += '<li>' + FB_CATEGORY_LABELS[c] + ': <b>' + cats[c] + '</b></li>'; });
+    html += '</ul><h4 style="margin:12px 0 4px">Recent feedback</h4>';
+    items.slice(0,20).forEach(function(x){
+      var date = x.at ? new Date(x.at).toLocaleDateString("en-GB", {day:"numeric", month:"short", year:"numeric"}) : "Date unknown";
+      html += '<div class="fb-item"><p><b>' + x.rating + ' / 5 &#9733;</b> &middot; ' + esc(FB_CATEGORY_LABELS[x.category]) + ' &middot; ' + (x.recommend ? "Would recommend" : "Would not recommend") + ' &middot; ' + esc(date) + '</p><p>' + esc(x.message) + '</p></div>';
+    });
+    html += '<div class="auth-row" style="margin-top:10px"><button class="btn ghost" id="fbAdminRefresh" type="button">Refresh feedback</button></div>';
+    body.innerHTML = html;
+    var rb = $("fbAdminRefresh");
+    if(rb) rb.addEventListener("click", function(){ window.__refreshFeedbackAdmin(true); });
+  }catch(e){
+    var c2 = e && e.code ? e.code : "";
+    if(c2 === "permission-denied"){
+      body.innerHTML = '<p style="color:var(--red)">Could not load feedback — permission denied. The site owner must publish the Firestore rules from firestore.rules (with the owner UID filled in) before this dashboard can read feedback.</p>';
+    } else {
+      body.innerHTML = '<p style="color:var(--red)">Could not load feedback — check your connection and try again.</p>';
+    }
+  }
+};
+
 function noteCloud(){
   var n=$("cloudNote");
   if(!n) return;
@@ -4084,6 +4372,7 @@ async function onSignedIn(user){
   renderMySpace();
   if(window.render) window.render();
   if(window.__closeAuth) window.__closeAuth();
+  window.__refreshFeedbackAdmin(true);
 }
 function onSignedOut(){
   currentUser=null; window.__currentUser=null;
@@ -4096,6 +4385,7 @@ function onSignedOut(){
   if(lb) lb.hidden=false;
   renderMySpace();
   if(window.render) window.render();
+  window.__refreshFeedbackAdmin(true);
 }
 
 /* ---------- wire up ---------- */
