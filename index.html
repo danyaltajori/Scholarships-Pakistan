@@ -652,6 +652,82 @@
   #pakistan .ctable tbody tr:hover{background:var(--surface2)}
   #pakistan .ctable td button[data-open]:hover{text-decoration:underline}
   #pakistan .ctable td strong{color:var(--green2)}
+
+  /* ---- Phase 5 (Navy & Ivory): dashboard + 9-stage tracker. Presentation
+     only — no JS, data, Firebase, auth, migration or behaviour changed here.
+     Every count, outcome and missing-document line is still filled from the
+     user's real tracker data by JS; nothing is hardcoded. No stage-pill
+     elements exist in the markup: the 9-stage control is the native
+     #trackStatus select, restyled below rather than rebuilt. ---- */
+
+  /* Signed-out gate: silver top rule so the prompt reads as dashboard. */
+  .my-prompt{border-top:3px solid var(--silver)}
+
+  /* Welcome card: navy stays; silver top rule, Newsreader title, brighter
+     completion line on the navy ground, taller bar. */
+  .dash-welcome{border:1px solid var(--green2);border-top:3px solid var(--silver)}
+  .dash-welcome h3{font-size:1.4rem}
+  .dash-welcome #profileCompletion{color:#D7DEE6}
+  .dash-welcome .profile-bar{height:10px;background:rgba(255,255,255,.22)}
+
+  /* Dash nav: silver hover; anchor targets clear the sticky topbar (223px
+     tall at 1280px, 221px at 390px — the known 3-row wrap). */
+  .dash-nav a:hover{border-color:var(--gold);color:var(--green2)}
+  .dash-nav a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  #mySpace,#mySpace .dash-card,#mySpaceContent>h3,#recList,#savedList,#appList{scroll-margin-top:235px}
+
+  /* Dash cards: silver top rule, Newsreader titles in navy. */
+  .dash-card{border-top:3px solid var(--silver)}
+  .dash-card h4{font-family:"Newsreader",Georgia,serif;font-size:1.28rem;color:var(--green2)}
+
+  /* List section headings under the grid: navy Newsreader. */
+  #mySpaceContent>h3{font-family:"Newsreader",Georgia,serif;font-size:1.5rem;color:var(--green2);margin:28px 0 4px}
+
+  /* Profile form: navy labels, visible focus on every field. */
+  .dash-card .fields label{color:var(--ink)}
+  #mySpace .dash-card select:focus,#mySpace .dash-card input:focus{border-color:var(--gold);outline:2px solid var(--gold);outline-offset:1px}
+  #mySpace input[type="checkbox"]{accent-color:var(--green2)}
+
+  /* Progress: navy fill that reads on the dark-theme track too. */
+  .progress{border:1px solid var(--line)}
+  .progress i{background:var(--green2)}
+
+  /* Outcomes: semantic pill colours, in the fixed Accepted / Rejected /
+     Waitlisted / In progress order the JS renders them. */
+  .outcome-grid span{border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}
+  .outcome-grid span:nth-child(1){background:var(--ok-bg);color:var(--ok)}
+  .outcome-grid span:nth-child(2){background:var(--red-bg);color:var(--red)}
+  .outcome-grid span:nth-child(3){background:var(--amber-bg);color:var(--amber)}
+  .outcome-grid span:nth-child(4){background:var(--gold-bg);color:var(--green2)}
+
+  /* Missing documents: silver rule + navy programme names. */
+  #missingDocsList p{border-left:3px solid var(--silver);padding-left:12px}
+  #missingDocsList p strong{color:var(--green2)}
+
+  /* Activity feed: navy timestamps, a touch more air. */
+  .activity-list li{padding:10px 0}
+  .activity-list time{color:var(--green2);font-weight:700}
+
+  /* Notifications + upcoming deadlines: navy programme names. */
+  .notif b{color:var(--green2)}
+
+  /* Checklist: hover row; done state keeps its strike-through. */
+  .checklist label{padding:9px 10px;margin:0 -10px;border-radius:8px}
+  .checklist label:hover{background:var(--surface2)}
+
+  /* Saved / recommended / application lists (dashboard only — the calendar
+     reuses .my-item outside #mySpace and is Phase 6, so scope stays here). */
+  #mySpace .my-item h4,#mySpace .rec-item h4{font-family:"Newsreader",Georgia,serif;font-size:1.18rem;color:var(--green2)}
+  #mySpace .my-item:hover,.rec-item:hover{border-color:var(--gold)}
+  #mySpace .my-item p strong{color:var(--green2)}
+  #mySpace .my-item .progress{margin:10px 0 4px}
+
+  /* Tracker sheet: focus states for every field; the append-only history
+     reads as a silver timeline; its heading is navy Newsreader. */
+  #trackSheet .auth-field select:focus,#trackSheet .auth-field input:focus,#trackSheet .auth-field textarea:focus{border-color:var(--gold);outline:2px solid var(--gold);outline-offset:1px}
+  #trackHistory p:has(+ul){font-family:"Newsreader",Georgia,serif;font-size:1.12rem;color:var(--green2)}
+  #trackHistory ul{border-left:3px solid var(--silver)}
+  #trackHistory li{padding:3px 0;color:var(--ink)}
 </style>
 <!-- Google tag (gtag.js) - Google Analytics 4, Measurement ID G-NXBPN2SKX5 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NXBPN2SKX5"></script>
