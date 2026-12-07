@@ -1,0 +1,135 @@
+rules_version = '2';
+
+// Scholarships Pakistan — Firestore security rules
+// Project: scholarships-pakistan
+//
+// STATUS: NOT DEPLOYED. This file is version-controlled in the site repo so
+// the rules can be reviewed. The live rules still live only in the Firebase
+// console (Firestore Database > Rules). The site owner must paste this file
+// into the console and click Publish. Do NOT edit the live rules in the
+// console without updating this file, or the two will drift apart again.
+//
+// WHAT WAS WRONG (found 7 Dec 2026, Phase 3 audit):
+// The rules published in the console (as reported when they were set on
+// 6 Dec 2026) allow a signed-in user only their own
+//   users/{userId}/saved/{document} and users/{userId}/applications/{document}.
+// The site has since added dashboard subcollections (profile, checklist,
+// notifications, activity, compare, reports). If the live rules do not also
+// allow those paths, every write to them is silently denied and the data
+// lives only in that device's localStorage. The site handles that gracefully
+// (local data is never wiped by a failed cloud load), but cloud sync for the
+// dashboard does not work until these rules are published.
+//
+// DESIGN:
+// - There is NO public Firestore data. The scholarship directory is inline
+//   HTML, not Firestore. Every document lives under users/{userId}/... and
+//   belongs to exactly one signed-in user.
+// - A user can read/write ONLY their own documents: request.auth.uid must
+//   equal the {userId} in the path. There is no admin role, no client-side
+//   role flag, and no path any user can write to someone else's data.
+// - Unauthenticated access is denied everywhere (verified live 7 Dec 2026:
+//   unauthenticated REST reads, lists and writes all returned 403
+//   PERMISSION_DENIED against the currently published rules).
+// - Validation is deliberately light: the client already normalizes tracker
+//   data (status whitelist, date format, length caps) and the dashboard
+//   whitelists every profile value it renders. The rules below add a
+//   second check on the two most-written collections (saved, applications)
+//   and ownership checks everywhere. Stricter validation can be added
+//   later, but only after testing it against real sign-ins — a rule that
+//   is too strict silently breaks saving, and the site falls back to
+//   local-only storage without telling the user loudly enough.
+//
+// HOW TO PUBLISH (owner action, Firebase console):
+// 1. Open https://console.firebase.google.com/project/scholarships-pakistan/firestore/rules
+// 2. Replace the whole rules text with this file.
+// 3. Click Publish.
+// 4. Sign in on the live site (https://danyaltajori.github.io/Scholarships-Pakistan/)
+//    and check that a save, a tracker update, a profile save and a checklist
+//    tick all persist after signing out and back in on a second device.
+//    If the "Cloud saving is not available right now" note appears under
+//    My saved, the rules did not publish or do not match these paths.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Per-user private data. One helper keeps every path identical.
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    match /users/{userId} {
+      // Saved scholarships: one document per scholarship id.
+      // Client writes: {id: string, name: string, savedAt: timestamp}
+      match /saved/{docId} {
+        allow read, write: if isOwner(userId)
+          && (!request.resource.data.keys().hasAny(['id'])
+              || request.resource.data.id is string);
+      }
+
+      // Application tracker: one document per scholarship id.
+      // Client writes: {id, name, status, appliedDate, notes, ref,
+      //   nextAction, reminderDays, history, updatedAt}
+      // status must be one of the 9 tracker stages; notes/ref/nextAction
+      // keep the same length caps the client enforces.
+      match /applications/{docId} {
+        allow read, write: if isOwner(userId)
+          && request.resource.data.status in
+             ['interested', 'preparing', 'ready', 'submitted',
+              'under-review', 'interview', 'accepted', 'rejected',
+              'waitlisted']
+          && (!request.resource.data.keys().hasAny(['notes'])
+              || (request.resource.data.notes is string
+                  && request.resource.data.notes.size() <= 500))
+          && (!request.resource.data.keys().hasAny(['ref'])
+              || (request.resource.data.ref is string
+                  && request.resource.data.ref.size() <= 60))
+          && (!request.resource.data.keys().hasAny(['nextAction'])
+              || (request.resource.data.nextAction is string
+                  && request.resource.data.nextAction.size() <= 200))
+          && (!request.resource.data.keys().hasAny(['reminderDays'])
+              || request.resource.data.reminderDays in [0, 1, 3, 7]);
+      }
+
+      // Student profile (single document "main"). Values are whitelisted
+      // again when the client renders them, so the rule stays ownership-only.
+      match /profile/{docId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      // Document checklist (single document "main": {items: [...]})
+      match /checklist/{docId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      // Notification state: seen / read / prefs documents.
+      match /notifications/{docId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      // Recent activity feed (single document "main": {items: [...]})
+      match /activity/{docId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      // Scholarship comparison (single document "main": {ids: [...]})
+      match /compare/{docId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      // User reports of incorrect information. Write-only from the
+      // student's side in practice (the client never reads this
+      // collection — there is no admin inbox yet, so reports must also
+      // be emailed to the owner to be seen). Ownership still applies:
+      // a user can only file reports under their own id.
+      match /reports/{docId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+
+    // Everything else: denied. No public collections, no admin collection,
+    // no fallback that could ever expose another user's documents.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
