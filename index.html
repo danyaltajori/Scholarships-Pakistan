@@ -71,7 +71,7 @@
   /* hero */
   .hero{padding:44px 0 8px}
   .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
-  .hero h1{font-size:clamp(2.1rem,4.6vw,3.4rem);line-height:1.06;margin:0 0 14px;font-weight:700}
+  .hero h1{font-size:clamp(2rem,4.2vw,3rem);line-height:1.08;margin:0 0 14px;font-weight:700}
   .hero h1 em{font-style:italic;color:var(--green2)}
   .hero p.lede{font-size:1.13rem;color:var(--ink2);margin:0 0 20px;max-width:34rem}
   .hero-img{border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
@@ -367,8 +367,11 @@
     .topbar .auth-area{justify-content:flex-start}
   }
 
-  /* ---- Hero: deep-green panel, search as the centrepiece ---- */
-  .hero{background:linear-gradient(160deg,#101B2D 0%,#0B1220 55%,#182943 100%);color:#F4F6F8;padding:52px 0 34px;border-bottom:4px solid var(--silver)}
+  /* ---- Hero: navy panel, search as the centrepiece (Phase 3: flat navy,
+     no gradient — restrained. Dark theme uses a lighter navy + outline so
+     the panel stays distinct from the dark page background #0B1220.) ---- */
+  .hero{background:#101B2D;color:#F4F6F8;padding:48px 0 34px;border-bottom:4px solid var(--silver)}
+  :root[data-theme="dark"] .hero{background:#182943;box-shadow:inset 0 0 0 1px #31445F}
   .hero h1{color:#F4F6F8}
   .hero h1 em{color:#C4CBD4}
   .hero p.lede{color:#B7C1CF}
@@ -526,6 +529,42 @@
     footer .cols{gap:18px}
   }
 
+  /* ---- Phase 3 (Navy & Ivory): homepage — featured cards, categories,
+     how-it-works, trust & verification. Presentation only; every count is
+     filled from the data by JS, never hardcoded. ---- */
+  /* Urgent strip sits inside the dark hero, so its paragraph inherits the
+     hero's light text — unreadable on the pale strip in the light theme.
+     Pin it to the page ink colour, which reads on the strip in both themes. */
+  .urgent{color:var(--ink)}
+  .home-count{font-size:.88rem;font-weight:700;color:var(--ink2);margin:0 0 12px}
+  .feat-item{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 2px 10px rgba(16,27,45,.05)}
+  .feat-item h4{margin:0 0 4px;font-family:"Newsreader",serif;font-size:1.18rem;line-height:1.25}
+  .feat-item .feat-meta{margin:0 0 12px;font-size:.88rem;color:var(--ink2)}
+  .feat-item .feat-meta b{color:var(--st-closing)}
+  .feat-item .tool-btn{flex:none}
+  .cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .cat-tile{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;cursor:pointer;font:inherit;color:var(--ink);box-shadow:0 2px 10px rgba(16,27,45,.05)}
+  .cat-tile:hover{border-color:var(--gold);transform:translateY(-2px)}
+  .cat-tile:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .cat-tile .cat-num{display:block;font-family:"Newsreader",serif;font-size:2rem;line-height:1;color:var(--green2)}
+  .cat-tile .cat-label{display:block;font-weight:800;margin-top:6px}
+  .cat-tile .cat-sub{display:block;font-size:.85rem;color:var(--ink2);margin-top:2px}
+  .how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .how-step{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .how-step .n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--green);color:#F4F6F8;font-weight:800;font-size:1rem;margin-bottom:10px}
+  .how-step h3{margin:0 0 6px;font-size:1.12rem;font-family:"Libre Franklin",sans-serif;font-weight:800}
+  .how-step p{margin:0 0 10px;font-size:.9rem;color:var(--ink2)}
+  .how-step a{font-weight:700;font-size:.9rem}
+  .trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .trust-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .trust-card h3{margin:0 0 8px;font-size:1.12rem;font-family:"Libre Franklin",sans-serif;font-weight:800}
+  .trust-card p{margin:0 0 10px;font-size:.92rem;color:var(--ink2)}
+  .trust-card p:last-child{margin-bottom:0}
+  .trust-card .nv-list{margin:0 0 12px;padding-left:18px;font-size:.92rem;color:var(--ink2)}
+  .trust-card .nv-list li{margin-bottom:2px}
+  @media(max-width:960px){.cat-grid,.how-grid{grid-template-columns:repeat(2,1fr)}.trust-grid{grid-template-columns:1fr}}
+  @media(max-width:640px){.cat-grid{grid-template-columns:repeat(2,1fr);gap:10px}.cat-tile{padding:14px}.cat-tile .cat-num{font-size:1.6rem}.how-grid{grid-template-columns:1fr}}
+
   /* Phase 4 (v1.1): comparison, monthly calendar, notification centre */
   .compare-wrap{overflow-x:auto}
   .compare-table{border-collapse:collapse;min-width:760px;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
@@ -606,8 +645,8 @@
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <p class="hero-eyebrow">Verified deadlines &middot; Official apply links &middot; Free</p>
-        <h1>Scholarships for Pakistani students — abroad <em>and at home.</em></h1>
+        <p class="hero-eyebrow">Deadlines checked &middot; Official apply links &middot; Free</p>
+        <h1>Find the Scholarship That Moves You Forward</h1>
         <p class="lede">A curated directory of programmes to study abroad (Fulbright, Chevening, Erasmus Mundus, DAAD, CSC China, Stipendium Hungaricum and more) and financial scholarships for studying inside Pakistan (Diya Pakistan, Papa Jani / Parwaaz, Alkhidmat, PEEF, Ramzan Talent, Bait-ul-Mal, Benazir, Honhaar and HEC Balochistan &amp; FATA) — with the real stipend, the real deadline, who can actually apply, and the official link to apply. Checked against official sources on 6 December 2026.</p>
         <form class="hero-search" id="heroSearch" role="search">
           <input type="search" id="heroQuery" placeholder="Try “Germany”, “Master’s, no IELTS”, “Hungary”…" aria-label="Search scholarships" />
@@ -658,13 +697,50 @@
       <div>
         <h3>Featured — closing soon</h3>
         <p style="color:var(--ink2)">Verified programmes closing within 14 days, soonest first. Closed and not-verified programmes are never featured.</p>
+        <p class="home-count" id="featuredCount" aria-live="polite"></p>
         <div id="featuredList" class="my-list"><p style="color:var(--ink2)">Loading featured scholarships…</p></div>
       </div>
       <div>
         <h3>Recently added</h3>
         <p style="color:var(--ink2)">Only programmes with a confirmed added date are listed here — no added date is ever invented.</p>
+        <p class="home-count" id="recentCount" aria-live="polite"></p>
         <div id="recentList" class="my-list"><p style="color:var(--ink2)">Loading recently added scholarships…</p></div>
       </div>
+    </div>
+  </section>
+
+  <section id="categories" aria-label="Browse scholarships by category">
+    <p class="sec-kicker">Browse</p>
+    <div class="sec-head"><h2>Browse by category</h2><p>Every count below is counted live from the directory — nothing here is typed in by hand. Tap a tile to see those programmes in the directory.</p></div>
+    <div class="sec-rule"></div>
+    <div class="cat-grid" id="catGrid">
+      <button type="button" class="cat-tile" data-cat="abroad"><span class="cat-num" id="catAbroadNum">&mdash;</span><span class="cat-label">Study abroad</span><span class="cat-sub">Every programme outside Pakistan</span></button>
+      <button type="button" class="cat-tile" data-cat="pakistan"><span class="cat-num" id="catPakistanNum">&mdash;</span><span class="cat-label">Study in Pakistan</span><span class="cat-sub">Every programme for study at home</span></button>
+      <button type="button" class="cat-tile" data-cat="full"><span class="cat-num" id="catFullNum">&mdash;</span><span class="cat-label">Fully funded</span><span class="cat-sub">Every fully funded programme</span></button>
+      <button type="button" class="cat-tile" data-cat="need"><span class="cat-num" id="catNeedNum">&mdash;</span><span class="cat-label">Need-based</span><span class="cat-sub">Every need-based programme</span></button>
+    </div>
+  </section>
+
+  <section id="howItWorks" aria-label="How this directory works">
+    <p class="sec-kicker">How it works</p>
+    <div class="sec-head"><h2>How this directory works</h2><p>Four steps, on this site — the application itself always happens on the programme&rsquo;s own official page.</p></div>
+    <div class="sec-rule"></div>
+    <div class="how-grid">
+      <div class="how-step"><span class="n">1</span><h3>Search &amp; filter</h3><p>Search by country, level or keyword, or filter by funding, IELTS, deadline and eligibility.</p><a href="#directory">Browse the directory &rarr;</a></div>
+      <div class="how-step"><span class="n">2</span><h3>Check your eligibility</h3><p>Answer a few questions and the checker sorts every programme into Eligible, Possibly eligible or Not eligible — using each programme&rsquo;s own published rules.</p><a href="#checker">Open the eligibility checker &rarr;</a></div>
+      <div class="how-step"><span class="n">3</span><h3>Save &amp; track</h3><p>Log in to save your shortlist and track each application through 9 stages, with reminders before deadlines.</p><a href="#mySpace">My saved &amp; applications &rarr;</a></div>
+      <div class="how-step"><span class="n">4</span><h3>Apply on the official site</h3><p>Every card links to the programme&rsquo;s own official page. You apply there yourself — this site never submits an application for anyone.</p></div>
+    </div>
+  </section>
+
+  <section id="trust" aria-label="Trust and verification">
+    <p class="sec-kicker">Trust &amp; verification</p>
+    <div class="sec-head"><h2>What we verify — and what we don&rsquo;t claim</h2><p>Deadlines change between cycles. The official page linked on every card is always the final word.</p></div>
+    <div class="sec-rule"></div>
+    <div class="trust-grid">
+      <div class="trust-card"><h3>Checked against official pages</h3><p>Deadlines, stipends and eligibility are checked against each programme&rsquo;s official page. Every card shows its Last Verified date.</p></div>
+      <div class="trust-card"><h3>Not verified, clearly marked</h3><p><span id="trustNvCount">&mdash;</span> programmes could not be confirmed against an official source, so they carry a <b>NOT VERIFIED</b> badge and no confirmed deadline:</p><ul class="nv-list" id="trustNvList"></ul><button class="tool-btn" id="trustNvBtn" type="button">See the not-verified programmes</button></div>
+      <div class="trust-card"><h3>What this site never does</h3><p>It never submits an application for you, never charges you, never guarantees a scholarship, and never takes money from agents. Every programme listed is free to apply to through its official portal.</p></div>
     </div>
   </section>
 
@@ -1894,27 +1970,78 @@ renderStats();
 
 /* Featured (verified programmes closing within 14 days, soonest first —
    closed and not-verified programmes are never featured) and Recently
-   added (only records with a confirmed addedDate — currently one). */
+   added (only records with a confirmed addedDate — no date is ever invented).
+   Phase 3: items render as cards; the count lines are filled from the data. */
 function renderFeatured(){
   var fl = document.getElementById("featuredList");
   if(fl){
     var feat = SCHOLARSHIPS.filter(function(s){ return derivedStatus(s)==="closing" && s.deadlineKind==="verified"; });
     feat.sort(function(a,b){ return daysUntil(a.deadline)-daysUntil(b.deadline); });
+    var fc = document.getElementById("featuredCount");
+    if(fc) fc.textContent = feat.length ? feat.length + (feat.length===1 ? " verified programme is" : " verified programmes are") + " closing within 14 days — soonest first." : "No verified programme is closing within 14 days right now.";
     fl.innerHTML = feat.length ? feat.map(function(s){
       var n = daysUntil(s.deadline);
-      return '<div style="margin-bottom:10px"><b>'+s.name+'</b><br><span style="color:var(--ink2)">'+s.country+' &middot; '+(n===1?'1 day left':n+' days left')+' &middot; '+s.deadlineLabel+'</span><br><button class="tool-btn" data-open="'+s.id+'" type="button">Full details</button></div>';
+      return '<article class="feat-item"><h4>'+s.name+'</h4><p class="feat-meta">'+s.country+' &middot; <b>'+(n===1?'1 day left':n+' days left')+'</b> &middot; '+s.deadlineLabel+'</p><button class="tool-btn" data-open="'+s.id+'" type="button">Full details</button></article>';
     }).join("") : '<p style="color:var(--ink2)">No verified programme is closing within 14 days right now.</p>';
   }
   var rl = document.getElementById("recentList");
   if(rl){
     var rec = SCHOLARSHIPS.filter(function(s){ return !!s.addedDate; });
     rec.sort(function(a,b){ return a.addedDate<b.addedDate?1:-1; });
+    var rc = document.getElementById("recentCount");
+    if(rc) rc.textContent = rec.length ? rec.length + (rec.length===1 ? " programme has" : " programmes have") + " a confirmed added date." : "No programme has a confirmed added date yet.";
     rl.innerHTML = rec.length ? rec.map(function(s){
-      return '<div style="margin-bottom:10px"><b>'+s.name+'</b><br><span style="color:var(--ink2)">Added '+fmtDate(s.addedDate)+' &middot; '+s.country+' &middot; '+s.deadlineLabel+'</span><br><button class="tool-btn" data-open="'+s.id+'" type="button">Full details</button></div>';
+      return '<article class="feat-item"><h4>'+s.name+'</h4><p class="feat-meta">Added '+fmtDate(s.addedDate)+' &middot; '+s.country+' &middot; '+s.deadlineLabel+'</p><button class="tool-btn" data-open="'+s.id+'" type="button">Full details</button></article>';
     }).join("") : '<p style="color:var(--ink2)">No programme has a confirmed added date yet.</p>';
   }
 }
 renderFeatured();
+
+/* Phase 3 (Navy & Ivory homepage): category tiles + trust counts, all
+   computed from SCHOLARSHIPS with the same predicates the directory
+   filters use, so a tile's number always matches the filtered directory. */
+function renderCategories(){
+  function set(id,v){ var el=document.getElementById(id); if(el) el.textContent=v; }
+  set("catAbroadNum", SCHOLARSHIPS.filter(function(s){ return s.region!=="Pakistan"; }).length);
+  set("catPakistanNum", SCHOLARSHIPS.filter(function(s){ return s.region==="Pakistan"; }).length);
+  set("catFullNum", SCHOLARSHIPS.filter(function(s){ return s.fundingType==="full"; }).length);
+  set("catNeedNum", SCHOLARSHIPS.filter(function(s){ return s.fundingType==="need"; }).length);
+  var nv = SCHOLARSHIPS.filter(function(s){ return !!s.notVerified; });
+  set("trustNvCount", nv.length);
+  var nl = document.getElementById("trustNvList");
+  if(nl) nl.innerHTML = nv.map(function(s){ return "<li>"+s.name+"</li>"; }).join("");
+}
+renderCategories();
+function resetDirectoryFilters(){
+  document.getElementById("fSearch").value="";
+  document.getElementById("fLevel").value="all";
+  document.getElementById("fStatus").value="all";
+  document.getElementById("fIelts").value="all";
+  document.getElementById("fFunding").value="all";
+  document.getElementById("fDiscipline").value="any"; document.getElementById("fCategory").value="all";
+  document.getElementById("fDeadline").value="all"; document.getElementById("fEligible").value="all";
+  document.getElementById("fMode").value="all";
+  fCountry.value="all";
+}
+document.querySelectorAll("#catGrid .cat-tile").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var c=this.getAttribute("data-cat");
+    resetDirectoryFilters();
+    if(c==="abroad") document.getElementById("fCategory").value="abroad";
+    if(c==="pakistan") document.getElementById("fCategory").value="pakistan";
+    if(c==="full") document.getElementById("fFunding").value="full";
+    if(c==="need") document.getElementById("fFunding").value="need";
+    render();
+    document.getElementById("directory").scrollIntoView({behavior:"smooth"});
+  });
+});
+var trustNvBtn=document.getElementById("trustNvBtn");
+if(trustNvBtn) trustNvBtn.addEventListener("click",function(){
+  resetDirectoryFilters();
+  document.getElementById("fStatus").value="notverified";
+  render();
+  document.getElementById("directory").scrollIntoView({behavior:"smooth"});
+});
 
 /* Stage 4: guarded analytics helper for classic scripts. Never sends personal
    data — only aggregate counts, ids and result counts. */
