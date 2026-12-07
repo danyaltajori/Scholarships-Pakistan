@@ -3139,6 +3139,10 @@ function computeNotifications(){
 }
 function notifPrefOn(type){ var p = DASH.notifPrefs || {}; return p[type] !== false; }
 var NOTIF_STATUS_LABELS = {interested:"Interested", preparing:"Preparing Documents", ready:"Ready to Apply", submitted:"Application Submitted", "under-review":"Under Review", interview:"Interview / Assessment", accepted:"Accepted", rejected:"Rejected", waitlisted:"Waitlisted"};
+/* Legacy tracker statuses, mirrored from LEGACY_STATUS_MAP in the module script
+   below (module scope is not visible to this classic script, so the map is
+   repeated here rather than referenced across scopes). */
+var NOTIF_LEGACY_STATUS_MAP = {applied:"submitted", offer:"accepted"};
 /* Unified notification centre: every type is computed honestly from data
    already on the page — deadline ladder (verified deadlines only), deadline
    today (distinct from the 3-day reminder), saved closing soon, missing
@@ -3190,7 +3194,7 @@ function computeAllNotifications(){
       if(when){
         var ago = Math.round((TODAY - new Date(when + "T00:00:00")) / 86400000);
         if(ago >= 0 && ago <= 14) push({id:id, name:sch.name, days:null, threshold:null, key:id + ":status:" + when, deadline:sch.deadlineLabel, type:"status", label:"Application status changed",
-          text: "Changed to " + (NOTIF_STATUS_LABELS[last.to] || last.to) + " on " + when + "."});
+          text: "Changed to " + (NOTIF_STATUS_LABELS[last.to] || NOTIF_STATUS_LABELS[NOTIF_LEGACY_STATUS_MAP[last.to]] || last.to) + " on " + when + "."});
       }
     }
   });
