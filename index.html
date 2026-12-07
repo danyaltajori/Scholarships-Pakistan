@@ -457,6 +457,32 @@
   .tier-group>h4{font-size:1.08rem}
   .match-list button{min-height:44px}
 
+  /* ---- Phase 6 (Navy & Ivory): eligibility checker restyle.
+     Presentation only; evaluateEligibility, CHECKER_RULES and derivedStatus
+     are untouched. Step numbers come from a CSS counter (no HTML/JS change
+     to the checker logic); tier groups get a semantic-colour left accent
+     matching their pill; the progress bar is solid navy and is driven by
+     the small Phase 6 script below (it was previously always 0% wide). ---- */
+  .checker{counter-reset:checker-step}
+  .checker-step>h3{display:flex;align-items:center;gap:10px}
+  .checker-step{counter-increment:checker-step}
+  .checker-step>h3::before{content:counter(checker-step);flex:none;width:28px;height:28px;border-radius:50%;background:var(--green);color:#F4F6F8;font-family:"Libre Franklin",sans-serif;font-size:.92rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+  .checker-step.done{border-color:var(--ok)}
+  .checker-progress{border:1px solid var(--line)}
+  .checker-progress i{background:var(--green)}
+  .checker .go:hover{filter:brightness(1.18)}
+  .tier-group{border-left:4px solid var(--line);border-radius:0 12px 12px 0;padding-left:14px}
+  .tier-eligible{border-left-color:var(--st-open)}
+  .tier-possibly{border-left-color:var(--st-closing)}
+  .tier-not{border-left-color:var(--st-closed)}
+  .tier-upcoming{border-left-color:var(--st-upcoming)}
+  .tier-closed{border-left-color:var(--st-unknown)}
+  .tier-group>h4 .tier-pill{border:1px solid currentColor}
+  /* Notification preferences: keep the checkbox pinned to the first line
+     when a label wraps in the 2-column grid (Phase 5 layout note). */
+  .notif-prefs label{align-items:flex-start}
+  .notif-prefs input{flex:none;margin-top:3px}
+
   /* ---- Calendar, tables, steps, docs ---- */
   .cal-item{border-radius:14px;box-shadow:0 2px 10px rgba(16,27,45,.05);transition:transform .15s ease,border-color .15s ease}
   .cal-item:hover{transform:translateY(-2px)}
@@ -1280,7 +1306,7 @@
       <p class="checker-progress-label" id="checkerProgressLabel">Step 1 of 3 — Your study plans</p>
       <div class="fields">
         <div class="checker-step" data-step="1">
-          <h3>Step 1 — Your study plans</h3>
+          <h3>Your study plans</h3>
           <p>What you want to study and how old you are.</p>
           <div class="step-fields">
             <label>I want to study
@@ -1312,7 +1338,7 @@
           </div>
         </div>
         <div class="checker-step" data-step="2">
-          <h3>Step 2 — Where you are from</h3>
+          <h3>Where you are from</h3>
           <p>Your province, domicile and financial situation.</p>
           <div class="step-fields">
             <label>My province
@@ -1356,7 +1382,7 @@
           </div>
         </div>
         <div class="checker-step" data-step="3">
-          <h3>Step 3 — Your academics</h3>
+          <h3>Your academics</h3>
           <p>Your marks, work experience and English test.</p>
           <div class="step-fields">
             <label>My last CGPA / marks
@@ -2775,6 +2801,47 @@ document.getElementById("cGo").addEventListener("click",function(){
 });
 
 
+/* ---- Phase 6: checker progress bar driver — presentation only. ----
+   The bar fills as the three steps are answered; it never affects
+   evaluateEligibility or the results. A step counts as answered once any
+   field in it differs from its initial value (age counts once typed).
+   The label names the first step still to review, so defaults are
+   reviewed rather than silently accepted. */
+(function(){
+  var bar = document.getElementById("checkerProgressBar");
+  var label = document.getElementById("checkerProgressLabel");
+  if(!bar || !label) return;
+  var steps = Array.prototype.slice.call(document.querySelectorAll(".checker-step"));
+  var titles = ["Your study plans", "Where you are from", "Your academics"];
+  var initial = {};
+  steps.forEach(function(step){
+    step.querySelectorAll("select,input").forEach(function(el){ initial[el.id] = el.value; });
+  });
+  function stepDone(step){
+    var done = false;
+    step.querySelectorAll("select,input").forEach(function(el){ if(el.value !== initial[el.id]) done = true; });
+    return done;
+  }
+  function update(){
+    var doneCount = 0, firstOpen = 3;
+    steps.forEach(function(step, i){
+      var d = stepDone(step);
+      step.classList.toggle("done", d);
+      if(d) doneCount++;
+      else if(firstOpen === 3) firstOpen = i + 1;
+    });
+    bar.style.width = (doneCount / 3 * 100) + "%";
+    label.textContent = doneCount === 3
+      ? "All 3 steps answered \u2014 check your eligibility"
+      : "Step " + firstOpen + " of 3 \u2014 " + titles[firstOpen - 1];
+  }
+  document.querySelectorAll("#checker select, #checker input").forEach(function(el){
+    el.addEventListener("change", update);
+    el.addEventListener("input", update);
+  });
+  update();
+})();
+
 /* ---- Stage 4: student dashboard ----
    Profile, recommendations, upcoming deadlines, notifications (30/15/7/3 days,
    in-app only), interactive document checklist, application progress, and
@@ -3866,7 +3933,7 @@ function openTrack(id){
   var hh=$("trackHistory");
   if(hh){
     var h = cur.history || [];
-    hh.innerHTML = h.length ? '<p style="font-weight:700">Progress history</p><ul style="margin:4px 0;padding-left:18px;font-size:.88rem">' + h.map(function(x){ return '<li>' + esc(x.at ? x.at.slice(0,10) : "") + ': ' + esc(x.from ? (STATUS_LABELS[x.from]||x.from) : "New") + ' &rarr; ' + esc(STATUS_LABELS[x.to]||x.to) + '</li>'; }).join("") + '</ul>' : '<p style="font-size:.88rem;color:var(--ink2)">No status changes recorded yet.</p>';
+    hh.innerHTML = h.length ? '<p style="font-weight:700">Progress history</p><ul style="margin:4px 0;padding-left:18px;font-size:.88rem">' + h.map(function(x){ return '<li>' + esc(x.at ? x.at.slice(0,10) : "") + ': ' + esc(x.from ? (STATUS_LABELS[x.from]||STATUS_LABELS[LEGACY_STATUS_MAP[x.from]]||x.from) : "New") + ' &rarr; ' + esc(STATUS_LABELS[x.to]||STATUS_LABELS[LEGACY_STATUS_MAP[x.to]]||x.to) + '</li>'; }).join("") + '</ul>' : '<p style="font-size:.88rem;color:var(--ink2)">No status changes recorded yet.</p>';
   }
   var er=$("trackError"); if(er) er.hidden=true;
   var o=$("trackOverlay"); if(o) o.classList.add("open"); if(window.__dialogFocus) window.__dialogFocus(o);
