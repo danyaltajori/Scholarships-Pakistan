@@ -3,11 +3,25 @@ rules_version = '2';
 // Scholarships Pakistan — Firestore security rules
 // Project: scholarships-pakistan
 //
-// STATUS: NOT DEPLOYED. This file is version-controlled in the site repo so
-// the rules can be reviewed. The live rules still live only in the Firebase
-// console (Firestore Database > Rules). The site owner must paste this file
-// into the console and click Publish. Do NOT edit the live rules in the
-// console without updating this file, or the two will drift apart again.
+// STATUS: DEPLOYED. Published in the Firebase console (Firestore Database
+// > Rules) on 8 Dec 2026 — first publish 1:54 AM PKT, corrected re-publish
+// later the same day (see warning below). The live rules match this file:
+// the feedback collection uses field `category` with values
+// ['website','information','search','checker','bug','suggestions'] — NOT
+// a field named `type`.
+//
+// WARNING — 8 Dec 2026 publish mismatch: the 1:54 AM publish silently
+// published a stale draft that demanded a field `type` with values
+// ['Website speed','Scholarship data','Search & filters','Missing
+// scholarship','Bug report','Other']. That version never existed in this
+// repo file, and it rejected every real submission (the site sends field
+// `category`) with PERMISSION_DENIED. The re-publish on 8 Dec 2026
+// corrected it. When publishing, ALWAYS verify the hasOnly line in the
+// console release reads ['rating','category','message','recommend',
+// 'createdAt'] both before pasting and after publishing — never trust the
+// publish click alone.
+// Do NOT edit the live rules in the console without updating this file,
+// or the two will drift apart again.
 //
 // WHAT WAS WRONG (found 7 Dec 2026, Phase 3 audit):
 // The rules published in the console (as reported when they were set on
