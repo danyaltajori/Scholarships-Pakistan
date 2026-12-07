@@ -591,6 +591,67 @@
   .notif-item.unread{border-left-color:var(--red);background:var(--surface)}
   .bell-count{background:var(--red);color:#fff;border-radius:999px;padding:1px 8px;font-size:.78rem;font-weight:800}
   @media(max-width:640px){.cal-month{gap:4px}.cal-day{min-height:52px;padding:4px}.cal-day .ev{font-size:.65rem}.notif-prefs{grid-template-columns:1fr}.compare-table{min-width:640px}}
+
+  /* ---- Phase 4 (Navy & Ivory): directory + detail sheet. Presentation
+     only — no JS, data, filter logic, Firebase or behaviour changed here.
+     Decisions: #how (application advice) and #howItWorks (site flow) are
+     kept as two separate sections with their existing ids — renaming would
+     break nav anchors for no user benefit. .badge.soon is left untouched
+     (unused, harmless). Topbar untouched: its 1280px wrap is pre-existing. ---- */
+
+  /* Directory toolbar: silver top rule, a search field that reads as the
+     primary control, clearer result count, chips keep their navy style. */
+  #directory .toolbar{border-top:3px solid var(--gold)}
+  .toolbar input[type="search"]{flex:1 1 auto;min-width:280px;font-size:1rem}
+  .toolbar select:hover,.toolbar input[type="search"]:hover{border-color:var(--gold)}
+  .count-line{font-size:.95rem;margin:12px 0 0}
+  .count-line b{color:var(--green2);font-size:1.02rem}
+  .active-chips{margin-top:14px}
+  .chip-active:focus-visible,.chip-clear:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .chip-clear:hover{border-color:var(--green);color:var(--green)}
+  .empty{border-color:var(--gold)}
+  .empty strong{color:var(--green2)}
+
+  /* Programme cards: navy titles, a tinted facts panel instead of loose
+     dashed rules, deadline as a status pill, a red NOT VERIFIED line, and
+     navy/silver Saved + Comparing states (green stays reserved for the
+     Open status badge only, per the Phase 2 rule). */
+  .grid{align-items:stretch}
+  .card h3{color:var(--green2)}
+  .card-top{align-items:center}
+  .badge.closed,.badge.upcoming,.badge.rolling,.badge.notverified{box-shadow:inset 0 0 0 1px currentColor}
+  .meta{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .meta dt{color:var(--ink2)}
+  .meta dd{color:var(--ink)}
+  .days-left{display:inline-block;padding:4px 12px;border-radius:999px;font-size:.85rem;background:var(--surface2);color:var(--ink2)}
+  .days-left.hot{background:var(--st-closed-bg);color:var(--st-closed)}
+  .days-left.warm{background:var(--st-closing-bg);color:var(--st-closing)}
+  .days-left.cool{background:var(--st-open-bg);color:var(--st-open)}
+  .card .verified-line b{color:var(--red)}
+  .tool-btn.saved,.tool-btn.compare-on{background:var(--gold-bg);color:var(--green2);border-color:var(--gold)}
+  .card .actions .btn.primary:hover{filter:brightness(1.18)}
+  .card .actions .btn.ghost:hover{border-color:var(--green2);background:var(--surface2)}
+
+  /* Detail sheet: navy top rule and title, silver-topped fact panels,
+     clearer section headings, a full-width report action. Focus trap,
+     Escape/overlay-click close and focus return are untouched JS. */
+  .overlay{background:rgba(11,18,32,.66)}
+  @supports (backdrop-filter:blur(2px)){.overlay{backdrop-filter:blur(2px)}}
+  .sheet{border-top:4px solid var(--green2);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+  .sheet h2{color:var(--green2)}
+  .sheet .close:hover{background:var(--surface2);border-color:var(--gold)}
+  .sheet-sec>h3{color:var(--green2)}
+  .sheet .kv div{border-top:3px solid var(--gold)}
+  .sheet .kv dd{color:var(--green2)}
+  .sheet .apply:hover{filter:brightness(1.18)}
+  .sheet [data-report]{background:transparent;border:1.5px solid var(--line);color:var(--ink2);width:100%}
+  .sheet [data-report]:hover{border-color:var(--red);color:var(--red)}
+
+  /* Pakistan section table: navy header row, row hover, underlined links. */
+  #pakistan .ctable th{background:var(--green);color:#F4F6F8}
+  #pakistan .ctable tbody tr:hover{background:var(--surface2)}
+  #pakistan .ctable td button[data-open]:hover{text-decoration:underline}
+  #pakistan .ctable td strong{color:var(--green2)}
 </style>
 <!-- Google tag (gtag.js) - Google Analytics 4, Measurement ID G-NXBPN2SKX5 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NXBPN2SKX5"></script>
@@ -972,6 +1033,7 @@
   </section>
 
   <section id="directory">
+    <p class="sec-kicker">Browse &amp; filter</p>
     <div class="sec-head"><h2>Scholarship directory</h2><p>Filter by level, country, funding, field of study, category, deadline, eligibility and status. Open any card for full eligibility, coverage, documents and step-by-step application guidance.</p></div>
     <div class="sec-rule"></div>
 
