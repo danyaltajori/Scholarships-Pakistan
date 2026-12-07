@@ -503,6 +503,32 @@
     footer .cols{gap:18px}
   }
 
+  /* Phase 4 (v1.1): comparison, monthly calendar, notification centre */
+  .compare-wrap{overflow-x:auto}
+  .compare-table{border-collapse:collapse;min-width:760px;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .compare-table th,.compare-table td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:.9rem}
+  .compare-table th{background:var(--surface2)}
+  .compare-table td:first-child{font-weight:700;white-space:nowrap;color:var(--ink2);font-size:.78rem;letter-spacing:.05em;text-transform:uppercase}
+  .compare-table .cmp-remove{margin-top:8px}
+  .tool-btn.compare-on{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+  .cal-nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+  .cal-nav h3{margin:0;flex:1;min-width:140px}
+  .cal-month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+  .cal-month .cal-head{font-size:.75rem;font-weight:800;text-transform:uppercase;color:var(--ink2);text-align:center;padding:6px 0}
+  .cal-day{background:var(--surface);border:1px solid var(--line);border-radius:10px;min-height:64px;padding:6px;text-align:left;font:inherit;color:var(--ink);min-width:0;overflow:hidden}
+  .cal-day.today{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+  .cal-day .dnum{font-weight:800;font-size:.85rem;display:block}
+  .cal-day .ev{display:block;font-size:.72rem;font-weight:700;color:var(--green2);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:none;border:0;padding:0;cursor:pointer;text-align:left;width:100%;font:inherit}
+  .cal-day .ev.closed{color:var(--ink2)}
+  .cal-day .ev.mine{color:var(--amber)}
+  .cal-day.empty{background:transparent;border-color:transparent}
+  .cal-legend{font-size:.85rem;color:var(--ink2);margin:10px 0}
+  .notif-prefs{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:8px 0;font-size:.88rem}
+  .notif-prefs label{display:flex;gap:8px;align-items:center;cursor:pointer;font-weight:400}
+  .notif-unread{font-weight:800;color:var(--red)}
+  .notif-item.unread{border-left-color:var(--red);background:var(--surface)}
+  .bell-count{background:var(--red);color:#fff;border-radius:999px;padding:1px 8px;font-size:.78rem;font-weight:800}
+  @media(max-width:640px){.cal-month{gap:4px}.cal-day{min-height:52px;padding:4px}.cal-day .ev{font-size:.65rem}.notif-prefs{grid-template-columns:1fr}.compare-table{min-width:640px}}
 </style>
 <!-- Google tag (gtag.js) - Google Analytics 4, Measurement ID G-NXBPN2SKX5 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NXBPN2SKX5"></script>
@@ -526,7 +552,8 @@
       <a href="#directory">Explore Scholarships</a>
       <a href="#pakistan">In Pakistan</a>
       <a href="#checker">Eligibility Checker</a>
-      <a href="#calendar">Deadlines</a>
+      <a href="#compare">Compare</a>
+      <a href="#calendar">Deadline Calendar</a>
       <a href="#documents">Documents</a>
       <a href="#hec">Via HEC</a>
       <a href="#faq">FAQ</a>
@@ -539,6 +566,7 @@
       <span class="auth-counts" id="authCounts" hidden>Saved <b id="savedCount">0</b> &middot; Applications <b id="appCount">0</b></span>
       <span id="userInfo" hidden><span id="userName"></span> <button class="auth-btn small" id="signOutBtn" type="button">Sign out</button></span>
       <button class="auth-btn" id="loginBtn" type="button">Login / Sign up</button>
+      <a class="auth-btn ghost" href="#dashNotifs" id="notifBell">Notifications <span class="bell-count" id="notifBellCount" hidden>0</span></a>
     </div>
   </div>
 </div>
@@ -795,9 +823,19 @@
           <ul class="activity-list" id="activityList"><li>No activity yet.</li></ul>
         </div>
         <div class="dash-card" id="dashNotifs">
-          <p class="dash-kicker">Notifications</p>
-          <h4>Notifications &mdash; deadline reminders</h4>
-          <p>Checked every time you visit this site: reminders at <strong>30, 15, 7 and 3 days</strong> before a deadline, for your saved, tracked and recommended programmes. A reminder is shown once per programme per threshold &mdash; dismiss it and it will not come back for that threshold.</p>
+          <p class="dash-kicker">Notification centre</p>
+          <h4>Notifications</h4>
+          <p id="notifUnread">No unread notifications.</p>
+          <p>Checked every time you visit this site. In-app reminders only — no email, SMS or push notifications are sent. A reminder is shown once per programme per threshold &mdash; dismiss it and it will not come back for that threshold.</p>
+          <p style="font-weight:700;margin-top:10px">Notify me about:</p>
+          <div class="notif-prefs" id="notifPrefs">
+            <label><input type="checkbox" id="notifPrefDeadline" checked> Deadline approaching (30 / 15 / 7 / 3 days)</label>
+            <label><input type="checkbox" id="notifPrefToday" checked> Deadline today</label>
+            <label><input type="checkbox" id="notifPrefSaved" checked> Saved scholarship closing soon</label>
+            <label><input type="checkbox" id="notifPrefDocs" checked> Missing documents</label>
+            <label><input type="checkbox" id="notifPrefTasks" checked> Personal task due</label>
+            <label><input type="checkbox" id="notifPrefStatus" checked> Application status changes</label>
+          </div>
           <div id="notifList"><p>No reminders right now.</p></div>
           <button class="tool-btn" id="markAllNotifBtn" type="button">Mark all as read</button>
         </div>
@@ -940,6 +978,14 @@
     <div class="empty" id="emptyState"><strong>No scholarships match those filters.</strong><br/>Try removing a filter — or search for a country like “China” or a level like “PhD”.</div>
   </section>
 
+
+  <section id="compare" aria-label="Compare scholarships">
+    <div class="sec-head"><h2>Compare scholarships</h2><p>Pick up to 4 scholarships to compare side by side &mdash; funding, deadline, status and the official link. &ldquo;Not specified&rdquo; means the published criteria do not state it; nothing here is invented.</p></div>
+    <div class="sec-rule"></div>
+    <p id="compareMsg" style="color:var(--ink2)">Tap &ldquo;Compare&rdquo; on up to 4 scholarship cards to compare them here.</p>
+    <div class="compare-wrap" id="compareWrap"><div id="compareTable"></div></div>
+    <div class="auth-row" style="margin-top:10px"><button class="btn ghost" id="compareClear" type="button">Clear comparison</button></div>
+  </section>
 
   <section id="pakistan">
     <div class="sec-head"><h2>Studying in Pakistan? Financial scholarships at home</h2><p>You do not have to go abroad to get funded. These ten schemes pay fees and stipends for students already studying — or about to study — at Pakistani schools, colleges and universities. They are all in the directory above: filter Country / Region to “Pakistan”, or tap any name below.</p></div>
@@ -1104,9 +1150,20 @@
   </section>
 
   <section id="calendar">
-    <div class="sec-head"><h2>Deadline calendar</h2><p>The next application windows, in order. Tap any date to open the full scholarship details.</p></div>
+    <div class="sec-head"><h2>Deadline calendar</h2><p>Verified deadlines on a monthly calendar, in Asia/Karachi time. Tap any date to open the full scholarship details. Rolling programmes have no fixed date, so they are listed separately below — never as a calendar date.</p></div>
     <div class="sec-rule"></div>
-    <div class="cal" id="calGrid"></div>
+    <div class="cal-nav"><button class="tool-btn" id="calPrev" type="button" aria-label="Previous month">&larr; Prev</button><h3 id="calTitle">Calendar</h3><button class="tool-btn" id="calNext" type="button" aria-label="Next month">Next &rarr;</button></div>
+    <div class="cal-month" id="calGrid" role="grid" aria-label="Monthly deadline calendar"></div>
+    <p class="cal-legend">Gold border = today. Gold text = a saved or tracked programme. Grey text = a deadline that has passed.</p>
+    <h3 style="margin-top:18px">Deadlines this month</h3>
+    <div id="calList" class="my-list"><p style="color:var(--ink2)">Loading deadlines&hellip;</p></div>
+    <h3 style="margin-top:18px">My application tasks</h3>
+    <div id="calTasks" class="my-list"><p style="color:var(--ink2)">No personal application tasks yet &mdash; add a next action when you track an application.</p></div>
+    <h3 style="margin-top:18px">Rolling admissions — no fixed deadline</h3>
+    <div id="calRolling" class="my-list"></div>
+    <h3 style="margin-top:18px">Expected or varying dates — not confirmed</h3>
+    <p style="color:var(--ink2)">These programmes have no confirmed deadline, so they are not shown as calendar dates. The dates below are expected windows or vary by programme.</p>
+    <div id="calExpected" class="my-list"></div>
   </section>
 
   <section id="documents">
@@ -1825,7 +1882,7 @@ function cardHTML(s){
     + '</dl>'
     + daysChip(s)
     + '<p class="verified-line">' + (s.notVerified ? 'Verification: <b>Not verified</b> — see details' : 'Last verified: '+(s.lastVerified||"6 Dec 2026")) + '</p>'
-    + '<div class="card-tools"><button class="tool-btn'+((window.__savedIds && window.__savedIds.has(s.id)) ? ' saved' : '')+'" data-save="'+s.id+'" type="button">'+((window.__savedIds && window.__savedIds.has(s.id)) ? '&check; Saved' : '&star; Save')+'</button><button class="tool-btn'+((window.__appMap && window.__appMap.has(s.id)) ? ' tracking' : '')+'" data-track="'+s.id+'" type="button">'+((window.__appMap && window.__appMap.has(s.id)) ? '&check; Tracking: '+window.__appMap.get(s.id).statusLabel : 'Track application')+'</button></div>'
+    + '<div class="card-tools"><button class="tool-btn'+((window.__savedIds && window.__savedIds.has(s.id)) ? ' saved' : '')+'" data-save="'+s.id+'" type="button">'+((window.__savedIds && window.__savedIds.has(s.id)) ? '&check; Saved' : '&star; Save')+'</button><button class="tool-btn'+((window.__appMap && window.__appMap.has(s.id)) ? ' tracking' : '')+'" data-track="'+s.id+'" type="button">'+((window.__appMap && window.__appMap.has(s.id)) ? '&check; Tracking: '+window.__appMap.get(s.id).statusLabel : 'Track application')+'</button><button class="tool-btn'+((window.__compareIds && window.__compareIds.has(s.id)) ? ' compare-on' : '')+'" data-compare="'+s.id+'" type="button">'+((window.__compareIds && window.__compareIds.has(s.id)) ? '&check; Comparing' : 'Compare')+'</button></div>'
     + '<div class="actions"><button class="btn ghost" data-open="'+s.id+'" type="button">Full details</button>'
     + '<a class="btn primary" data-apply="'+s.id+'" href="'+s.url+'" target="_blank" rel="noopener noreferrer">'+(s.directApply===false ? 'Official page ↗' : 'Apply / Official ↗')+'</a></div>'
     + '</article>';
@@ -1999,6 +2056,7 @@ function render(){
     + (f.status==="closing" ? " — closing within 14 days. Apply first." : "");
   renderChips(f);
   bindCards();
+  renderCalendarMonth();
   if(window.__refreshAuthButtons){ window.__refreshAuthButtons(); }
 }
 ["fSearch","fLevel","fCountry","fStatus","fIelts","fFunding","fDiscipline","fCategory","fDeadline","fEligible","fMode","fSort"].forEach(function(id){
@@ -2039,7 +2097,7 @@ function openSheet(id){
     +'</div>'
     +'<a class="apply" data-apply="'+s.id+'" href="'+s.url+'" target="_blank" rel="noopener noreferrer">'+(s.directApply===false ? 'Go to the official programme page \u2197' : 'Apply on the official page \u2197')+'</a>'
     +'<div style="margin-top:14px"><button class="tool-btn" data-report="'+s.id+'" type="button">Report incorrect information</button></div>'
-    +'<div class="card-tools" style="margin-top:16px"><button class="tool-btn'+((window.__savedIds && window.__savedIds.has(s.id)) ? ' saved' : '')+'" data-save="'+s.id+'" type="button">'+((window.__savedIds && window.__savedIds.has(s.id)) ? '&check; Saved' : '&star; Save')+'</button><button class="tool-btn'+((window.__appMap && window.__appMap.has(s.id)) ? ' tracking' : '')+'" data-track="'+s.id+'" type="button">'+((window.__appMap && window.__appMap.has(s.id)) ? '&check; Tracking: '+window.__appMap.get(s.id).statusLabel : 'Track application')+'</button></div>'
+    +'<div class="card-tools" style="margin-top:16px"><button class="tool-btn'+((window.__savedIds && window.__savedIds.has(s.id)) ? ' saved' : '')+'" data-save="'+s.id+'" type="button">'+((window.__savedIds && window.__savedIds.has(s.id)) ? '&check; Saved' : '&star; Save')+'</button><button class="tool-btn'+((window.__appMap && window.__appMap.has(s.id)) ? ' tracking' : '')+'" data-track="'+s.id+'" type="button">'+((window.__appMap && window.__appMap.has(s.id)) ? '&check; Tracking: '+window.__appMap.get(s.id).statusLabel : 'Track application')+'</button><button class="tool-btn'+((window.__compareIds && window.__compareIds.has(s.id)) ? ' compare-on' : '')+'" data-compare="'+s.id+'" type="button">'+((window.__compareIds && window.__compareIds.has(s.id)) ? '&check; Comparing' : 'Compare')+'</button></div>'
     +'<p style="font-size:.85rem;color:var(--ink2);margin-top:14px">Details checked 6 December 2026. Programmes change terms between cycles \u2014 confirm stipend, deadline and eligibility on the official page before applying. Any eligibility result shown on this site is guidance only, based on the published criteria here \u2014 it does not guarantee eligibility or admission; the official provider decides.</p>';
   overlay.classList.add("open");
   document.getElementById("sheetClose").addEventListener("click",closeSheet);
@@ -2071,15 +2129,14 @@ document.getElementById("fSearch").addEventListener("change", function(){
   if(q) __ga("scholarship_search", {result_count: document.querySelectorAll("#grid .card").length});
 });
 
-/* calendar */
-var calItems = SCHOLARSHIPS.filter(function(s){ var d=derivedStatus(s); return (d==="open"||d==="closing") && s.deadlineKind==="verified"; })
-  .sort(function(a,b){ return deadlineSortKey(a)<deadlineSortKey(b)?-1:1; }).slice(0,9);
-document.getElementById("calGrid").innerHTML = calItems.map(function(s){
-  var d=new Date(s.deadline+"T12:00:00");
-  var mon=d.toLocaleDateString("en-GB",{month:"short"}); var day=d.getDate();
-  return '<button class="cal-item" data-open="'+s.id+'" type="button"><span class="cal-date"><b>'+day+'</b><span>'+mon+' '+d.getFullYear()+'</span></span>'
-    +'<span><h4>'+s.name+'</h4><p>'+s.country+' · '+s.levelLabel+' · '+s.deadlineLabel+'</p></span></button>';
-}).join("");
+/* calendar — monthly view (Phase 4, v1.1). The chronological list is
+   replaced by a month grid; only verified deadlines are dated events. */
+var calCursor = {y: TODAY.getFullYear(), m: TODAY.getMonth()};
+renderCalendarMonth();
+var calPrev = document.getElementById("calPrev");
+if(calPrev) calPrev.addEventListener("click", function(){ calCursor.m--; if(calCursor.m < 0){ calCursor.m = 11; calCursor.y--; } renderCalendarMonth(); });
+var calNext = document.getElementById("calNext");
+if(calNext) calNext.addEventListener("click", function(){ calCursor.m++; if(calCursor.m > 11){ calCursor.m = 0; calCursor.y++; } renderCalendarMonth(); });
 bindCards();
 
 /* Urgent strip: derived from the nearest verified deadline that is still
@@ -2382,8 +2439,11 @@ var DOC_CHECKLIST = [
 /* Phase 3: 9 tracker stages. Rejected / Waitlisted are outcomes, not progress
    — they have no progress value and are excluded from the average. */
 var STATUS_PROGRESS = {interested:10, preparing:25, ready:40, submitted:55, "under-review":70, interview:85, accepted:100};
-var DASH = {profile:null, checklist:new Set(), notifSeen:new Set(), reports:[], recIds:[], activity:[]};
+var DASH = {profile:null, checklist:new Set(), notifSeen:new Set(), reports:[], recIds:[], activity:[],
+  compare:new Set(), notifRead:new Set(),
+  notifPrefs:{deadline:true, today:true, saved:true, docs:true, tasks:true, status:true}};
 window.__dashboardState = DASH;
+window.__compareIds = DASH.compare;
 window.STATUS_PROGRESS = STATUS_PROGRESS;
 function schById(id){ for(var i=0;i<SCHOLARSHIPS.length;i++){ if(SCHOLARSHIPS[i].id===id) return SCHOLARSHIPS[i]; } return null; }
 function dashUid(){ return (window.__currentUser && window.__currentUser.uid) || "guest"; }
@@ -2400,6 +2460,13 @@ function dashLoadLocal(){
     DASH.reports = Array.isArray(r) ? r : [];
     var a = JSON.parse(localStorage.getItem(dashKey("activity")) || "[]");
     DASH.activity = Array.isArray(a) ? a.filter(function(x){ return x && x.text; }).slice(0, 50) : [];
+    var cp = JSON.parse(localStorage.getItem(dashKey("compare")) || "[]");
+    DASH.compare = new Set(Array.isArray(cp) ? cp.filter(function(x){ return !!schById(x); }).slice(0, 4) : []);
+    window.__compareIds = DASH.compare;
+    var nr = JSON.parse(localStorage.getItem(dashKey("notifread")) || "[]");
+    DASH.notifRead = new Set(Array.isArray(nr) ? nr : []);
+    var np = JSON.parse(localStorage.getItem(dashKey("notifprefs")) || "null");
+    if(np && typeof np === "object"){ ["deadline","today","saved","docs","tasks","status"].forEach(function(k){ if(typeof np[k]==="boolean") DASH.notifPrefs[k]=np[k]; }); }
   }catch(e){}
 }
 function dashSaveLocal(kind){
@@ -2409,6 +2476,9 @@ function dashSaveLocal(kind){
     if(kind==="notifseen") localStorage.setItem(dashKey("notifseen"), JSON.stringify(Array.from(DASH.notifSeen)));
     if(kind==="reports") localStorage.setItem(dashKey("reports"), JSON.stringify(DASH.reports));
     if(kind==="activity") localStorage.setItem(dashKey("activity"), JSON.stringify(DASH.activity||[]));
+    if(kind==="compare") localStorage.setItem(dashKey("compare"), JSON.stringify(Array.from(DASH.compare)));
+    if(kind==="notifread") localStorage.setItem(dashKey("notifread"), JSON.stringify(Array.from(DASH.notifRead)));
+    if(kind==="notifprefs") localStorage.setItem(dashKey("notifprefs"), JSON.stringify(DASH.notifPrefs||{}));
   }catch(e){}
   if(window.__persistDashboard){ try{ window.__persistDashboard(kind); }catch(e){} }
 }
@@ -2642,15 +2712,92 @@ function computeNotifications(){
   out.sort(function(a,b){ return a.days-b.days; });
   return out;
 }
+function notifPrefOn(type){ var p = DASH.notifPrefs || {}; return p[type] !== false; }
+var NOTIF_STATUS_LABELS = {interested:"Interested", preparing:"Preparing Documents", ready:"Ready to Apply", submitted:"Application Submitted", "under-review":"Under Review", interview:"Interview / Assessment", accepted:"Accepted", rejected:"Rejected", waitlisted:"Waitlisted"};
+/* Unified notification centre: every type is computed honestly from data
+   already on the page — deadline ladder (verified deadlines only), deadline
+   today (distinct from the 3-day reminder), saved closing soon, missing
+   documents (checklist vs preparing applications), personal tasks due
+   (next action + deadline within 7 days), and status changes (tracker
+   history, last 14 days). Nothing is emailed, texted or pushed. */
+function computeAllNotifications(){
+  var out = [], seenKeys = {};
+  function push(x){
+    if(!x || !x.key) return;
+    if(seenKeys[x.key]) return;
+    if(DASH.notifSeen.has(x.key)) return;
+    seenKeys[x.key] = 1;
+    x.read = DASH.notifRead.has(x.key);
+    out.push(x);
+  }
+  computeNotifications().forEach(function(x){
+    if(x.kind === "reminder"){
+      if(notifPrefOn("tasks")) push({id:x.id, name:x.name, days:x.days, threshold:x.threshold, key:x.key, deadline:x.deadline, type:"tasks", label:"Your reminder", text:"You asked to be reminded " + x.threshold + " day" + (x.threshold===1?"":"s") + " before this deadline."});
+      return;
+    }
+    if(x.days === 0){
+      if(notifPrefOn("today")) push({id:x.id, name:x.name, days:0, threshold:0, key:x.id + ":today", deadline:x.deadline, type:"today", label:"Deadline today", text:"This deadline is today."});
+      return;
+    }
+    var isSaved = window.__savedIds && window.__savedIds.has(x.id);
+    var type = isSaved ? "saved" : "deadline";
+    if(!notifPrefOn(type)) return;
+    push({id:x.id, name:x.name, days:x.days, threshold:x.threshold, key:x.key, deadline:x.deadline, type:type,
+      label: isSaved ? "Saved scholarship closing soon" : (x.threshold + "-day reminder"),
+      text: "Deadline in " + (x.days===1 ? "1 day" : x.days + " days") + "."});
+  });
+  var apps = window.__appMap || new Map();
+  var missing = DOC_CHECKLIST.filter(function(d){ return !DASH.checklist.has(d.id); });
+  apps.forEach(function(v, id){
+    var sch = schById(id); if(!sch) return;
+    if(notifPrefOn("docs") && (v.status==="interested" || v.status==="preparing" || v.status==="ready") && missing.length){
+      push({id:id, name:sch.name, days:(sch.deadlineKind==="verified" ? daysUntil(sch.deadline) : null), threshold:null, key:id + ":docs", deadline:sch.deadlineLabel, type:"docs", label:"Missing documents",
+        text: missing.length + " of " + DOC_CHECKLIST.length + " documents still to prepare for this application: " + missing.map(function(d){ return d.title; }).join(", ") + "."});
+    }
+    if(notifPrefOn("tasks") && v.nextAction && sch.deadlineKind==="verified"){
+      var n = daysUntil(sch.deadline);
+      if(n !== null && n >= 0 && n <= 7) push({id:id, name:sch.name, days:n, threshold:null, key:id + ":task", deadline:sch.deadlineLabel, type:"tasks", label:"Personal task due soon",
+        text: "Next action: " + v.nextAction});
+    }
+    if(notifPrefOn("status") && v.history && v.history.length){
+      var last = v.history[v.history.length - 1];
+      var when = last.at ? last.at.slice(0, 10) : "";
+      if(when){
+        var ago = Math.round((TODAY - new Date(when + "T00:00:00")) / 86400000);
+        if(ago >= 0 && ago <= 14) push({id:id, name:sch.name, days:null, threshold:null, key:id + ":status:" + when, deadline:sch.deadlineLabel, type:"status", label:"Application status changed",
+          text: "Changed to " + (NOTIF_STATUS_LABELS[last.to] || last.to) + " on " + when + "."});
+      }
+    }
+  });
+  out.sort(function(a, b){
+    if(a.days === null && b.days === null) return 0;
+    if(a.days === null) return 1; if(b.days === null) return -1; return a.days - b.days;
+  });
+  return out;
+}
+window.__computeAllNotifications = computeAllNotifications;
+function renderNotifPrefs(){
+  var map = {deadline:"notifPrefDeadline", today:"notifPrefToday", saved:"notifPrefSaved", docs:"notifPrefDocs", tasks:"notifPrefTasks", status:"notifPrefStatus"};
+  Object.keys(map).forEach(function(k){
+    var el = document.getElementById(map[k]); if(el) el.checked = notifPrefOn(k);
+  });
+}
 function renderNotifications(){
+  renderNotifPrefs();
   var el = document.getElementById("notifList"); if(!el) return;
-  var list = computeNotifications();
+  var list = computeAllNotifications();
+  var unread = list.filter(function(x){ return !x.read; }).length;
+  var un = document.getElementById("notifUnread");
+  if(un) un.innerHTML = unread ? ('<span class="notif-unread">' + unread + ' unread notification' + (unread===1 ? '' : 's') + '</span> &middot; ' + list.length + ' total') : 'No unread notifications. ' + (list.length ? list.length + ' read.' : '');
+  var bell = document.getElementById("notifBellCount");
+  if(bell){ bell.textContent = unread; bell.hidden = unread === 0; }
   if(!list.length){ el.innerHTML = '<p>No reminders right now. Reminders appear here 30, 15, 7 and 3 days before a deadline.</p>'; return; }
   el.innerHTML = list.map(function(x){
-    return '<div class="notif' + (x.days<=7 ? ' hot' : '') + '"><b>' + x.name + '</b>'
-      + '<p>' + (x.kind==="reminder" ? 'Your reminder: deadline in ' : x.threshold + '-day reminder: deadline in ') + (x.days===0 ? 'today' : (x.days===1 ? '1 day' : x.days + ' days')) + ' &middot; ' + x.deadline + '</p>'
-      + '<button class="tool-btn" data-dismiss-notif="' + x.key + '" type="button">Dismiss</button> '
-      + '<button class="tool-btn" data-open="' + x.id + '" type="button">Full details</button></div>';
+    return '<div class="notif notif-item' + (x.read ? '' : ' unread') + (x.days !== null && x.days <= 7 ? ' hot' : '') + '"><b>' + escHTML(x.name) + '</b> ' + (x.read ? '' : '<span class="notif-unread">Unread</span>')
+      + '<p><strong>' + escHTML(x.label) + '</strong> — ' + escHTML(x.text) + ' &middot; ' + escHTML(x.deadline || '') + '</p>'
+      + '<button class="tool-btn" data-read-notif="' + escHTML(x.key) + '" type="button">Mark read</button> '
+      + '<button class="tool-btn" data-dismiss-notif="' + escHTML(x.key) + '" type="button">Dismiss</button> '
+      + '<button class="tool-btn" data-open="' + escHTML(x.id) + '" type="button">Full details</button></div>';
   }).join("");
 }
 window.__renderNotifications = renderNotifications;
@@ -2697,12 +2844,146 @@ function runRecommendations(){
   renderUpcoming(); renderNotifications();
   bindCards();
 }
+/* ---------- Phase 4 (v1.1): scholarship comparison (up to 4) ----------
+   State is per-user: localStorage always, best-effort Firestore via
+   dashSaveLocal("compare") -> window.__persistDashboard("compare").
+   Nothing is invented: "Not specified" is shown where the published
+   criteria do not state a value. Required documents are the standard
+   checklist for every programme — no per-programme list is invented. */
+var CGPA_BAND_LABELS = {high:"3.5+ / first division", mid:"3.0\u20133.49", low:"2.5\u20132.99", vlow:"Below 2.5"};
+function statusText(s){
+  var d = derivedStatus(s);
+  return {open:"Open now", closing:"Closing soon", upcoming:"Opening soon", rolling:"Rolling", closed:"Closed \u2014 next cycle", notverified:"Not verified"}[d] || d;
+}
+function toggleCompare(id){
+  var sch = schById(id); if(!sch) return;
+  var msg = document.getElementById("compareMsg");
+  if(DASH.compare.has(id)){
+    DASH.compare.delete(id);
+    if(msg) msg.textContent = "Removed " + sch.name + " from the comparison.";
+  } else {
+    if(DASH.compare.size >= 4){
+      if(msg) msg.textContent = "You can compare up to 4 scholarships \u2014 remove one first.";
+      return;
+    }
+    DASH.compare.add(id);
+    if(msg) msg.textContent = sch.name + " added to the comparison (" + DASH.compare.size + " of 4).";
+    if(DASH.compare.size >= 2) __ga("compare_scholarships", {count: DASH.compare.size});
+  }
+  dashSaveLocal("compare");
+  renderCompare();
+  render();
+}
+function renderCompare(){
+  var box = document.getElementById("compareTable"); if(!box) return;
+  var ids = Array.from(DASH.compare).map(schById).filter(function(x){ return !!x; });
+  var msg = document.getElementById("compareMsg");
+  if(!ids.length){
+    box.innerHTML = '<p style="color:var(--ink2)">Tap &ldquo;Compare&rdquo; on up to 4 scholarship cards to compare them here.</p>';
+    return;
+  }
+  if(msg && ids.length === 1) msg.textContent = "1 scholarship selected \u2014 add up to 3 more to compare.";
+  if(msg && ids.length >= 2) msg.textContent = "Comparing " + ids.length + " scholarships.";
+  var rows = [
+    ["Provider", function(x){ return escHTML(x.via || "Not specified"); }],
+    ["Country", function(x){ return escHTML(x.country || "Not specified"); }],
+    ["Funding coverage", function(x){ return (x.coverage && x.coverage.length) ? escHTML(x.coverage.join("; ")) : "Not specified"; }],
+    ["Education level", function(x){ return escHTML(x.levelLabel || "Not specified"); }],
+    ["Academic requirements", function(x){ return "CGPA band: " + (CGPA_BAND_LABELS[x.minCgpa] || "Not specified") + ". Full eligibility criteria are in the detail sheet."; }],
+    ["Eligibility", function(x){ return (x.eligibility && x.eligibility.length) ? escHTML(x.eligibility.join("; ")) : "Not specified"; }],
+    ["Deadline", function(x){ return escHTML(x.deadlineLabel || "Not specified") + " (" + escHTML(deadlineKindLabel(x)) + ")"; }],
+    ["Required documents", function(x){ return "Standard set \u2014 see the documents checklist on this page. No per-programme document list is published."; }],
+    ["Application status", function(x){ return escHTML(statusText(x)) + " \u2014 " + escHTML(x.deadlineLabel || ""); }],
+    ["Official application link", function(x){ return '<a href="' + escHTML(x.url) + '" target="_blank" rel="noopener noreferrer">' + (x.directApply === false ? 'Official programme page \u2197' : 'Apply / Official \u2197') + '</a>'; }]
+  ];
+  var html = '<table class="compare-table"><thead><tr><th scope="col">Field</th>' + ids.map(function(x){
+    return '<th scope="col">' + escHTML(x.name) + '<br>' + statusBadge(x) + '<br><button class="tool-btn cmp-remove" data-compare-remove="' + x.id + '" type="button">Remove</button></th>';
+  }).join("") + '</tr></thead><tbody>';
+  rows.forEach(function(r){
+    html += '<tr><td>' + r[0] + '</td>' + ids.map(function(x){ return '<td>' + r[1](x) + '</td>'; }).join("") + '</tr>';
+  });
+  html += '</tbody></table>';
+  box.innerHTML = html;
+}
+window.__toggleCompare = toggleCompare;
+window.__renderCompare = renderCompare;
+
+/* ---------- Phase 4 (v1.1): monthly deadline calendar (PKT) ----------
+   Only verified deadlines appear as dated events. Expected / varying
+   dates are listed separately, labelled as not confirmed. Rolling
+   programmes are listed separately, never as a calendar date. */
+function calEventsForMonth(y, m){
+  var evs = [];
+  SCHOLARSHIPS.forEach(function(s){
+    if(s.deadlineKind !== "verified" || !s.deadline) return;
+    var d = new Date(s.deadline + "T12:00:00");
+    if(d.getFullYear() === y && d.getMonth() === m) evs.push({s:s, day:d.getDate(), n:daysUntil(s.deadline)});
+  });
+  evs.sort(function(a, b){ return a.day - b.day; });
+  return evs;
+}
+function renderCalendarMonth(){
+  var grid = document.getElementById("calGrid"); if(!grid) return;
+  var y = calCursor.y, m = calCursor.m;
+  var title = document.getElementById("calTitle");
+  if(title) title.textContent = new Date(y, m, 1).toLocaleDateString("en-GB", {month:"long", year:"numeric"});
+  var first = new Date(y, m, 1), startDay = first.getDay(), dim = new Date(y, m + 1, 0).getDate();
+  var evs = calEventsForMonth(y, m);
+  var byDay = {};
+  evs.forEach(function(e){ (byDay[e.day] = byDay[e.day] || []).push(e); });
+  var html = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(function(d){ return '<div class="cal-head">' + d + '</div>'; }).join("");
+  for(var i = 0; i < startDay; i++) html += '<div class="cal-day empty" aria-hidden="true"></div>';
+  for(var d = 1; d <= dim; d++){
+    var isToday = (y === TODAY.getFullYear() && m === TODAY.getMonth() && d === TODAY.getDate());
+    html += '<div class="cal-day' + (isToday ? ' today' : '') + '"><span class="dnum">' + d + '</span>';
+    (byDay[d] || []).forEach(function(e){
+      var mine = (window.__savedIds && window.__savedIds.has(e.s.id)) || (window.__appMap && window.__appMap.has(e.s.id));
+      html += '<button class="ev' + (e.n < 0 ? ' closed' : '') + (mine ? ' mine' : '') + '" data-open="' + e.s.id + '" type="button" title="' + escHTML(e.s.name) + ' \u2014 ' + escHTML(e.s.deadlineLabel) + '">' + escHTML(e.s.name) + '</button>';
+    });
+    html += '</div>';
+  }
+  grid.innerHTML = html;
+  var list = document.getElementById("calList");
+  if(list){
+    list.innerHTML = evs.length ? evs.map(function(e){
+      var s = e.s;
+      return '<div class="my-item"><h4>' + escHTML(s.name) + '</h4><p>' + fmtDate(s.deadline) + ' \u00b7 ' + escHTML(s.country) + ' \u00b7 ' + escHTML(s.levelLabel) + ' \u00b7 ' + escHTML(statusText(s)) + (e.n >= 0 ? ' \u00b7 ' + (e.n === 0 ? 'Closes today' : (e.n === 1 ? '1 day left' : e.n + ' days left')) : ' \u00b7 Deadline passed') + '</p><div class="row"><button class="tool-btn" data-open="' + s.id + '" type="button">Full details</button></div></div>';
+    }).join("") : '<p style="color:var(--ink2)">No verified deadlines in this month.</p>';
+  }
+  var roll = document.getElementById("calRolling");
+  if(roll){
+    var rs = SCHOLARSHIPS.filter(function(s){ return derivedStatus(s) === "rolling"; });
+    roll.innerHTML = rs.length ? rs.map(function(s){
+      return '<div class="my-item"><h4>' + escHTML(s.name) + '</h4><p>Rolling \u2014 no fixed deadline &middot; ' + escHTML(s.country) + '</p><div class="row"><button class="tool-btn" data-open="' + s.id + '" type="button">Full details</button></div></div>';
+    }).join("") : '<p style="color:var(--ink2)">No rolling programmes right now.</p>';
+  }
+  var exp = document.getElementById("calExpected");
+  if(exp){
+    var es = SCHOLARSHIPS.filter(function(s){ return (s.deadlineKind === "expected" || s.deadlineKind === "varies") && derivedStatus(s) !== "closed"; });
+    exp.innerHTML = es.length ? es.map(function(s){
+      return '<div class="my-item"><h4>' + escHTML(s.name) + '</h4><p>' + escHTML(s.deadlineLabel) + ' \u00b7 Expected / varies \u2014 not a confirmed deadline</p><div class="row"><button class="tool-btn" data-open="' + s.id + '" type="button">Full details</button></div></div>';
+    }).join("") : '<p style="color:var(--ink2)">No expected or varying dates right now.</p>';
+  }
+  var tk = document.getElementById("calTasks");
+  if(tk){
+    var tasks = [];
+    if(window.__appMap) window.__appMap.forEach(function(v, id){
+      if(v.nextAction){ var s2 = schById(id); if(s2) tasks.push({s:s2, v:v}); }
+    });
+    tk.innerHTML = tasks.length ? tasks.map(function(t){
+      return '<div class="my-item"><h4>' + escHTML(t.s.name) + '</h4><p>Next action: ' + escHTML(t.v.nextAction) + (t.s.deadlineKind === "verified" ? ' \u00b7 Deadline ' + fmtDate(t.s.deadline) : '') + '</p><div class="row"><button class="tool-btn" data-open="' + t.s.id + '" type="button">Full details</button><button class="tool-btn" data-track="' + t.s.id + '" type="button">Edit tracking</button></div></div>';
+    }).join("") : '<p style="color:var(--ink2)">No personal application tasks yet \u2014 add a next action when you track an application.</p>';
+  }
+}
+window.__renderCalendarMonth = renderCalendarMonth;
+
 window.__runRecommendations = runRecommendations;
 
 function renderDashboard(){
   fillProfileForm(DASH.profile);
   renderWelcome(); renderOutcomes(); renderMissingDocs(); renderActivity();
   renderChecklist(); renderProgress(); renderUpcoming(); renderNotifications();
+  renderCompare(); renderCalendarMonth();
   if(DASH.profile) runRecommendations();
 }
 window.__renderDashboard = renderDashboard;
@@ -2726,8 +3007,14 @@ function closeReport(){ var o=document.getElementById("reportOverlay"); if(o) o.
 
 /* Dashboard clicks (delegated once). */
 document.addEventListener("click", function(e){
-  var t = e.target && e.target.closest ? e.target.closest("[data-report],[data-dismiss-notif]") : null;
+  var t = e.target && e.target.closest ? e.target.closest("[data-report],[data-dismiss-notif],[data-read-notif]") : null;
   if(t && t.hasAttribute("data-report")){ e.preventDefault(); openReport(t.getAttribute("data-report")); return; }
+  if(t && t.hasAttribute("data-read-notif")){
+    var rk = t.getAttribute("data-read-notif");
+    DASH.notifRead.add(rk);
+    dashSaveLocal("notifread"); renderNotifications();
+    return;
+  }
   if(t && t.hasAttribute("data-dismiss-notif")){
     var nk = t.getAttribute("data-dismiss-notif");
     DASH.notifSeen.add(nk);
@@ -2752,8 +3039,8 @@ document.addEventListener("click", function(e){
     runRecommendations();
     logActivity("recommendations", "Recommendations updated");
   } else if(b.id === "markAllNotifBtn"){
-    computeNotifications().forEach(function(x){ DASH.notifSeen.add(x.key); });
-    dashSaveLocal("notifseen"); renderNotifications();
+    computeAllNotifications().forEach(function(x){ DASH.notifRead.add(x.key); });
+    dashSaveLocal("notifread"); renderNotifications();
     logActivity("notifications", "Marked all reminders as read");
   } else if(b.id === "reportClose" || b.id === "reportCloseBtn"){
     closeReport();
@@ -2789,7 +3076,27 @@ document.addEventListener("change", function(e){
 var ro = document.getElementById("reportOverlay");
 if(ro) ro.addEventListener("click", function(e){ if(e.target === ro) closeReport(); });
 
+/* Phase 4: compare toggles / remove / clear, and notification preferences. */
+document.addEventListener("click", function(e){
+  var cb = e.target && e.target.closest ? e.target.closest("[data-compare]") : null;
+  if(cb){ e.preventDefault(); toggleCompare(cb.getAttribute("data-compare")); return; }
+  var rb = e.target && e.target.closest ? e.target.closest("[data-compare-remove]") : null;
+  if(rb){ toggleCompare(rb.getAttribute("data-compare-remove")); return; }
+  if(e.target && e.target.id === "compareClear"){
+    DASH.compare.clear(); dashSaveLocal("compare"); renderCompare(); render();
+    var m = document.getElementById("compareMsg"); if(m) m.textContent = "Comparison cleared.";
+  }
+});
+document.addEventListener("change", function(e){
+  var el = e.target;
+  if(el && el.id && el.id.indexOf("notifPref") === 0){
+    var key = el.id.replace("notifPref", "").toLowerCase();
+    var map = {deadline:"deadline", today:"today", saved:"saved", docs:"docs", tasks:"tasks", status:"status"};
+    if(map[key]){ DASH.notifPrefs[map[key]] = !!el.checked; dashSaveLocal("notifprefs"); renderNotifications(); }
+  }
+});
 renderDashboard();
+renderCompare();
 
 render();
 </script>
@@ -2985,12 +3292,31 @@ async function loadDashboardFromFirestore(uid){
     var act = await getDoc(doc(db, "users", uid, "activity", "main"));
     if(act.exists()){ var items = (act.data()||{}).items || []; D.activity = Array.isArray(items) ? items.filter(function(x){ return x && x.text; }).slice(0,50) : []; }
   }catch(e){}
+  /* Phase 4 (v1.1): compare / notification read-state / notification prefs.
+     Mutate the existing Sets (do not reassign) so window.__compareIds keeps
+     pointing at the same Set. Denied writes are caught — localStorage is
+     the record, same as the other dashboard subcollections. */
+  try{
+    var cmp = await getDoc(doc(db, "users", uid, "compare", "main"));
+    if(cmp.exists()){ var cids = (cmp.data()||{}).ids || []; var valid = (Array.isArray(cids)?cids:[]).filter(function(x){ return !!schById(x); }).slice(0,4); D.compare.clear(); valid.forEach(function(x){ D.compare.add(x); }); }
+  }catch(e){}
+  try{
+    var nr = await getDoc(doc(db, "users", uid, "notifications", "read"));
+    if(nr.exists()){ var rd = (nr.data()||{}).read || []; D.notifRead = new Set(Array.isArray(rd)?rd:[]); }
+  }catch(e){}
+  try{
+    var np = await getDoc(doc(db, "users", uid, "notifications", "prefs"));
+    if(np.exists()){ var pv2 = (np.data()||{}).prefs || {}; ["deadline","today","saved","docs","tasks","status"].forEach(function(k){ if(typeof pv2[k]==="boolean") D.notifPrefs[k]=pv2[k]; }); }
+  }catch(e){}
   /* Save the merged state locally so the dashboard works offline too. */
   try{
     localStorage.setItem("sp_profile_" + uid, JSON.stringify(D.profile||{}));
     localStorage.setItem("sp_checklist_" + uid, JSON.stringify(Array.from(D.checklist)));
     localStorage.setItem("sp_notifseen_" + uid, JSON.stringify(Array.from(D.notifSeen)));
     localStorage.setItem("sp_activity_" + uid, JSON.stringify(D.activity||[]));
+    localStorage.setItem("sp_compare_" + uid, JSON.stringify(Array.from(D.compare)));
+    localStorage.setItem("sp_notifread_" + uid, JSON.stringify(Array.from(D.notifRead)));
+    localStorage.setItem("sp_notifprefs_" + uid, JSON.stringify(D.notifPrefs||{}));
   }catch(e){}
 }
 window.__persistDashboard = async function(kind){
@@ -3001,6 +3327,9 @@ window.__persistDashboard = async function(kind){
     if(kind === "checklist") await setDoc(doc(db, "users", currentUser.uid, "checklist", "main"), {items: Array.from(D.checklist), updatedAt: serverTimestamp()});
     if(kind === "notifseen") await setDoc(doc(db, "users", currentUser.uid, "notifications", "seen"), {seen: Array.from(D.notifSeen), updatedAt: serverTimestamp()});
     if(kind === "activity") await setDoc(doc(db, "users", currentUser.uid, "activity", "main"), {items: (D.activity||[]).slice(0,50), updatedAt: serverTimestamp()});
+    if(kind === "compare") await setDoc(doc(db, "users", currentUser.uid, "compare", "main"), {ids: Array.from(D.compare||[]), updatedAt: serverTimestamp()});
+    if(kind === "notifread") await setDoc(doc(db, "users", currentUser.uid, "notifications", "read"), {read: Array.from(D.notifRead||[]), updatedAt: serverTimestamp()});
+    if(kind === "notifprefs") await setDoc(doc(db, "users", currentUser.uid, "notifications", "prefs"), {prefs: D.notifPrefs||{}, updatedAt: serverTimestamp()});
     if(kind === "reports" && D.reports.length){
       var last = D.reports[D.reports.length-1];
       await setDoc(doc(db, "users", currentUser.uid, "reports", String(Date.now())), {id:last.id, field:last.field, message:last.message, at:last.at||"", uid:currentUser.uid, updatedAt: serverTimestamp()});
