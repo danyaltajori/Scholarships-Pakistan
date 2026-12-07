@@ -257,6 +257,17 @@
   .checklist input{width:18px;height:18px;min-height:18px;margin-top:2px;flex:none}
   .checklist label.done span span{color:var(--ink2)}
   .checklist label.done b{text-decoration:line-through;color:var(--ink2)}
+  .dash-welcome{background:var(--green);color:#fff;border-radius:12px;padding:16px 18px;margin:0 0 16px}
+  .dash-welcome h3{margin:0 0 4px;color:#fff}
+  .dash-welcome p{margin:2px 0;font-size:.9rem;color:#e8efe9}
+  .dash-welcome .profile-bar{height:8px;background:rgba(255,255,255,.25);border-radius:999px;overflow:hidden;margin:8px 0 4px}
+  .dash-welcome .profile-bar i{display:block;height:100%;background:var(--gold)}
+  .activity-list{list-style:none;margin:0;padding:0}
+  .activity-list li{padding:8px 0;border-bottom:1px dashed var(--line);font-size:.88rem}
+  .activity-list li:last-child{border-bottom:0}
+  .activity-list time{color:var(--ink2);font-size:.8rem;display:block}
+  .outcome-grid{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .outcome-grid span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.85rem;font-weight:700}
   .rec-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
   .rec-item h4{margin:0 0 4px;font-size:1.05rem}
   .rec-item p{margin:2px 0;font-size:.9rem;color:var(--ink2)}
@@ -603,13 +614,20 @@
     <div class="sec-rule"></div>
     <div id="mySpaceLoginPrompt" class="my-prompt">Please <button class="auth-btn" id="loginBtn2" type="button" style="background:var(--green);color:#fff">log in / sign up</button> to see your saved scholarships and applications.</div>
     <div id="mySpaceContent" hidden>
-      <nav class="dash-nav" aria-label="Dashboard sections"><a href="#dashProfile">Profile</a><a href="#dashProgress">Progress &amp; deadlines</a><a href="#dashNotifs">Notifications</a><a href="#dashChecklist">Documents</a><a href="#recList">Recommended</a><a href="#savedList">Saved</a><a href="#appList">Applications</a><a href="#dashSettings">Settings</a></nav>
+      <div class="dash-welcome" id="dashWelcome">
+        <h3 id="dashWelcomeTitle">Welcome back</h3>
+        <p id="dashWelcomeSub">Your scholarship journey, in one place.</p>
+        <div class="profile-bar" aria-hidden="true"><i id="profileBarFill" style="width:0%"></i></div>
+        <p id="profileCompletion">Profile completion: 0% — save your profile to get started.</p>
+      </div>
+      <nav class="dash-nav" aria-label="Dashboard sections"><a href="#dashProfile">Profile</a><a href="#dashProgress">Progress &amp; deadlines</a><a href="#dashOutcomes">Outcomes</a><a href="#dashActivity">Activity</a><a href="#dashNotifs">Notifications</a><a href="#dashChecklist">Documents</a><a href="#recList">Recommended</a><a href="#savedList">Saved</a><a href="#appList">Applications</a><a href="#dashSettings">Settings</a></nav>
       <p id="cloudNote" class="cloud-note" hidden></p>
       <div class="dash-grid">
         <div class="dash-card" id="dashProfile">
           <p class="dash-kicker">Overview — Profile</p>
           <h4>My profile</h4>
-          <p>Your academic profile. It is stored under your own account (or on this device if cloud saving is unavailable) and it pre-fills the eligibility checker. It is never sent to analytics.</p>
+          <p>Your academic profile. It is stored under your own account (or on this device if cloud saving is unavailable) and it pre-fills the eligibility checker. It is never sent to analytics. Nationality is assumed Pakistani — this site is for Pakistani students.</p>
+          <p id="profileCompletionCard" style="font-weight:700;color:var(--ink)">Profile completion: 0%</p>
           <div class="fields">
             <label>I want to study
               <select id="pLevel">
@@ -698,6 +716,55 @@
                 <option value="none">No test, no certificate yet</option>
               </select>
             </label>
+            <label>Country of residence
+              <select id="pResidence">
+                <option value="pakistan" selected>Pakistan</option>
+                <option value="uk">United Kingdom</option>
+                <option value="china">China</option>
+                <option value="turkiye">Türkiye</option>
+                <option value="hungary">Hungary</option>
+                <option value="france">France</option>
+                <option value="germany">Germany</option>
+                <option value="japan">Japan</option>
+                <option value="korea">South Korea</option>
+                <option value="australia">Australia</option>
+                <option value="canada">Canada</option>
+                <option value="usa">United States</option>
+                <option value="other">Another country</option>
+              </select>
+            </label>
+            <label>Qualification detail (degree &amp; university)
+              <input id="pQualification" type="text" maxlength="120" placeholder="e.g. BSc Agricultural Engineering, UET Peshawar">
+            </label>
+            <label>CGPA / percentage — value
+              <input id="pCgpaNum" type="number" step="0.01" min="0" max="100" inputmode="decimal" placeholder="e.g. 3.48 or 87">
+            </label>
+            <label>CGPA / percentage — scale
+              <select id="pCgpaScale">
+                <option value="cgpa" selected>CGPA (out of 4.0)</option>
+                <option value="pct">Percentage (%)</option>
+              </select>
+            </label>
+            <label>Preferred destination
+              <select id="pDestination">
+                <option value="any" selected>Any / not sure yet</option>
+                <option value="uk">United Kingdom</option>
+                <option value="china">China</option>
+                <option value="hungary">Hungary</option>
+                <option value="europe">Europe (other)</option>
+                <option value="france">France</option>
+                <option value="turkiye">Türkiye</option>
+                <option value="germany">Germany</option>
+                <option value="japan">Japan</option>
+                <option value="korea">South Korea</option>
+                <option value="australia">Australia</option>
+                <option value="usa">United States</option>
+                <option value="pakistan">Pakistan</option>
+              </select>
+            </label>
+            <label>Graduation year
+              <input id="pGradYear" type="number" min="2000" max="2035" inputmode="numeric" placeholder="e.g. 2028">
+            </label>
           </div>
           <div class="auth-row">
             <button class="btn primary" id="saveProfileBtn" type="button">Save my profile</button>
@@ -712,6 +779,20 @@
           <h4 style="margin-top:18px">My upcoming deadlines</h4>
           <p>Deadlines for your saved, tracked and recommended programmes only, soonest first (Asia/Karachi).</p>
           <div id="upcomingList"><p>No upcoming deadlines yet &mdash; save a scholarship or get recommendations.</p></div>
+        </div>
+        <div class="dash-card" id="dashOutcomes">
+          <p class="dash-kicker">Overview — Outcomes</p>
+          <h4>Application outcomes</h4>
+          <div id="outcomeSummary"><p>No applications tracked yet.</p></div>
+          <h4 style="margin-top:18px">Missing documents</h4>
+          <p>For applications you are still preparing, these are the documents from your checklist you have not ticked yet. The checklist is the same generic list for every programme — no per-programme document list is invented.</p>
+          <div id="missingDocsList"><p>Track an application to see its missing documents.</p></div>
+        </div>
+        <div class="dash-card" id="dashActivity">
+          <p class="dash-kicker">Activity</p>
+          <h4>Recent activity</h4>
+          <p>Your recent saves, tracking changes, checklist ticks, profile saves and reports — stored on this device (and under your account when cloud saving is available). Newest first.</p>
+          <ul class="activity-list" id="activityList"><li>No activity yet.</li></ul>
         </div>
         <div class="dash-card" id="dashNotifs">
           <p class="dash-kicker">Notifications</p>
@@ -735,7 +816,7 @@
         </div>
       </div>
       <h3>Recommended for me (<span id="recCount">0</span>)</h3>
-      <p style="color:var(--ink2)">Based on your saved profile &mdash; Eligible and Possibly Eligible only, closed programmes excluded. Guidance only, not a guarantee.</p>
+      <p style="color:var(--ink2)">Based on your saved profile &mdash; Eligible, Possibly Eligible and Opening soon programmes. The count above covers all three groups; closed programmes are excluded. Guidance only, not a guarantee.</p>
       <div class="auth-row" style="margin-bottom:10px"><button class="btn primary" id="runRecsBtn" type="button">Get my recommendations</button></div>
       <div id="recList" class="my-list"><p style="color:var(--ink2)">Save your profile above, then tap &ldquo;Get my recommendations&rdquo;.</p></div>
       <h3>Saved scholarships (<span id="savedCount2">0</span>)</h3>
@@ -1226,14 +1307,30 @@
     <label class="auth-field">Status
       <select id="trackStatus">
         <option value="interested">Interested</option>
-        <option value="preparing">Preparing</option>
-        <option value="applied">Applied</option>
-        <option value="interview">Interview</option>
-        <option value="offer">Offer</option>
+        <option value="preparing">Preparing Documents</option>
+        <option value="ready">Ready to Apply</option>
+        <option value="submitted">Application Submitted</option>
+        <option value="under-review">Under Review</option>
+        <option value="interview">Interview / Assessment</option>
+        <option value="accepted">Accepted</option>
+        <option value="rejected">Rejected</option>
+        <option value="waitlisted">Waitlisted</option>
       </select>
     </label>
-    <label class="auth-field">Applied date<input type="date" id="trackDate" /></label>
+    <label class="auth-field">Submission / applied date<input type="date" id="trackDate" /></label>
+    <label class="auth-field">Personal reference number<input type="text" id="trackRef" maxlength="60" placeholder="e.g. application / tracking number from the provider" /></label>
+    <label class="auth-field">Next action<input type="text" id="trackNext" maxlength="200" placeholder="e.g. Upload HEC-attested transcript by Friday" /></label>
+    <label class="auth-field">Remind me before the deadline
+      <select id="trackReminder">
+        <option value="0" selected>No extra reminder</option>
+        <option value="7">7 days before the deadline</option>
+        <option value="3">3 days before the deadline</option>
+        <option value="1">1 day before the deadline</option>
+      </select>
+    </label>
     <label class="auth-field">Notes (private)<textarea id="trackNotes" rows="3" maxlength="500" placeholder="e.g. Submitted on the HEC portal, waiting for the foreign portal."></textarea></label>
+    <div id="trackHistory" style="margin:10px 0"></div>
+    <p class="auth-note">This tracker records progress you report yourself — it does not submit applications to providers, and an application is only submitted when you apply on the official provider page.</p>
     <div class="auth-row"><button class="btn primary" id="trackSaveBtn" type="button">Save tracking</button><button class="btn ghost" id="trackRemoveBtn" type="button">Remove</button></div>
     <p class="auth-error" id="trackError" role="alert" hidden></p>
   </div>
@@ -2282,8 +2379,10 @@ var DOC_CHECKLIST = [
   {id:"pakdocs", title:"For Pakistan-based schemes: income & orphan documents", detail:"Income certificate / salary slip, latest electricity bill, bonafide certificate from your institute, and — for orphan-priority schemes — your father's death certificate and your mother's / guardian's CNIC."},
   {id:"hat", title:"HAT / USAT score (HEC-nominated routes)", detail:"Minimum 50% for CSC China and Stipendium Hungaricum nominations. Register on etc.hec.gov.pk when tests are announced."}
 ];
-var STATUS_PROGRESS = {interested:20, preparing:40, applied:60, interview:80, offer:100};
-var DASH = {profile:null, checklist:new Set(), notifSeen:new Set(), reports:[], recIds:[]};
+/* Phase 3: 9 tracker stages. Rejected / Waitlisted are outcomes, not progress
+   — they have no progress value and are excluded from the average. */
+var STATUS_PROGRESS = {interested:10, preparing:25, ready:40, submitted:55, "under-review":70, interview:85, accepted:100};
+var DASH = {profile:null, checklist:new Set(), notifSeen:new Set(), reports:[], recIds:[], activity:[]};
 window.__dashboardState = DASH;
 window.STATUS_PROGRESS = STATUS_PROGRESS;
 function schById(id){ for(var i=0;i<SCHOLARSHIPS.length;i++){ if(SCHOLARSHIPS[i].id===id) return SCHOLARSHIPS[i]; } return null; }
@@ -2299,6 +2398,8 @@ function dashLoadLocal(){
     DASH.notifSeen = new Set(Array.isArray(n) ? n : []);
     var r = JSON.parse(localStorage.getItem(dashKey("reports")) || "[]");
     DASH.reports = Array.isArray(r) ? r : [];
+    var a = JSON.parse(localStorage.getItem(dashKey("activity")) || "[]");
+    DASH.activity = Array.isArray(a) ? a.filter(function(x){ return x && x.text; }).slice(0, 50) : [];
   }catch(e){}
 }
 function dashSaveLocal(kind){
@@ -2307,21 +2408,118 @@ function dashSaveLocal(kind){
     if(kind==="checklist") localStorage.setItem(dashKey("checklist"), JSON.stringify(Array.from(DASH.checklist)));
     if(kind==="notifseen") localStorage.setItem(dashKey("notifseen"), JSON.stringify(Array.from(DASH.notifSeen)));
     if(kind==="reports") localStorage.setItem(dashKey("reports"), JSON.stringify(DASH.reports));
+    if(kind==="activity") localStorage.setItem(dashKey("activity"), JSON.stringify(DASH.activity||[]));
   }catch(e){}
   if(window.__persistDashboard){ try{ window.__persistDashboard(kind); }catch(e){} }
 }
 dashLoadLocal();
 window.__dashLoadLocal = dashLoadLocal;
 
+function escHTML(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+/* Recent activity: client-side only, per user, newest first, capped at 50.
+   Logged only on real user actions (never on page load / render). */
+function logActivity(type, text){
+  if(!text) return;
+  DASH.activity.unshift({at:new Date().toISOString(), type:type, text:text});
+  if(DASH.activity.length > 50) DASH.activity.length = 50;
+  dashSaveLocal("activity");
+  renderActivity();
+}
+window.__logActivity = logActivity;
+var PROFILE_COMPLETION_FIELDS = [
+  {key:"level", label:"study level"}, {key:"discipline", label:"discipline"},
+  {key:"age", label:"age"}, {key:"province", label:"province of residence"},
+  {key:"domicile", label:"domicile"}, {key:"need", label:"financial need"},
+  {key:"orphan", label:"orphan status"}, {key:"cgpa", label:"CGPA band"},
+  {key:"work", label:"work experience"}, {key:"ielts", label:"English test"},
+  {key:"residence", label:"country of residence"}, {key:"qualification", label:"qualification detail"},
+  {key:"cgpaNum", label:"CGPA / percentage value"}, {key:"destination", label:"preferred destination"},
+  {key:"gradYear", label:"graduation year"}
+];
+function profileCompletion(p){
+  if(!p) return {pct:0, filled:0, total:PROFILE_COMPLETION_FIELDS.length, missing:PROFILE_COMPLETION_FIELDS.map(function(f){ return f.label; })};
+  var filled = 0, missing = [];
+  PROFILE_COMPLETION_FIELDS.forEach(function(f){
+    var ok = false;
+    if(f.key==="discipline") ok = p.discipline && p.discipline!=="any";
+    else if(f.key==="age") ok = p.age!=null;
+    else if(f.key==="orphan") ok = p.orphan && p.orphan!=="unsure";
+    else if(f.key==="qualification") ok = !!(p.qualification||"").trim();
+    else if(f.key==="cgpaNum") ok = p.cgpaNum!=null;
+    else if(f.key==="destination") ok = p.destination && p.destination!=="any";
+    else if(f.key==="gradYear") ok = p.gradYear!=null;
+    else ok = !!p[f.key] || p[f.key]===0;
+    if(ok) filled++; else missing.push(f.label);
+  });
+  return {pct:Math.round(filled/PROFILE_COMPLETION_FIELDS.length*100), filled:filled, total:PROFILE_COMPLETION_FIELDS.length, missing:missing};
+}
+function renderWelcome(){
+  var t = document.getElementById("dashWelcomeTitle"); if(!t) return;
+  var name = null;
+  if(window.__currentUser && window.__currentUser.displayName) name = window.__currentUser.displayName.split(" ")[0];
+  else { var nm = document.getElementById("userName"); if(nm && nm.textContent && nm.textContent!=="Signed in") name = nm.textContent.split(" ")[0]; }
+  t.textContent = name ? ("Welcome back, " + name) : "Welcome back";
+  var c = profileCompletion(DASH.profile);
+  var saved = window.__savedIds ? window.__savedIds.size : 0;
+  var apps = window.__appMap ? window.__appMap.size : 0;
+  var sub = document.getElementById("dashWelcomeSub");
+  if(sub) sub.textContent = saved + " saved · " + apps + " application" + (apps===1?"":"s") + " tracked · profile " + c.pct + "% complete.";
+  var fill = document.getElementById("profileBarFill"); if(fill) fill.style.width = c.pct + "%";
+  var pc = document.getElementById("profileCompletion");
+  if(pc) pc.textContent = DASH.profile ? ("Profile completion: " + c.pct + "% (" + c.filled + " of " + c.total + " fields)" + (c.missing.length ? " — still to add: " + c.missing.slice(0,4).join(", ") + (c.missing.length>4 ? "…" : "") : " — all fields filled.")) : "Profile completion: 0% — save your profile to get started.";
+  var pcc = document.getElementById("profileCompletionCard");
+  if(pcc) pcc.textContent = "Profile completion: " + c.pct + "% (" + c.filled + " of " + c.total + " fields).";
+}
+function renderOutcomes(){
+  var el = document.getElementById("outcomeSummary"); if(!el) return;
+  var apps = window.__appMap || new Map();
+  if(!apps.size){ el.innerHTML = '<p>No applications tracked yet.</p>'; return; }
+  var acc=0, rej=0, wait=0, prog=0;
+  apps.forEach(function(v){ if(v.status==="accepted") acc++; else if(v.status==="rejected") rej++; else if(v.status==="waitlisted") wait++; else prog++; });
+  el.innerHTML = '<div class="outcome-grid"><span>Accepted: ' + acc + '</span><span>Rejected: ' + rej + '</span><span>Waitlisted: ' + wait + '</span><span>In progress: ' + prog + '</span></div>'
+    + '<p>Counts come from your tracked applications — nothing here is hardcoded.</p>';
+}
+function renderMissingDocs(){
+  var el = document.getElementById("missingDocsList"); if(!el) return;
+  var apps = window.__appMap || new Map();
+  var preparing = [];
+  apps.forEach(function(v,k){ if(v.status==="interested" || v.status==="preparing" || v.status==="ready") preparing.push(k); });
+  if(!preparing.length){ el.innerHTML = '<p>No applications are in the preparing stages right now.</p>'; return; }
+  var missing = DOC_CHECKLIST.filter(function(d){ return !DASH.checklist.has(d.id); });
+  if(!missing.length){ el.innerHTML = '<p>All 9 checklist documents are ticked — nothing missing for your preparing applications.</p>'; return; }
+  el.innerHTML = preparing.map(function(id){
+    var s = schById(id); var name = s ? s.name : id;
+    return '<p><strong>' + escHTML(name) + '</strong> — still to prepare (' + missing.length + ' of 9): ' + missing.map(function(d){ return escHTML(d.title); }).join(", ") + '.</p>';
+  }).join("");
+}
+function renderActivity(){
+  var el = document.getElementById("activityList"); if(!el) return;
+  if(!DASH.activity.length){ el.innerHTML = '<li>No activity yet.</li>'; return; }
+  el.innerHTML = DASH.activity.slice(0,20).map(function(a){
+    var when = "";
+    try{ var d = new Date(a.at); when = d.toLocaleDateString("en-GB", {day:"numeric", month:"short"}) + " " + d.toLocaleTimeString("en-GB", {hour:"2-digit", minute:"2-digit"}); }catch(e){ when = a.at || ""; }
+    return '<li><time>' + escHTML(when) + '</time>' + escHTML(a.text) + '</li>';
+  }).join("");
+}
+
 function profileFromForm(){
   function g(id){ var el=document.getElementById(id); return el ? el.value : ""; }
   var ageRaw = (document.getElementById("pAge") ? document.getElementById("pAge").value : "").trim();
   var age = ageRaw === "" ? null : parseInt(ageRaw, 10);
   if(age !== null && (isNaN(age) || age < 14 || age > 80)) age = null;
+  var cgRaw = (document.getElementById("pCgpaNum") ? document.getElementById("pCgpaNum").value : "").trim();
+  var cgScale = g("pCgpaScale") || "cgpa";
+  var cgNum = cgRaw === "" ? null : parseFloat(cgRaw);
+  if(cgNum !== null && (isNaN(cgNum) || (cgScale === "pct" ? (cgNum < 0 || cgNum > 100) : (cgNum < 0 || cgNum > 4)))) cgNum = null;
+  var gyRaw = (document.getElementById("pGradYear") ? document.getElementById("pGradYear").value : "").trim();
+  var gy = gyRaw === "" ? null : parseInt(gyRaw, 10);
+  if(gy !== null && (isNaN(gy) || gy < 2000 || gy > 2035)) gy = null;
   return {level:g("pLevel")||"master", discipline:g("pDiscipline")||"any", age:age,
     province:g("pProvince")||"punjab", domicile:g("pDomicile")||"punjab",
     need:g("pNeed")||"yes", orphan:g("pOrphan")||"no", cgpa:g("pCgpa")||"mid",
-    work:parseInt(g("pWork")||"0", 10), ielts:g("pIelts")||"moi"};
+    work:parseInt(g("pWork")||"0", 10), ielts:g("pIelts")||"moi",
+    residence:g("pResidence")||"pakistan", qualification:(g("pQualification")||"").trim().slice(0,120),
+    cgpaScale:cgScale, cgpaNum:cgNum, destination:g("pDestination")||"any", gradYear:gy};
 }
 function fillProfileForm(p){
   if(!p) return;
@@ -2329,6 +2527,9 @@ function fillProfileForm(p){
   s("pLevel",p.level); s("pDiscipline",p.discipline); s("pAge", p.age===null||p.age===undefined?"":p.age);
   s("pProvince",p.province); s("pDomicile",p.domicile); s("pNeed",p.need); s("pOrphan",p.orphan);
   s("pCgpa",p.cgpa); s("pWork", String(p.work==null?0:p.work)); s("pIelts",p.ielts);
+  s("pResidence",p.residence); s("pQualification",p.qualification);
+  s("pCgpaScale",p.cgpaScale); s("pCgpaNum", p.cgpaNum===null||p.cgpaNum===undefined?"":p.cgpaNum);
+  s("pDestination",p.destination); s("pGradYear", p.gradYear===null||p.gradYear===undefined?"":p.gradYear);
 }
 function fillCheckerFromProfile(p){
   if(!p) return;
@@ -2362,16 +2563,17 @@ function renderProgress(){
   var el = document.getElementById("progressSummary"); if(!el) return;
   var apps = window.__appMap || new Map();
   if(!apps.size){ el.innerHTML = '<p>No applications tracked yet &mdash; tap &ldquo;Track application&rdquo; on any scholarship card.</p>'; return; }
-  var total = 0, counts = {};
+  var total = 0, inProg = 0, counts = {};
   apps.forEach(function(v){
-    var p = STATUS_PROGRESS[v.status] || 20; total += p;
+    var p = STATUS_PROGRESS[v.status];
+    if(p != null){ total += p; inProg++; }
     counts[v.statusLabel || v.status] = (counts[v.statusLabel || v.status] || 0) + 1;
   });
-  var avg = Math.round(total / apps.size);
-  el.innerHTML = '<p><strong>' + avg + '% average progress</strong> across ' + apps.size + ' application' + (apps.size===1?"":"s") + '</p>'
-    + '<div class="progress"><i style="width:' + avg + '%"></i></div>'
+  var avg = inProg ? Math.round(total / inProg) : null;
+  el.innerHTML = (avg === null ? '<p><strong>No applications in progress</strong> — every tracked application is an outcome (Accepted, Rejected or Waitlisted).</p>' : '<p><strong>' + avg + '% average progress</strong> across ' + inProg + ' application' + (inProg===1?"":"s") + ' in progress</p>')
+    + '<div class="progress"><i style="width:' + (avg===null?0:avg) + '%"></i></div>'
     + '<p>' + Object.keys(counts).map(function(k){ return k + ': ' + counts[k]; }).join(' &middot; ') + '</p>'
-    + '<p style="font-size:.85rem">Interested 20% &rarr; Preparing 40% &rarr; Applied 60% &rarr; Interview 80% &rarr; Offer 100%.</p>';
+    + '<p style="font-size:.85rem">Interested 10% &rarr; Preparing Documents 25% &rarr; Ready to Apply 40% &rarr; Application Submitted 55% &rarr; Under Review 70% &rarr; Interview / Assessment 85% &rarr; Accepted 100%. Rejected and Waitlisted are outcomes, not progress, and are excluded from the average.</p>';
 }
 function dashTrackedIds(){
   var ids = new Set();
@@ -2415,11 +2617,27 @@ function computeNotifications(){
     var d = derivedStatus(s);
     if(!(d==="open" || d==="closing")) return;
     if(s.deadlineKind!=="verified") return;
+    /* A tracked application with its own reminder set is handled by the
+       per-application block below, not by the standard ladder — otherwise
+       the student would get two reminders for the same programme. */
+    if(window.__appMap && window.__appMap.get(id) && window.__appMap.get(id).reminderDays) return;
     var n = daysUntil(s.deadline);
     var th = notifThreshold(n); if(th===null) return;
     var key = id + ":" + th;
     if(DASH.notifSeen.has(key)) return;
     out.push({id:id, name:s.name, days:n, threshold:th, key:key, deadline:s.deadlineLabel});
+  });
+  /* Per-application reminders: a tracked application with a reminder set
+     (7/3/1 days before its verified deadline) gets one extra reminder. */
+  if(window.__appMap) window.__appMap.forEach(function(v, id){
+    var rem = v.reminderDays || 0; if(!rem) return;
+    var s2 = schById(id); if(!s2) return;
+    var d2 = derivedStatus(s2); if(!(d2==="open" || d2==="closing")) return;
+    if(s2.deadlineKind!=="verified") return;
+    var n2 = daysUntil(s2.deadline); if(n2===null || n2<0 || n2>rem) return;
+    var key2 = id + ":rem" + rem;
+    if(DASH.notifSeen.has(key2)) return;
+    out.push({id:id, name:s2.name, days:n2, threshold:rem, key:key2, deadline:s2.deadlineLabel, kind:"reminder"});
   });
   out.sort(function(a,b){ return a.days-b.days; });
   return out;
@@ -2430,7 +2648,7 @@ function renderNotifications(){
   if(!list.length){ el.innerHTML = '<p>No reminders right now. Reminders appear here 30, 15, 7 and 3 days before a deadline.</p>'; return; }
   el.innerHTML = list.map(function(x){
     return '<div class="notif' + (x.days<=7 ? ' hot' : '') + '"><b>' + x.name + '</b>'
-      + '<p>' + x.threshold + '-day reminder: deadline in ' + (x.days===0 ? 'today' : (x.days===1 ? '1 day' : x.days + ' days')) + ' &middot; ' + x.deadline + '</p>'
+      + '<p>' + (x.kind==="reminder" ? 'Your reminder: deadline in ' : x.threshold + '-day reminder: deadline in ') + (x.days===0 ? 'today' : (x.days===1 ? '1 day' : x.days + ' days')) + ' &middot; ' + x.deadline + '</p>'
       + '<button class="tool-btn" data-dismiss-notif="' + x.key + '" type="button">Dismiss</button> '
       + '<button class="tool-btn" data-open="' + x.id + '" type="button">Full details</button></div>';
   }).join("");
@@ -2453,7 +2671,9 @@ function runRecommendations(){
   DASH.recIds = eligible.concat(possibly, upcoming).map(function(it){ return it.s.id; });
   var box = document.getElementById("recList");
   var rc = document.getElementById("recCount");
-  if(rc) rc.textContent = eligible.length + possibly.length;
+  /* Phase 3 fix: the count covers everything listed — Eligible, Possibly
+     Eligible AND Opening soon — not just the first two groups. */
+  if(rc) rc.textContent = eligible.length + possibly.length + upcoming.length;
   if(box){
     function card(it, pill){
       var sch = it.s;
@@ -2481,6 +2701,7 @@ window.__runRecommendations = runRecommendations;
 
 function renderDashboard(){
   fillProfileForm(DASH.profile);
+  renderWelcome(); renderOutcomes(); renderMissingDocs(); renderActivity();
   renderChecklist(); renderProgress(); renderUpcoming(); renderNotifications();
   if(DASH.profile) runRecommendations();
 }
@@ -2508,8 +2729,12 @@ document.addEventListener("click", function(e){
   var t = e.target && e.target.closest ? e.target.closest("[data-report],[data-dismiss-notif]") : null;
   if(t && t.hasAttribute("data-report")){ e.preventDefault(); openReport(t.getAttribute("data-report")); return; }
   if(t && t.hasAttribute("data-dismiss-notif")){
-    DASH.notifSeen.add(t.getAttribute("data-dismiss-notif"));
-    dashSaveLocal("notifseen"); renderNotifications(); return;
+    var nk = t.getAttribute("data-dismiss-notif");
+    DASH.notifSeen.add(nk);
+    dashSaveLocal("notifseen"); renderNotifications();
+    var ns = schById(nk.split(":")[0]);
+    logActivity("notifications", "Dismissed a reminder" + (ns ? " for " + ns.name : ""));
+    return;
   }
   var b = e.target && e.target.closest ? e.target.closest("#saveProfileBtn,#useProfileBtn,#runRecsBtn,#markAllNotifBtn,#reportSubmitBtn,#reportClose,#reportCloseBtn") : null;
   if(!b) return;
@@ -2518,15 +2743,18 @@ document.addEventListener("click", function(e){
     dashSaveLocal("profile");
     fillCheckerFromProfile(DASH.profile);
     var m = document.getElementById("profileSavedMsg"); if(m) m.hidden = false;
-    runRecommendations();
+    renderDashboard();
+    logActivity("profile", "Profile saved");
   } else if(b.id === "useProfileBtn"){
     fillCheckerFromProfile(DASH.profile || profileFromForm());
     var chk = document.getElementById("checker"); if(chk && chk.scrollIntoView) chk.scrollIntoView({behavior:"smooth"});
   } else if(b.id === "runRecsBtn"){
     runRecommendations();
+    logActivity("recommendations", "Recommendations updated");
   } else if(b.id === "markAllNotifBtn"){
     computeNotifications().forEach(function(x){ DASH.notifSeen.add(x.key); });
     dashSaveLocal("notifseen"); renderNotifications();
+    logActivity("notifications", "Marked all reminders as read");
   } else if(b.id === "reportClose" || b.id === "reportCloseBtn"){
     closeReport();
   } else if(b.id === "reportSubmitBtn"){
@@ -2542,6 +2770,8 @@ document.addEventListener("click", function(e){
     if(er) er.hidden = true;
     DASH.reports.push({id:reportId, field:field, message:msg, at:new Date().toISOString()});
     dashSaveLocal("reports");
+    var rs = schById(reportId);
+    logActivity("report", "Reported incorrect information" + (rs ? " for " + rs.name : ""));
     var dn = document.getElementById("reportDone");
     if(dn){ dn.textContent = "Thank you — your report is saved under your account (or on this device). To make sure the site owner sees it, please also email it using the link below."; dn.hidden = false; }
   }
@@ -2549,9 +2779,12 @@ document.addEventListener("click", function(e){
 document.addEventListener("change", function(e){
   var cb = e.target && e.target.closest ? e.target.closest("[data-doc]") : null;
   if(!cb) return;
-  if(cb.checked) DASH.checklist.add(cb.getAttribute("data-doc"));
-  else DASH.checklist.delete(cb.getAttribute("data-doc"));
+  var docId = cb.getAttribute("data-doc");
+  var docItem = DOC_CHECKLIST.filter(function(d){ return d.id===docId; })[0];
+  if(cb.checked) DASH.checklist.add(docId);
+  else DASH.checklist.delete(docId);
   dashSaveLocal("checklist"); renderChecklist();
+  logActivity("checklist", (cb.checked ? "Ticked document: " : "Unticked document: ") + (docItem ? docItem.title : docId));
 });
 var ro = document.getElementById("reportOverlay");
 if(ro) ro.addEventListener("click", function(e){ if(e.target === ro) closeReport(); });
@@ -2634,7 +2867,21 @@ var FIREBASE_CONFIG = {
   measurementId: "G-NXBPN2SKX5"
 };
 
-var STATUS_LABELS = { interested: "Interested", preparing: "Preparing", applied: "Applied", interview: "Interview", offer: "Offer" };
+var STATUS_LABELS = { interested: "Interested", preparing: "Preparing Documents", ready: "Ready to Apply", submitted: "Application Submitted", "under-review": "Under Review", interview: "Interview / Assessment", accepted: "Accepted", rejected: "Rejected", waitlisted: "Waitlisted" };
+/* Phase 3 migration: v1.0 stored "applied" and "offer". Both are renamed —
+   applied -> submitted, offer -> accepted — on every read, so no existing
+   tracker data is lost. Unknown values fall back to "interested". */
+var LEGACY_STATUS_MAP = {applied: "submitted", offer: "accepted"};
+function normalizeAppStatus(st){ if(STATUS_LABELS[st]) return st; if(LEGACY_STATUS_MAP[st]) return LEGACY_STATUS_MAP[st]; return "interested"; }
+function normalizeApp(v){
+  v = v || {};
+  var st = normalizeAppStatus(v.status);
+  var hist = Array.isArray(v.history) ? v.history.filter(function(h){ return h && h.to; }).slice(-50) : [];
+  var rem = parseInt(v.reminderDays, 10); if(isNaN(rem) || [0,1,3,7].indexOf(rem) < 0) rem = 0;
+  return {status: st, statusLabel: STATUS_LABELS[st], appliedDate: v.appliedDate || "", notes: String(v.notes || "").slice(0,500),
+    ref: String(v.ref || "").slice(0,60), nextAction: String(v.nextAction || "").slice(0,200),
+    reminderDays: rem, history: hist};
+}
 var auth = null, db = null, currentUser = null;
 var savedIds = new Set();
 var appMap = new Map(); /* id -> {status, statusLabel, appliedDate, notes} */
@@ -2668,14 +2915,14 @@ function loadLocal(uid){
     savedIds = new Set(Array.isArray(s) ? s : []);
     var a = JSON.parse(localStorage.getItem(localKey("apps", uid)) || "{}");
     appMap = new Map();
-    Object.keys(a || {}).forEach(function(k){ var v=a[k]; v.statusLabel = STATUS_LABELS[v.status] || v.status; appMap.set(k, v); });
+    Object.keys(a || {}).forEach(function(k){ appMap.set(k, normalizeApp(a[k])); });
   }catch(e){ savedIds = new Set(); appMap = new Map(); }
   window.__savedIds = savedIds; window.__appMap = appMap;
 }
 function saveLocal(uid){
   try{
     localStorage.setItem(localKey("saved", uid), JSON.stringify(Array.from(savedIds)));
-    var o={}; appMap.forEach(function(v,k){ o[k]={status:v.status, appliedDate:v.appliedDate||"", notes:v.notes||""}; });
+    var o={}; appMap.forEach(function(v,k){ o[k]={status:v.status, appliedDate:v.appliedDate||"", notes:v.notes||"", ref:v.ref||"", nextAction:v.nextAction||"", reminderDays:v.reminderDays||0, history:v.history||[]}; });
     localStorage.setItem(localKey("apps", uid), JSON.stringify(o));
   }catch(e){ /* storage full or blocked — Firestore remains the source of truth */ }
 }
@@ -2684,13 +2931,19 @@ function byId(id){ for(var i=0;i<SCHOLARSHIPS.length;i++){ if(SCHOLARSHIPS[i].id
 /* ---------- Firestore ---------- */
 async function loadFromFirestore(uid){
   if(!db) return false;
+  /* Merge, do not replace: onSignedIn runs loadLocal(uid) first, so
+     savedIds/appMap already hold the local (migrated) record. If the cloud
+     collections are empty — e.g. earlier writes failed while offline — a
+     plain replace would wipe the user's local tracker data and then persist
+     the empty set with saveLocal. Cloud entries win per id; local-only
+     entries are kept. */
   try{
     var ss = await getDocs(collection(db, "users", uid, "saved"));
-    var newSaved = new Set();
+    var newSaved = new Set(savedIds);
     ss.forEach(function(d){ newSaved.add(d.id); });
     var aa = await getDocs(collection(db, "users", uid, "applications"));
-    var newApps = new Map();
-    aa.forEach(function(d){ var v=d.data()||{}; newApps.set(d.id, {status:v.status||"interested", statusLabel:STATUS_LABELS[v.status]||v.status, appliedDate:v.appliedDate||"", notes:v.notes||""}); });
+    var newApps = new Map(appMap);
+    aa.forEach(function(d){ var v=d.data()||{}; newApps.set(d.id, normalizeApp(v)); });
     savedIds = newSaved; appMap = newApps;
     window.__savedIds = savedIds; window.__appMap = appMap;
     saveLocal(uid);
@@ -2714,7 +2967,11 @@ async function loadDashboardFromFirestore(uid){
   var D = window.__dashboardState;
   try{
     var p = await getDoc(doc(db, "users", uid, "profile", "main"));
-    if(p.exists()){ var pv = p.data()||{}; delete pv.updatedAt; D.profile = pv; }
+    if(p.exists()){ var pv = p.data()||{}; delete pv.updatedAt; D.profile = pv;
+      if(D.profile.cgpaNum!=null && (isNaN(D.profile.cgpaNum) || (D.profile.cgpaScale==="pct" ? (D.profile.cgpaNum<0||D.profile.cgpaNum>100) : (D.profile.cgpaNum<0||D.profile.cgpaNum>4)))) delete D.profile.cgpaNum;
+      if(D.profile.gradYear!=null && (isNaN(D.profile.gradYear)||D.profile.gradYear<2000||D.profile.gradYear>2035)) delete D.profile.gradYear;
+      if(D.profile.qualification) D.profile.qualification = String(D.profile.qualification).slice(0,120);
+    }
   }catch(e){}
   try{
     var c = await getDoc(doc(db, "users", uid, "checklist", "main"));
@@ -2724,11 +2981,16 @@ async function loadDashboardFromFirestore(uid){
     var n = await getDoc(doc(db, "users", uid, "notifications", "seen"));
     if(n.exists()){ var seen = (n.data()||{}).seen || []; D.notifSeen = new Set(Array.isArray(seen)?seen:[]); }
   }catch(e){}
+  try{
+    var act = await getDoc(doc(db, "users", uid, "activity", "main"));
+    if(act.exists()){ var items = (act.data()||{}).items || []; D.activity = Array.isArray(items) ? items.filter(function(x){ return x && x.text; }).slice(0,50) : []; }
+  }catch(e){}
   /* Save the merged state locally so the dashboard works offline too. */
   try{
     localStorage.setItem("sp_profile_" + uid, JSON.stringify(D.profile||{}));
     localStorage.setItem("sp_checklist_" + uid, JSON.stringify(Array.from(D.checklist)));
     localStorage.setItem("sp_notifseen_" + uid, JSON.stringify(Array.from(D.notifSeen)));
+    localStorage.setItem("sp_activity_" + uid, JSON.stringify(D.activity||[]));
   }catch(e){}
 }
 window.__persistDashboard = async function(kind){
@@ -2738,6 +3000,7 @@ window.__persistDashboard = async function(kind){
     if(kind === "profile" && D.profile) await setDoc(doc(db, "users", currentUser.uid, "profile", "main"), Object.assign({}, D.profile, {updatedAt: serverTimestamp()}));
     if(kind === "checklist") await setDoc(doc(db, "users", currentUser.uid, "checklist", "main"), {items: Array.from(D.checklist), updatedAt: serverTimestamp()});
     if(kind === "notifseen") await setDoc(doc(db, "users", currentUser.uid, "notifications", "seen"), {seen: Array.from(D.notifSeen), updatedAt: serverTimestamp()});
+    if(kind === "activity") await setDoc(doc(db, "users", currentUser.uid, "activity", "main"), {items: (D.activity||[]).slice(0,50), updatedAt: serverTimestamp()});
     if(kind === "reports" && D.reports.length){
       var last = D.reports[D.reports.length-1];
       await setDoc(doc(db, "users", currentUser.uid, "reports", String(Date.now())), {id:last.id, field:last.field, message:last.message, at:last.at||"", uid:currentUser.uid, updatedAt: serverTimestamp()});
@@ -2788,8 +3051,10 @@ function renderMySpace(){
       al.innerHTML = Array.from(appMap.entries()).map(function(pair){
         var id=pair[0], v=pair[1], s=byId(id);
         var name = s ? s.name : id;
-        var pct = (window.STATUS_PROGRESS && window.STATUS_PROGRESS[v.status]) || 20;
-        return '<div class="my-item"><h4>'+esc(name)+'</h4><p>Status: <strong>'+esc(v.statusLabel)+'</strong>'+(v.appliedDate ? ' &middot; Applied: '+esc(v.appliedDate) : '')+'</p><div class="progress"><i style="width:'+pct+'%"></i></div><p>'+pct+'% complete</p>'+(v.notes ? '<p>Notes: '+esc(v.notes)+'</p>' : '')+'<div class="row"><button class="tool-btn" data-track="'+id+'" type="button">Edit tracking</button><button class="tool-btn" data-open="'+id+'" type="button">Full details</button></div></div>';
+        var pct = (window.STATUS_PROGRESS && window.STATUS_PROGRESS[v.status]);
+        var progHtml = (pct == null) ? '<p>Outcome: <strong>'+esc(v.statusLabel)+'</strong> — not counted in average progress.</p>' : '<div class="progress"><i style="width:'+pct+'%"></i></div><p>'+pct+'% complete</p>';
+        var extra = (v.ref ? '<p>Reference: '+esc(v.ref)+'</p>' : '') + (v.nextAction ? '<p>Next action: '+esc(v.nextAction)+'</p>' : '') + (v.history && v.history.length ? '<p>History: '+v.history.length+' update'+(v.history.length===1?'':'s')+'</p>' : '');
+        return '<div class="my-item"><h4>'+esc(name)+'</h4><p>Status: <strong>'+esc(v.statusLabel)+'</strong>'+(v.appliedDate ? ' &middot; Date: '+esc(v.appliedDate) : '')+'</p>'+progHtml+extra+(v.notes ? '<p>Notes: '+esc(v.notes)+'</p>' : '')+'<div class="row"><button class="tool-btn" data-track="'+id+'" type="button">Edit tracking</button><button class="tool-btn" data-open="'+id+'" type="button">Full details</button></div></div>';
       }).join("");
     }
   }
@@ -2811,10 +3076,12 @@ async function toggleSave(id){
     savedIds.delete(id); saveLocal(currentUser.uid);
     if(db){ try{ await deleteDoc(doc(db,"users",currentUser.uid,"saved",id)); }catch(e){ cloudFailed=true; } }
     gaEvent("unsave_scholarship", {scholarship_id:id});
+    if(window.__logActivity) window.__logActivity("save", "Removed saved scholarship: " + (s ? s.name : id));
   } else {
     savedIds.add(id); saveLocal(currentUser.uid);
     if(db){ try{ await setDoc(doc(db,"users",currentUser.uid,"saved",id), {id:id, name:s.name, savedAt: serverTimestamp()}); }catch(e){ cloudFailed=true; } }
     gaEvent("save_scholarship", {scholarship_id:id, scholarship_name:s.name});
+    if(window.__logActivity) window.__logActivity("save", "Saved scholarship: " + s.name);
   }
   renderMySpace();
   if(window.render) window.render();
@@ -2822,13 +3089,18 @@ async function toggleSave(id){
 async function saveApplication(id, data){
   if(!currentUser) return false;
   /* Stage 4 validation: whitelist the status, validate the date, cap notes. */
-  var st = STATUS_LABELS[data.status] ? data.status : "interested";
+  var st = normalizeAppStatus(data.status);
   var dt = (data.appliedDate||"").trim();
   if(!/^\d{4}-\d{2}-\d{2}$/.test(dt) || isNaN(new Date(dt+"T00:00:00").getTime())) dt = "";
   var nt = String(data.notes||"").slice(0, 500);
-  appMap.set(id, {status:st, statusLabel:STATUS_LABELS[st], appliedDate:dt, notes:nt});
+  var prev = appMap.get(id);
+  var hist = prev && Array.isArray(prev.history) ? prev.history.slice() : [];
+  if(!prev || prev.status !== st) hist.push({at:new Date().toISOString(), from: prev ? prev.status : null, to: st});
+  if(hist.length > 50) hist = hist.slice(-50);
+  var rem = parseInt(data.reminderDays, 10); if(isNaN(rem) || [0,1,3,7].indexOf(rem) < 0) rem = 0;
+  appMap.set(id, {status:st, statusLabel:STATUS_LABELS[st], appliedDate:dt, notes:nt, ref:String(data.ref||"").slice(0,60), nextAction:String(data.nextAction||"").slice(0,200), reminderDays:rem, history:hist});
   saveLocal(currentUser.uid);
-  if(db){ try{ await setDoc(doc(db,"users",currentUser.uid,"applications",id), {id:id, name:(byId(id)||{}).name||id, status:st, appliedDate:dt, notes:nt, updatedAt: serverTimestamp()}); }catch(e){ cloudFailed=true; } }
+  if(db){ try{ await setDoc(doc(db,"users",currentUser.uid,"applications",id), {id:id, name:(byId(id)||{}).name||id, status:st, appliedDate:dt, notes:nt, ref:String(data.ref||"").slice(0,60), nextAction:String(data.nextAction||"").slice(0,200), reminderDays:rem, history:hist, updatedAt: serverTimestamp()}); }catch(e){ cloudFailed=true; } }
   gaEvent("track_application", {scholarship_id:id, status:st});
   renderMySpace();
   if(window.render) window.render();
@@ -2838,6 +3110,7 @@ async function removeApplication(id){
   if(!currentUser) return;
   appMap.delete(id); saveLocal(currentUser.uid);
   if(db){ try{ await deleteDoc(doc(db,"users",currentUser.uid,"applications",id)); }catch(e){ cloudFailed=true; } }
+  if(window.__logActivity) window.__logActivity("tracker", "Removed tracking for " + id);
   renderMySpace();
   if(window.render) window.render();
 }
@@ -2847,12 +3120,20 @@ function openTrack(id){
   var s=byId(id); if(!s) return;
   if(!currentUser){ window.__openAuth(); showError("Please log in first to track applications."); return; }
   trackId=id;
-  var cur=appMap.get(id) || {status:"interested", appliedDate:"", notes:""};
+  var cur = normalizeApp(appMap.get(id) || {status:"interested", appliedDate:"", notes:""});
   var t=$("trackTitle"); if(t) t.textContent="Track application — "+s.name;
   var sub=$("trackSub"); if(sub) sub.textContent=s.country+" · "+s.levelLabel+" · "+s.deadlineLabel;
   var st=$("trackStatus"); if(st) st.value=cur.status||"interested";
   var dt=$("trackDate"); if(dt) dt.value=cur.appliedDate||"";
   var nt=$("trackNotes"); if(nt) nt.value=cur.notes||"";
+  var rf=$("trackRef"); if(rf) rf.value=cur.ref||"";
+  var nx=$("trackNext"); if(nx) nx.value=cur.nextAction||"";
+  var rm=$("trackReminder"); if(rm) rm.value=String(cur.reminderDays||0);
+  var hh=$("trackHistory");
+  if(hh){
+    var h = cur.history || [];
+    hh.innerHTML = h.length ? '<p style="font-weight:700">Progress history</p><ul style="margin:4px 0;padding-left:18px;font-size:.88rem">' + h.map(function(x){ return '<li>' + esc(x.at ? x.at.slice(0,10) : "") + ': ' + esc(x.from ? (STATUS_LABELS[x.from]||x.from) : "New") + ' &rarr; ' + esc(STATUS_LABELS[x.to]||x.to) + '</li>'; }).join("") + '</ul>' : '<p style="font-size:.88rem;color:var(--ink2)">No status changes recorded yet.</p>';
+  }
   var er=$("trackError"); if(er) er.hidden=true;
   var o=$("trackOverlay"); if(o) o.classList.add("open");
 }
@@ -2948,7 +3229,8 @@ var tsb=$("trackSaveBtn");
 if(tsb) tsb.addEventListener("click", async function(){
   if(!trackId) return;
   var er=$("trackError"); if(er) er.hidden=true;
-  var ok = await saveApplication(trackId, {status:($("trackStatus")||{}).value||"interested", appliedDate:($("trackDate")||{}).value||"", notes:($("trackNotes")||{}).value||""});
+  var ok = await saveApplication(trackId, {status:($("trackStatus")||{}).value||"interested", appliedDate:($("trackDate")||{}).value||"", notes:($("trackNotes")||{}).value||"", ref:($("trackRef")||{}).value||"", nextAction:($("trackNext")||{}).value||"", reminderDays:($("trackReminder")||{}).value||"0"});
+  if(ok && window.__logActivity) window.__logActivity("tracker", "Updated tracking for " + trackId);
   if(ok){ var o=$("trackOverlay"); if(o) o.classList.remove("open"); }
   else if(er){ er.textContent="Please log in first to track applications."; er.hidden=false; }
 });
