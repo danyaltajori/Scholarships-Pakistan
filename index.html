@@ -1565,6 +1565,7 @@
       <p><b>Phase 3 &mdash; Your dashboard.</b> Welcome and profile completion, application outcomes, missing documents per application, a recent-activity feed, and a 9-stage application tracker (your old &ldquo;Applied&rdquo; and &ldquo;Offer&rdquo; entries were renamed to Submitted and Accepted &mdash; nothing was lost).</p>
       <p><b>Phase 4 &mdash; Compare, calendar, reminders.</b> Compare up to 4 scholarships side by side; a monthly deadline calendar (only verified dates appear as calendar dates); a notification centre with read/unread reminders and your own preferences. All reminders are in-app only &mdash; this site does not send email, SMS or push notifications.</p>
       <p><b>Phase 5 &mdash; Quality.</b> Search-engine listings, keyboard-friendly dialogs, a password-reset link and email verification, and clearer analytics that never include your personal answers.</p>
+      <p><b>Final QA, Phase 4 &mdash; Clearer eligibility and dashboard (7 Dec 2026).</b> The checker now says when your age was not entered (the age limit is then unchecked, not passed), Not Eligible results also show the requirements you do meet, and every result shows the programme&rsquo;s application status next to its deadline. Dashboard recommendations use the same Required / Preference / Check reasons as the checker; the comparison table and calendar now mark the USEP CGPA minimum as unconfirmed and list deadlines that are unknown rather than hiding them.</p>
       <h3>For the site owner</h3>
       <p>Reports of incorrect information are saved under the reporting student&rsquo;s own account and the student is asked to email them to the owner as well. There is <b>no admin dashboard yet</b>: a secure one needs a backend &mdash; Firestore rules that name an admin, an admin identity, and a trusted server (for example Cloud Functions) to check reports and publish corrections. Until that backend exists, no admin panel is shown and none is faked.</p>
     </div>
@@ -2733,6 +2734,13 @@ function evaluateEligibility(s, f){
       else ok.push({kind:"req", text:"Required: at least " + rules.ageMin + " years old — you are " + f.age + "."});
     }
   }
+  /* Age not entered: the limit was never checked. This is missing
+     information, not a pass — the programme can only be Possibly Eligible,
+     never Eligible, until the age is entered and checked. */
+  else if((rules.ageMax && rules.ageMax[f.level] != null) || rules.ageMin != null){
+    var ageLim = (rules.ageMax && rules.ageMax[f.level] != null) ? ("age " + rules.ageMax[f.level] + " or under for " + LEVEL_NAMES[f.level]) : ("at least " + rules.ageMin + " years old");
+    poss.push({kind:"chk", text:"Check: your age was not entered, so the age limit (" + ageLim + ") was not checked here — add your age to confirm this requirement."});
+  }
   /* Domicile — mandatory only for domicile-restricted programmes. */
   if(rules.domicile){
     if(rules.domicile.indexOf(f.domicile) < 0){
@@ -2783,6 +2791,9 @@ function evaluateEligibility(s, f){
   var reasons = block.concat(poss);
   if(tier === "eligible") reasons = ok;
   if(tier === "possibly") reasons = poss.concat(ok.filter(function(r){ return r.kind === "req"; }).slice(0, 2));
+  /* Not Eligible: show the blockers first, then up to 2 requirements the
+     student DOES meet, so the result explains both sides — not just the no. */
+  if(tier === "not") reasons = block.concat(poss, ok.filter(function(r){ return r.kind === "req"; }).slice(0, 2));
   return {tier:tier, reasons:reasons};
 }
 function reasonHTML(r){
@@ -2834,7 +2845,7 @@ document.getElementById("cGo").addEventListener("click",function(){
         + '<button class="btn ghost" data-open="' + sch.id + '" type="button" style="flex:0 1 auto">Full details</button></div>';
     }
     return '<div class="tier-card"><h5>' + sch.name + '</h5>'
-      + '<p class="tier-sub">' + sch.country + ' · ' + sch.levelLabel + ' · ' + fundingTypeLabel(sch) + ' · ' + sch.deadlineLabel + '</p>'
+      + '<p class="tier-sub">' + sch.country + ' · ' + sch.levelLabel + ' · ' + fundingTypeLabel(sch) + ' · ' + sch.deadlineLabel + ' · ' + statusText(sch) + '</p>'
       + '<ul>' + r.reasons.map(reasonHTML).join("") + '</ul>' + tools + '</div>';
   }
   function groupHTML(cls, pill, title, items, showTools){
@@ -2940,6 +2951,14 @@ function schById(id){ for(var i=0;i<SCHOLARSHIPS.length;i++){ if(SCHOLARSHIPS[i]
 function dashUid(){ return (window.__currentUser && window.__currentUser.uid) || "guest"; }
 function dashKey(kind){ return "sp_" + kind + "_" + dashUid(); }
 function dashLoadLocal(){
+  /* Reset first: this runs on sign-in, sign-out and page load. Without the
+     reset, a previous user's profile / notification preferences would leak
+     into the next user's dashboard whenever the new user has nothing stored
+     for that field — the loads below only overwrite when a stored value
+     exists. The other fields are reassigned below in every case. */
+  DASH.profile = null;
+  DASH.recIds = [];
+  DASH.notifPrefs = {deadline:true, today:true, saved:true, docs:true, tasks:true, status:true};
   try{
     var p = JSON.parse(localStorage.getItem(dashKey("profile")) || "null");
     if(p && typeof p === "object") DASH.profile = p;
@@ -3159,7 +3178,15 @@ function renderUpcoming(){
   if(!items.length){ el.innerHTML = '<p>No upcoming deadlines yet &mdash; save a scholarship or get recommendations.</p>'; return; }
   el.innerHTML = items.map(function(it){
     var s = it.s;
-    var when = it.n===null ? (s.deadline ? 'Expected around ' + fmtDate(s.deadline) : 'Date varies — see details') : (it.n===0 ? 'Closes today' : (it.n===1 ? '1 day left' : it.n + ' days left')) + ' &middot; ' + fmtDate(s.deadline);
+    /* Honest wording for programmes without a verified dated deadline:
+       "Deadline unknown" and "not verified" are not the same as "varies". */
+    var when;
+    if(it.n===null){
+      if(s.deadlineKind==="unknown") when = 'Deadline unknown — no confirmed date';
+      else if(s.notVerified) when = 'Deadline not verified — see details';
+      else if(s.deadline) when = 'Expected around ' + fmtDate(s.deadline);
+      else when = 'Date varies — see details';
+    } else when = (it.n===0 ? 'Closes today' : (it.n===1 ? '1 day left' : it.n + ' days left')) + ' &middot; ' + fmtDate(s.deadline);
     var hot = (it.n!==null && it.n<=14) ? ' style="color:var(--red);font-weight:700"' : '';
     return '<div class="notif' + ((it.n!==null && it.n<=14) ? ' hot' : '') + '"><b>' + s.name + '</b><p' + hot + '>' + when + ' &middot; ' + s.deadlineLabel + '</p><p><button class="tool-btn" data-open="' + s.id + '" type="button">Full details</button></p></div>';
   }).join("");
@@ -3320,11 +3347,14 @@ function runRecommendations(){
   if(box){
     function card(it, pill){
       var sch = it.s;
-      var reasons = it.r.reasons.slice(0,2).map(function(r){ return '<li>' + r.text + '</li>'; }).join("");
+      /* Same tagged reasons as the checker (Required / Preference / Check),
+         not raw text — and the application status next to the deadline, so
+         academic eligibility and application status are never confused. */
+      var reasons = it.r.reasons.slice(0,2).map(reasonHTML).join("");
       var saved = window.__savedIds && window.__savedIds.has(sch.id);
       var tracking = window.__appMap && window.__appMap.has(sch.id);
       return '<div class="rec-item"><h4>' + sch.name + '</h4>'
-        + '<p><strong>' + pill + '</strong> &middot; ' + sch.country + ' &middot; ' + sch.levelLabel + ' &middot; ' + fundingTypeLabel(sch) + ' &middot; ' + sch.deadlineLabel + '</p>'
+        + '<p><strong>' + pill + '</strong> &middot; ' + sch.country + ' &middot; ' + sch.levelLabel + ' &middot; ' + fundingTypeLabel(sch) + ' &middot; ' + sch.deadlineLabel + ' &middot; ' + statusText(sch) + '</p>'
         + (reasons ? '<ul style="margin:6px 0;padding-left:18px;font-size:.88rem">' + reasons + '</ul>' : '')
         + '<div class="card-tools"><button class="tool-btn' + (saved?' saved':'') + '" data-save="' + sch.id + '" type="button">' + (saved?'&check; Saved':'&star; Save') + '</button>'
         + '<button class="tool-btn' + (tracking?' tracking':'') + '" data-track="' + sch.id + '" type="button">' + (tracking?'&check; Tracking':'Track application') + '</button>'
@@ -3385,7 +3415,7 @@ function renderCompare(){
     ["Country", function(x){ return escHTML(x.country || "Not specified"); }],
     ["Funding coverage", function(x){ return (x.coverage && x.coverage.length) ? escHTML(x.coverage.join("; ")) : "Not specified"; }],
     ["Education level", function(x){ return escHTML(x.levelLabel || "Not specified"); }],
-    ["Academic requirements", function(x){ return "CGPA band: " + (CGPA_BAND_LABELS[x.minCgpa] || "Not specified") + ". Full eligibility criteria are in the detail sheet."; }],
+    ["Academic requirements", function(x){ return "CGPA band: " + (CGPA_BAND_LABELS[x.minCgpa] || "Not specified") + (x.cgpaUncertain ? " (minimum unconfirmed — HEC's official page gives no CGPA number; confirm the current advertisement)" : "") + ". Full eligibility criteria are in the detail sheet."; }],
     ["Eligibility", function(x){ return (x.eligibility && x.eligibility.length) ? escHTML(x.eligibility.join("; ")) : "Not specified"; }],
     ["Deadline", function(x){ return escHTML(x.deadlineLabel || "Not specified") + " (" + escHTML(deadlineKindLabel(x)) + ")"; }],
     ["Required documents", function(x){ return "Standard set \u2014 see the documents checklist on this page. No per-programme document list is published."; }],
@@ -3455,9 +3485,12 @@ function renderCalendarMonth(){
   }
   var exp = document.getElementById("calExpected");
   if(exp){
-    var es = SCHOLARSHIPS.filter(function(s){ return (s.deadlineKind === "expected" || s.deadlineKind === "varies") && derivedStatus(s) !== "closed"; });
+    /* Expected / varies / unknown dates, never closed ones. A programme with
+       a genuinely unknown deadline belongs here too — otherwise it would
+       appear nowhere in the calendar at all. */
+    var es = SCHOLARSHIPS.filter(function(s){ return (s.deadlineKind === "expected" || s.deadlineKind === "varies" || s.deadlineKind === "unknown") && derivedStatus(s) !== "closed"; });
     exp.innerHTML = es.length ? es.map(function(s){
-      return '<div class="my-item"><h4>' + escHTML(s.name) + '</h4><p>' + escHTML(s.deadlineLabel) + ' \u00b7 Expected / varies \u2014 not a confirmed deadline</p><div class="row"><button class="tool-btn" data-open="' + s.id + '" type="button">Full details</button></div></div>';
+      return '<div class="my-item"><h4>' + escHTML(s.name) + '</h4><p>' + escHTML(s.deadlineLabel) + ' \u00b7 ' + (s.deadlineKind === "unknown" ? 'Deadline unknown \u2014 no confirmed date' : 'Expected / varies \u2014 not a confirmed deadline') + '</p><div class="row"><button class="tool-btn" data-open="' + s.id + '" type="button">Full details</button></div></div>';
     }).join("") : '<p style="color:var(--ink2)">No expected or varying dates right now.</p>';
   }
   var tk = document.getElementById("calTasks");
@@ -3629,7 +3662,9 @@ render();
     e.preventDefault(); e.stopPropagation();
     openAuth();
     var err=document.getElementById('authError');
-    if(err){ err.textContent='Please log in first to save scholarships and track applications.'; err.hidden=false; }
+    /* Honest wording when the sign-in service itself has not loaded: the
+       user is not being asked to log in to a box that cannot work. */
+    if(err){ err.textContent = (window.__firebaseReady === true) ? 'Please log in first to save scholarships and track applications.' : 'Please log in first to save scholarships and track applications. If the sign-in box says the service did not respond, check your connection and refresh — the scholarship list still works without logging in.'; err.hidden=false; }
   }, true);
 })();
 </script>
