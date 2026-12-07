@@ -27,9 +27,9 @@ rules_version = '2';
 // valid values (rating 1-5, one of six categories, message 10-1000
 // characters, recommend true/false, createdAt timestamp). No name, email,
 // IP or identifier is ever stored. Only the site owner may READ feedback:
-// replace REPLACE_WITH_OWNER_UID below with the owner's Firebase Auth
-// UID before publishing. Until these rules are published, every feedback
-// submission fails with permission-denied and the form says so honestly.
+// the owner's Firebase Auth UID is written into the read rule below.
+// Until these rules are published, every feedback submission fails with
+// permission-denied and the form says so honestly.
 // There is no server-side rate limiting or CAPTCHA here — that needs
 // Cloud Functions (see BACKEND_PLAN.md). Client-side controls (honeypot,
 // 5-second minimum, one submission per browser per day) only slow abuse.
@@ -57,9 +57,9 @@ rules_version = '2';
 //
 // HOW TO PUBLISH (owner action, Firebase console):
 // 1. Open https://console.firebase.google.com/project/scholarships-pakistan/firestore/rules
-// 2. Replace REPLACE_WITH_OWNER_UID in the feedback rules below with your
-//    Firebase Auth UID (console > Authentication > Users > your account's
-//    User UID). Until you do, the feedback dashboard shows "not configured".
+// 2. The feedback rules below already contain the owner's Firebase Auth
+//    UID. Until you publish these rules, the feedback dashboard shows
+//    "not configured".
 // 3. Replace the whole rules text with this file.
 // 4. Click Publish.
 // 5. Sign in on the live site (https://danyaltajori.github.io/Scholarships-Pakistan/)
@@ -160,10 +160,10 @@ service cloud.firestore {
         && request.resource.data.message.size() <= 1000
         && request.resource.data.recommend is bool
         && request.resource.data.createdAt is timestamp;
-      // Owner-only read. Replace REPLACE_WITH_OWNER_UID with the site
-      // owner's Firebase Auth UID before publishing these rules.
+      // Owner-only read. The owner's Firebase Auth UID is written into
+      // the rule below.
       allow read: if request.auth != null
-        && request.auth.uid == "REPLACE_WITH_OWNER_UID";
+        && request.auth.uid == "VjMT4OdOgOXkX5I4ZRPrpglCMDi1";
       allow update, delete: if false;
     }
 

@@ -4119,11 +4119,11 @@ window.__persistDashboard = async function(kind){
    under users/{uid}/ — because no sign-in is required and no identifier
    is stored with it. Writes are validated again here (the Firestore
    rules validate a third time). Reads are owner-only:
-   FEEDBACK_ADMIN_UID below must be replaced with the site owner's
+   FEEDBACK_ADMIN_UID below is the site owner's
    Firebase Auth UID, and the matching firestore.rules must be published.
-   Until both are done, the dashboard below honestly says "not
+   Until the rules are published, the dashboard below honestly says "not
    configured" and no feedback is shown to anyone. */
-var FEEDBACK_ADMIN_UID = "REPLACE_WITH_OWNER_UID";
+var FEEDBACK_ADMIN_UID = "VjMT4OdOgOXkX5I4ZRPrpglCMDi1";
 var FB_CATEGORIES = ["website","information","search","checker","bug","suggestions"];
 var FB_CATEGORY_LABELS = {website:"Website Experience", information:"Scholarship Information", search:"Search & Filters", checker:"Eligibility Checker", bug:"Bug Report", suggestions:"Suggestions"};
 var fbAdminLoadedAt = 0;
@@ -4149,7 +4149,7 @@ window.__submitFeedback = async function(data){
 };
 window.__refreshFeedbackAdmin = async function(force){
   var body = $("feedbackAdminBody"); if(!body) return;
-  if(FEEDBACK_ADMIN_UID === "REPLACE_WITH_OWNER_UID"){
+  if(!FEEDBACK_ADMIN_UID){
     body.innerHTML = '<p style="color:var(--ink2)">The feedback dashboard is not configured yet. The site owner must add their Firebase Auth UID to the site code (FEEDBACK_ADMIN_UID) and publish the matching Firestore rules before any feedback can be read here. Feedback submitted by visitors is still saved — it is simply not visible to anyone until then.</p>';
     return;
   }
