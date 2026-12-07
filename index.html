@@ -100,6 +100,7 @@
   .badge.closing{background:var(--red-bg);color:var(--red)}
   .badge.upcoming{background:var(--gold-bg);color:var(--amber)}
   .badge.rolling{background:var(--ok-bg);color:var(--ok)}
+  .badge.notverified{background:var(--amber-bg);color:var(--amber)}
   .card h3{margin:0;font-size:1.32rem;line-height:1.2;font-weight:700}
   .card .blurb{margin:0;color:var(--ink2);font-size:.93rem;flex:0}
   .meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;font-size:.86rem;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);padding:10px 0}
@@ -536,12 +537,12 @@
       <div>
         <p class="hero-eyebrow">Verified deadlines &middot; Official apply links &middot; Free</p>
         <h1>Scholarships for Pakistani students — abroad <em>and at home.</em></h1>
-        <p class="lede">A curated directory of 27 programmes — 17 to study abroad (Fulbright, Chevening, Erasmus Mundus, DAAD, CSC China, Stipendium Hungaricum and more) and 10 financial scholarships for studying inside Pakistan (Diya Pakistan, Papa Jani / Parwaaz, Alkhidmat, PEEF, Ramzan Talent, Bait-ul-Mal, Benazir, Honhaar and HEC Balochistan &amp; FATA) — with the real stipend, the real deadline, who can actually apply, and the official link to apply. Checked against official sources on 6 December 2026.</p>
+        <p class="lede">A curated directory of programmes to study abroad (Fulbright, Chevening, Erasmus Mundus, DAAD, CSC China, Stipendium Hungaricum and more) and financial scholarships for studying inside Pakistan (Diya Pakistan, Papa Jani / Parwaaz, Alkhidmat, PEEF, Ramzan Talent, Bait-ul-Mal, Benazir, Honhaar and HEC Balochistan &amp; FATA) — with the real stipend, the real deadline, who can actually apply, and the official link to apply. Checked against official sources on 6 December 2026.</p>
         <form class="hero-search" id="heroSearch" role="search">
           <input type="search" id="heroQuery" placeholder="Try “Germany”, “Master’s, no IELTS”, “Hungary”…" aria-label="Search scholarships" />
           <button type="submit">Search</button>
         </form>
-        <p class="hero-trust"><b>27 programmes</b> checked against official sources &middot; No agents &middot; No fees to apply</p>
+        <p class="hero-trust"><b>Programmes</b> checked against official sources &middot; No agents &middot; No fees to apply</p>
         <p class="chips-label">Popular right now</p>
         <div class="quick-chips" aria-label="Popular filters">
           <button data-chip="pakistan">Study in Pakistan</button>
@@ -561,10 +562,10 @@
     </div>
 
     <div class="stats">
-      <div class="stat"><b id="statTotal">27</b><span>programmes listed — <span id="statSplit">17 abroad + 10 for studying in Pakistan</span></span></div>
-      <div class="stat"><b id="statCountries">13</b><span>destination countries &amp; regions covered</span></div>
-      <div class="stat"><b id="statOpen">14</b><span>programmes open for application right now</span></div>
-      <div class="stat"><b id="statClosing">5</b><span>closing within the next 14 days — apply first</span></div>
+      <div class="stat"><b id="statTotal">—</b><span>programmes listed — <span id="statSplit">—</span></span></div>
+      <div class="stat"><b id="statCountries">—</b><span>destination countries &amp; regions covered</span></div>
+      <div class="stat"><b id="statOpen">—</b><span>programmes open for application right now</span></div>
+      <div class="stat"><b id="statClosing">—</b><span>closing within the next 14 days — apply first</span></div>
     </div>
 
     <div class="urgent" role="alert">
@@ -760,6 +761,7 @@
             <option value="upcoming">Opening soon</option>
             <option value="rolling">Rolling — no deadline</option>
             <option value="closed">Closed — prepare for next cycle</option>
+            <option value="notverified">Not verified</option>
           </select>
         </label>
         <label>IELTS
@@ -1199,14 +1201,14 @@ var SCHOLARSHIPS = [
 {
   id:"gates-cambridge", name:"Gates Cambridge Scholarship", country:"United Kingdom", region:"UK",
   levels:["master","phd"], levelLabel:"Master’s · PhD", funding:"Fully Funded", status:"open",
-  deadline:"2026-12-08", deadlineKind:"verified", lastVerified:"6 Dec 2026", deadlineLabel:"8 Dec 2026 or 6 Jan 2027 — set by your course", stipend:"£23,152 / year", stipendNum:1929,
+  deadline:"2026-12-08", deadlineKind:"verified", multiDeadline:true, lastVerified:"6 Dec 2026", deadlineLabel:"8 Dec 2026 or 6 Jan 2027 — set by your course (earliest deadline shown)", stipend:"£23,152 / year", stipendNum:1929,
   ielts:"required", work:0, minCgpa:"high",
   blurb:"Full-cost award for outstanding postgraduate study at the University of Cambridge. ~70 scholarships a year, two-thirds for PhD students.",
   coverage:["Full Cambridge tuition (University Composition Fee)","£23,152/year maintenance (2026–27 rate)","Return economy airfare","Visa & Immigration Health Surcharge costs","Academic development funding"],
   eligibility:["Citizen of any country outside the UK — Pakistanis eligible","Applying for a full-time PhD, MLitt or eligible one-year postgraduate course at Cambridge","Outstanding academic record plus a commitment to improving the lives of others","Meet Cambridge’s English requirement (IELTS/TOEFL as your course demands)"],
   apply:"One combined application through the Cambridge Graduate Application Portal — complete the Gates Cambridge section (statement + one extra referee) by your course’s funding deadline.",
-  url:"https://www.gatescambridge.org/apply/", via:"Gates Cambridge Trust, University of Cambridge",
-  institution:"University of Cambridge", fundingType:"full", portal:"Cambridge Graduate Application Portal"
+  url:"https://apply.postgraduate.study.cam.ac.uk/applicant/login", via:"Gates Cambridge Trust, University of Cambridge",
+  institution:"University of Cambridge", fundingType:"full", portal:"Cambridge Graduate Application Portal — apply.postgraduate.study.cam.ac.uk (Gates section inside the combined application; how-to-apply: gatescambridge.org/apply/how-to-apply/)"
 },
 {
   id:"csc-china", name:"Chinese Government Scholarship (CSC) — Type A via HEC", country:"China", region:"Asia",
@@ -1254,24 +1256,24 @@ var SCHOLARSHIPS = [
   eligibility:["Non-French national — Pakistanis eligible","Master’s applicants aged 25 or under; PhD applicants 30 or under (per current call)","Admission (or application) to a French institution, which submits your file","Fields: science & technology, economics, law, political science and more"],
   apply:"Apply for admission at a French institution and ask its international office to nominate you for Eiffel before the institution’s internal deadline (Campus France deadline: 6 Jan 2027).",
   url:"https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program", via:"Campus France · French Ministry for Europe and Foreign Affairs",
-  institution:"French higher education institutions (nominating)", fundingType:"partial", portal:"Campus France — your French institution submits"
+  institution:"French higher education institutions (nominating)", fundingType:"partial", portal:"Campus France — your French institution submits (students cannot apply directly)", directApply:false
 },
 {
   id:"turkiye", name:"Türkiye Burslari (Türkiye Scholarships)", country:"Türkiye", region:"Europe",
   levels:["bachelor","master","phd"], levelLabel:"Bachelor’s · Master’s · PhD", funding:"Fully Funded", status:"soon",
-  deadline:"2027-02-20", deadlineKind:"expected", lastVerified:"6 Dec 2026", deadlineLabel:"Expected 10 Jan – 20 Feb 2027 (same window every year)", stipend:"₺6,500–13,000 / month by level", stipendNum:300,
+  deadline:"2027-02-20", deadlineKind:"expected", openingDate:"2027-01-10", openingKind:"expected", lastVerified:"6 Dec 2026", deadlineLabel:"Expected 10 Jan – 20 Feb 2027 (same window every year)", stipend:"₺6,500–13,000 / month by level", stipendNum:300,
   ielts:"no", work:0, minCgpa:"low",
   blurb:"One of the world’s most complete scholarships: tuition, stipend, flights, health insurance AND a free one-year Turkish language course. No IELTS, no application fee.",
   coverage:["Full tuition + university placement","Monthly stipend (Achievement rates 2026: ₺6,500 BS / ₺9,500 MS / ₺13,000 PhD)","Return flight ticket","Health insurance","Free 1-year Turkish language course"],
   eligibility:["Citizen of any country except Türkiye — Pakistanis eligible","Minimum marks: 70% (Bachelor’s), 75% (Master’s/PhD), 90% (health sciences)","Age: under 21 (BS), under 30 (MS), under 35 (PhD)","Graduated, or graduating before August of the application year","No IELTS required at any stage"],
-  apply:"Apply free on the TBBS system at turkiyeburslari.gov.tr during the annual window (10 January – 20 February). YTB places you at a university — you choose 12 preferences.",
-  url:"https://www.turkiyeburslari.gov.tr/announcements/turkiye-scholarships-2026-applications-121", via:"YTB — Presidency for Turks Abroad",
-  institution:"Turkish universities (YTB placement)", fundingType:"full", portal:"TBBS — turkiyeburslari.gov.tr"
+  apply:"Apply free on the TBBS system at tbbs.turkiyeburslari.gov.tr during the annual window (10 January – 20 February). Dates per the official calendar at turkiyeburslari.gov.tr/calendar. YTB places you at a university — you choose 12 preferences.",
+  url:"https://tbbs.turkiyeburslari.gov.tr/", via:"YTB — Presidency for Turks Abroad",
+  institution:"Turkish universities (YTB placement)", fundingType:"full", portal:"TBBS application portal — tbbs.turkiyeburslari.gov.tr (dates: official calendar turkiyeburslari.gov.tr/calendar)"
 },
 {
   id:"australia-awards", name:"Australia Awards Scholarships", country:"Australia", region:"Oceania",
   levels:["master"], levelLabel:"Master’s only", funding:"Fully Funded", status:"soon",
-  deadline:"2027-04-30", deadlineKind:"expected", lastVerified:"6 Dec 2026", deadlineLabel:"Next round: 1 Feb – 30 Apr 2027 (for 2028 start)", stipend:"Full tuition + living contribution", stipendNum:900,
+  deadline:"2027-04-30", deadlineKind:"expected", openingDate:"2027-02-01", openingKind:"expected", lastVerified:"6 Dec 2026", deadlineLabel:"Next round: 1 Feb – 30 Apr 2027 (for 2028 start)", stipend:"Full tuition + living contribution", stipendNum:900,
   ielts:"required", work:5, minCgpa:"mid",
   blurb:"Australian Government award for mid-career Pakistani professionals. Master’s only, with a strict experience and IELTS bar — and a 2-year return condition.",
   coverage:["Full tuition fees","Return air travel","One-off establishment allowance","Contribution to living expenses","Overseas Student Health Cover (OSHC)"],
@@ -1331,7 +1333,7 @@ var SCHOLARSHIPS = [
 {
   id:"daad", name:"DAAD — EPOS & Research Grants", country:"Germany", region:"Europe",
   levels:["master","phd","postdoc"], levelLabel:"Master’s · PhD · Research", funding:"Fully Funded", status:"closed",
-  deadline:"2026-10-15", deadlineKind:"varies", lastVerified:"6 Dec 2026", deadlineLabel:"EPOS deadlines vary by course (many in Oct); PhD portal closed 31 Aug 2026", stipend:"€992 / month (MS) · €1,400 (PhD)", stipendNum:992,
+  deadline:null, deadlineKind:"varies", lastVerified:"6 Dec 2026", deadlineLabel:"EPOS deadlines vary by course (many in Oct); PhD portal closed 31 Aug 2026 — no single programme deadline", stipend:"€992 / month (MS) · €1,400 (PhD)", stipendNum:992,
   ielts:"varies", work:2, minCgpa:"mid",
   blurb:"Germany’s route for Pakistanis runs through EPOS (development-related Master’s) and the Helmut-Schmidt programme — plus full PhD research grants. Public universities charge no tuition.",
   coverage:["€992/month (Master’s) or €1,400/month (PhD)","Health, accident & liability insurance","Travel allowance","Possible rent subsidy & family supplements","EPOS: tuition where a course charges it"],
@@ -1379,7 +1381,7 @@ var SCHOLARSHIPS = [
 {
   id:"knowledge-corridor", name:"US–Pakistan Knowledge Corridor (PhD)", country:"United States", region:"North America",
   levels:["phd"], levelLabel:"PhD only", funding:"Fully Funded (HEC)", status:"open",
-  deadline:"2027-03-30", deadlineKind:"expected", lastVerified:"6 Dec 2026", deadlineLabel:"Rolling — HEC lists Fall 2027 closing around 30 March", stipend:"Tuition + stipend at US partner rates", stipendNum:1800,
+  deadline:"2027-03-30", deadlineKind:"expected", lastVerified:"6 Dec 2026", deadlineLabel:"Expected around 30 March 2027 — HEC Fall 2027 call (not a confirmed deadline)", stipend:"Tuition + stipend at US partner rates", stipendNum:1800,
   ielts:"varies", work:0, minCgpa:"mid",
   blurb:"HEC’s PhD-only corridor into QS top-100 US universities, in two categories: top-50 and 51–100. The most generous HEC route still listed open.",
   coverage:["Tuition support at partner US universities","Living stipend","Health insurance","Return airfare"],
@@ -1391,7 +1393,7 @@ var SCHOLARSHIPS = [
 {
   id:"hec-need", name:"HEC Need-Based Scholarships", country:"Pakistan (study at home)", region:"Pakistan",
   levels:["bachelor"], levelLabel:"Undergraduate", funding:"Tuition + stipend (local)", status:"open", rolling:true,
-  deadline:"2027-12-31", deadlineKind:"rolling", lastVerified:"6 Dec 2026", deadlineLabel:"Rolling — through your university’s Financial Aid Office", stipend:"Tuition support + monthly stipend", stipendNum:60,
+  deadline:null, deadlineKind:"rolling", lastVerified:"6 Dec 2026", deadlineLabel:"Rolling — through your university’s Financial Aid Office", stipend:"Tuition support + monthly stipend", stipendNum:60,
   ielts:"no", work:0, minCgpa:"vlow",
   blurb:"For students already enrolled at Pakistani public universities whose families cannot afford fees. Not glamorous — but real money, at home, every semester.",
   coverage:["Tuition fee support","Monthly stipend contribution","Administered by your own university"],
@@ -1422,7 +1424,7 @@ var SCHOLARSHIPS = [
   eligibility:["Punjab domicile for the main scheme (the current KP call needs a KP / FATA merged-districts domicile)","At least 60% in Matric or Intermediate annual exam (BISE / FBISE)","Family monthly income at or below Rs 60,000 for the main scheme (Rs 100,000 in the current KP call — check the call you use)","Full-time student at a recognised institution in the same academic year","Not receiving any other scholarship in the same year","Passed in the annual exam — supplementary / improvement cases are not eligible on general merit"],
   apply:"Outreach (Intermediate/Graduation): PEEF obtains board toppers’ data itself and contacts you — keep your board contact details current. Special Quota & Master’s: download the prescribed form from peef.org.pk and submit it as the call directs. KP merged-districts call (Intermediate/BS): form from peef.org.pk, submit via KP Higher Education Department — must reach the Civil Secretariat, Peshawar by 15 December 2026. Master’s call (KP merged districts, ad INF(P) 5548/26): same form and address, must reach by 30 December 2026.",
   url:"https://www.peef.org.pk", via:"Government of Punjab — Punjab Educational Endowment Fund",
-  institution:"Recognised institutions in Punjab / Pakistan", fundingType:"need", portal:"peef.org.pk — prescribed form, as the call directs"
+  institution:"Recognised institutions in Punjab / Pakistan", fundingType:"need", portal:"peef.org.pk — prescribed form on the official site (no single call page); submit as the call directs"
 },
 {
   id:"hec-balochistan-fata", name:"HEC Undergraduate Scholarships — Balochistan & Erstwhile FATA (Phase-III, Batch-V)", country:"Pakistan (study at home)", region:"Pakistan",
@@ -1437,9 +1439,9 @@ var SCHOLARSHIPS = [
   institution:"HEC-recognised universities in Pakistan", fundingType:"full", portal:"scholarship.hec.gov.pk"
 },
 {
-  id:"diya-pakistan", name:"Diya Pakistan Scholarship", country:"Pakistan (study at home)", region:"Pakistan",
+  id:"diya-pakistan", name:"Diya Pakistan Scholarship", country:"Pakistan (study at home)", region:"Pakistan", notVerified:true, verifyNote:"The official application page (diyapak.org) shows a robot/security challenge to automated checks, so its content and current status could not be confirmed here.",
   levels:["bachelor","master"], levelLabel:"Bachelor’s · Master’s", funding:"Partial — need-based", status:"open", rolling:true,
-  deadline:"2027-12-31", deadlineKind:"rolling", lastVerified:"6 Dec 2026", deadlineLabel:"Rolling — no fixed deadline; apply early in your academic year", stipend:"Partial help — amount set case by case", stipendNum:80,
+  deadline:null, deadlineKind:"rolling", lastVerified:"6 Dec 2026", deadlineLabel:"Rolling — no fixed deadline; apply early in your academic year", stipend:"Partial help — amount set case by case", stipendNum:80,
   ielts:"no", work:0, minCgpa:"low",
   blurb:"One of Pakistan’s oldest need-based charities (Rawalpindi). Modest, real help with education costs for BS and Master’s students in genuine financial difficulty — orphans and disabled students included.",
   coverage:["Partial financial assistance toward education costs — amount depends on your need, costs and available funds","Cheque is sent through your institute after approval","School / Intermediate students are covered too — but only through their government school, not online"],
@@ -1451,7 +1453,7 @@ var SCHOLARSHIPS = [
 {
   id:"papa-jani", name:"Papa Jani (Parwaaz) Scholarship — Pakistan Sweet Home", country:"Pakistan (study at home)", region:"Pakistan",
   levels:["bachelor"], levelLabel:"Class 9 to Bachelor’s", funding:"Fully Funded — 100% fees", status:"open", rolling:true,
-  deadline:"2027-12-31", deadlineKind:"rolling", lastVerified:"6 Dec 2026", deadlineLabel:"Open all year — no deadline, apply whenever your documents are ready", stipend:"100% of fees, paid to your institution", stipendNum:300,
+  deadline:null, deadlineKind:"rolling", lastVerified:"6 Dec 2026", deadlineLabel:"Open all year — no deadline, apply whenever your documents are ready", stipend:"100% of fees, paid to your institution", stipendNum:300,
   ielts:"no", work:0, minCgpa:"vlow",
   blurb:"For orphan students only. Pakistan Sweet Home’s Parwaaz programme pays 100% of tuition, admission, exam fees and books — directly to your school, college or university. 50+ active scholars; applications never close.",
   coverage:["100% of tuition fees — paid directly to your institution, never via an agent","Admission fees and exam fees covered","Books covered","Support can continue from school through university (Bachelor’s)"],
@@ -1461,16 +1463,16 @@ var SCHOLARSHIPS = [
   institution:"Schools, colleges & universities in Pakistan", fundingType:"full", portal:"pakistansweethome.org.pk — Papa Jani application"
 },
 {
-  id:"bait-ul-mal", name:"Pakistan Bait-ul-Mal — Education Assistance (IFA)", country:"Pakistan (study at home)", region:"Pakistan",
+  id:"bait-ul-mal", name:"Pakistan Bait-ul-Mal — Education Assistance (IFA)", country:"Pakistan (study at home)", region:"Pakistan", notVerified:true, verifyNote:"No dedicated programme page for IFA education assistance was isolated on pbm.gov.pk — the official form is on the PBM Forms page (pbm.gov.pk/Forms.html, “How to Get Assistance”, incl. Education Assistance). Apply via your institution as described.",
   levels:["bachelor","master"], levelLabel:"Undergraduate · Master’s (public sector)", funding:"Fees paid to institution", status:"open", rolling:true,
-  deadline:"2027-12-31", deadlineKind:"rolling", lastVerified:"6 Dec 2026", deadlineLabel:"Rolling — applications accepted through the year via your institution", stipend:"University fees incl. boarding, paid direct", stipendNum:150,
+  deadline:null, deadlineKind:"rolling", lastVerified:"6 Dec 2026", deadlineLabel:"Rolling — applications accepted through the year via your institution", stipend:"University fees incl. boarding, paid direct", stipendNum:150,
   ielts:"no", work:0, minCgpa:"low",
   blurb:"Federal welfare fund for poor and deserving students on merit seats in government colleges and universities. Bait-ul-Mal pays your fees (including hostel/boarding) straight to your institution.",
   coverage:["University / college fees paid directly to the institution by crossed cheque","Boarding / hostel charges included","Orphans are a priority group across Bait-ul-Mal programmes"],
   eligibility:["Regular student on a merit seat at a public-sector college, university or technical institute","Household monthly income below Rs 74,000 (PBM projects page)","Self-finance students and private-institute students are NOT eligible","Children of government employees are not covered under IFA rules","You must keep passing — a student who fails a subject after receiving help is not eligible for further help"],
-  apply:"You do not apply to PBM directly. Ask your institution’s admin / Financial Aid Office who handles Bait-ul-Mal cases: write an application to the MD, Pakistan Bait-ul-Mal, attach your CNIC (B-Form if under 18), get the PBM bonafide certificate filled by your institution (no cutting/overwriting), and attach the affidavit, attested certificates and fee details. Your institution forwards the case. Track it on the PBM MIS portal or helpline 0800-66666. Forms are free on pbm.gov.pk.",
+  apply:"You do not apply to PBM directly. Ask your institution’s admin / Financial Aid Office who handles Bait-ul-Mal cases: write an application to the MD, Pakistan Bait-ul-Mal, attach your CNIC (B-Form if under 18), get the PBM bonafide certificate filled by your institution (no cutting/overwriting), and attach the affidavit, attested certificates and fee details. Your institution forwards the case. Track it on the PBM MIS portal or helpline 0800-66666. Forms are free — download them from the official PBM Forms page at pbm.gov.pk/Forms.html (“How to Get Assistance”, incl. Education Assistance).",
   url:"https://www.pbm.gov.pk/", via:"Pakistan Bait-ul-Mal (Government of Pakistan)",
-  institution:"Public-sector institutions in Pakistan", fundingType:"need", portal:"No online portal — apply via your institution (forms on pbm.gov.pk)", directApply:false
+  institution:"Public-sector institutions in Pakistan", fundingType:"need", portal:"No online portal — apply via your institution; official form: pbm.gov.pk/Forms.html (How to Get Assistance)", directApply:false
 },
 {
   id:"alkhidmat", name:"Alkhidmat Academic Scholarship (Alfalah Scheme)", country:"Pakistan (study at home)", region:"Pakistan",
@@ -1481,13 +1483,13 @@ var SCHOLARSHIPS = [
   coverage:["Monthly stipend up to Rs 9,000 (annual ceiling Rs 108,000) — published tier rates include ~Rs 8,000/month for medical & engineering, ~Rs 6,500 for BS (Hons)/Master’s, ~Rs 4,000 for Intermediate/DAE (confirm the current call)","Semester fees paid directly to the university for selected higher-education scholars","Mentorship, career counselling and talent awards for position holders"],
   eligibility:["Genuine financial hardship — orphans and low-income families are prioritised","At least 70% in your last board/university exam (60–65% for minority students, per the current call)","Bona fide student of a recognised government / public-sector institution (private-college students are generally not eligible)","Students already receiving PEEF, HEC or Ehsaas/Benazir support are not eligible"],
   apply:"Apply online through Alkhidmat / the Alfalah Scholarship portal when the annual window opens (1 August – 31 October). Prepare: attested result cards, student & father/guardian CNIC, income certificate or salary slip, recent electricity bill and a bonafide certificate signed by your Principal/HOD.",
-  url:"https://alkhidmat.net/programs/education", via:"Alkhidmat Foundation Pakistan",
-  institution:"Government / public-sector institutions in Pakistan", fundingType:"partial", portal:"scholarships.alkhidmat.org (when the annual window opens)"
+  url:"https://scholarships.alkhidmat.org", via:"Alkhidmat Foundation Pakistan",
+  institution:"Government / public-sector institutions in Pakistan", fundingType:"partial", portal:"scholarships.alkhidmat.org — portal currently closed (2026 cycle concluded, next intake TBA)"
 },
 {
   id:"benazir-undergrad", name:"Benazir Undergraduate Scholarship (formerly Ehsaas)", country:"Pakistan (study at home)", region:"Pakistan",
   levels:["bachelor"], levelLabel:"Undergraduate (4–5 year degrees)", funding:"Full tuition + Rs 40,000 / year", status:"closed",
-  deadline:"2027-06-30", deadlineKind:"varies", lastVerified:"6 Dec 2026", deadlineLabel:"Portal currently closed — no new round announced by HEC yet", stipend:"Full tuition + Rs 40,000 / year stipend", stipendNum:220,
+  deadline:null, deadlineKind:"varies", lastVerified:"6 Dec 2026", deadlineLabel:"Portal currently closed — no new round announced by HEC yet", stipend:"Full tuition + Rs 40,000 / year stipend", stipendNum:220,
   ielts:"no", work:0, minCgpa:"vlow",
   blurb:"Pakistan’s largest need-based undergraduate programme (BISP-funded, run with HEC) for low-income students at public universities. When a round opens it fills fast — be document-ready before it does.",
   coverage:["100% of semester tuition fee (as per actual)","Rs 40,000 per year living stipend (HEC’s published figure)","Covers the full 4–5 years of your degree if you keep meeting the progress rules","50% of awards reserved for female students; 2% for students with disabilities"],
@@ -1497,7 +1499,7 @@ var SCHOLARSHIPS = [
   institution:"HEC-recognised public universities in Pakistan", fundingType:"need", portal:"HEC portal — currently closed, no new round announced", directApply:false
 },
 {
-  id:"honhaar", name:"CM Punjab Honhaar Scholarship", country:"Pakistan (study at home)", region:"Pakistan",
+  id:"honhaar", name:"CM Punjab Honhaar Scholarship", country:"Pakistan (study at home)", region:"Pakistan", notVerified:true, verifyNote:"The official portal (honhaarscholarship.punjabhec.gov.pk) could not be reached from our checks (DNS/connection failure), so its current status could not be confirmed.",
   levels:["bachelor"], levelLabel:"Undergraduate (BS · MBBS · BDS)", funding:"100% tuition", status:"closed",
   deadline:"2027-11-09", deadlineKind:"expected", lastVerified:"6 Dec 2026", deadlineLabel:"Phase-IV closed 9 November 2026 — watch PHEC for the next phase", stipend:"100% of tuition for the full degree", stipendNum:400,
   ielts:"no", work:0, minCgpa:"mid",
@@ -1514,12 +1516,15 @@ var LEVEL_NAMES = {bachelor:"Bachelor’s", master:"Master’s", phd:"PhD", post
 var CGPA_ORDER = {vlow:0, low:1, mid:2, high:3};
 
 function daysUntil(iso){
+  if(!iso) return null;
   var d = new Date(iso+"T00:00:00"); return Math.round((d - TODAY)/86400000);
 }
 function fmtDate(iso){
+  if(!iso) return "no confirmed date";
   var d = new Date(iso+"T12:00:00");
   return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
 }
+function deadlineSortKey(s){ return s.deadline || "9999-12-31"; }
 /* Status is DERIVED from the deadline (in PKT), never hand-set:
    rolling  = rolling admissions, no single deadline
    upcoming = not open yet (application window is in the future)
@@ -1527,19 +1532,37 @@ function fmtDate(iso){
    open     = open with a verified deadline more than 14 days away,
               or open with expected / varying dates
    closed   = verified deadline has passed, or the cycle is closed.
-   s.status is only the cycle state from the source (open/soon/closed). */
+   s.status is only the cycle state from the source (open/soon/closed).
+   notverified = the official source / deadline could not be confirmed.
+   openingDate, where known, derives "upcoming" from the date. */
 function derivedStatus(s){
+  if(s.notVerified) return "notverified";
   if(s.rolling || s.deadlineKind==="rolling") return "rolling";
-  if(s.status==="soon") return "upcoming";
+  /* Opening date, where known, derives upcoming/closed instead of hand-set status. */
+  if(s.openingDate){
+    var od = new Date(s.openingDate+"T00:00:00");
+    if(TODAY < od) return "upcoming";
+  }
   if(s.status==="closed") return "closed";
-  if(s.deadlineKind==="varies" || s.deadlineKind==="expected") return "open";
+  if(s.status==="soon") return "upcoming";
+  if(s.deadlineKind==="varies"){
+    if(s.deadline){ var nv = daysUntil(s.deadline); if(nv!==null && nv<0) return "closed"; }
+    return "open";
+  }
+  if(s.deadlineKind==="expected"){
+    if(s.deadline){ var ne = daysUntil(s.deadline); if(ne!==null && ne<0) return "closed"; }
+    return "open";
+  }
+  if(!s.deadline) return "open";
   var n = daysUntil(s.deadline);
+  if(n===null) return "open";
   if(n < 0) return "closed";
   if(n <= 14) return "closing";
   return "open";
 }
 function statusBadge(s){
   var d = derivedStatus(s);
+  if(d==="notverified") return '<span class="badge notverified">○ Not verified</span>';
   if(d==="open") return '<span class="badge open">● Open now</span>';
   if(d==="closing") return '<span class="badge closing">● Closing soon</span>';
   if(d==="upcoming") return '<span class="badge upcoming">○ Opening soon</span>';
@@ -1548,16 +1571,19 @@ function statusBadge(s){
 }
 function daysChip(s){
   var d = derivedStatus(s);
+  if(d==="notverified") return '<span class="days-left warm">Not verified — check the official source before applying</span>';
   if(d==="rolling") return '<span class="days-left cool">Rolling — no single deadline</span>';
   if(d==="upcoming") return '<span class="days-left warm">Upcoming — expected window, see details</span>';
   if(d==="closed"){
-    if(s.deadlineKind==="expected") return '<span class="days-left">Next cycle (expected) · '+fmtDate(s.deadline)+'</span>';
     if(s.deadlineKind==="varies") return '<span class="days-left">Next cycle — date not announced yet</span>';
+    if(s.deadlineKind==="expected") return '<span class="days-left">Next cycle (expected) — see details, no confirmed date</span>';
     return '<span class="days-left">See full details for next-cycle dates</span>';
   }
+  if(s.multiDeadline) return '<span class="days-left hot">Earliest deadline: '+(daysUntil(s.deadline)===1 ? '1 day left' : daysUntil(s.deadline)+' days left')+' · '+fmtDate(s.deadline)+' — some courses close 6 Jan 2027</span>';
   if(s.deadlineKind==="expected") return '<span class="days-left warm">Expected around '+fmtDate(s.deadline)+'</span>';
   if(s.deadlineKind==="varies") return '<span class="days-left warm">Dates vary by programme — see details</span>';
   var n = daysUntil(s.deadline);
+  if(n===null) return '<span class="days-left warm">Dates vary by programme — see details</span>';
   if(n < 0) return '<span class="days-left warm">Deadline has passed — see details</span>';
   var cls = n<=14 ? "hot" : (n<=60 ? "warm" : "cool");
   var txt = n===0 ? "Closes today" : (n===1 ? "1 day left" : n+" days left");
@@ -1568,6 +1594,7 @@ function daysChip(s){
 var FUNDING_TYPE_LABELS = {full:"Fully Funded", partial:"Partially Funded", tuition:"Tuition Only", need:"Need-Based"};
 function fundingTypeLabel(s){ return FUNDING_TYPE_LABELS[s.fundingType] || s.funding; }
 function deadlineKindLabel(s){
+  if(s.notVerified) return "Not verified — official source / deadline could not be confirmed";
   if(s.deadlineKind==="verified") return "Verified deadline";
   if(s.deadlineKind==="expected") return "Expected date — not a confirmed deadline";
   if(s.deadlineKind==="rolling") return "Rolling admissions — no single deadline";
@@ -1611,7 +1638,7 @@ function cardHTML(s){
     + '<div class="wide"><dt>Deadline</dt><dd>'+s.deadlineLabel+'</dd></div>'
     + '</dl>'
     + daysChip(s)
-    + '<p class="verified-line">Last verified: '+(s.lastVerified||"6 Dec 2026")+'</p>'
+    + '<p class="verified-line">' + (s.notVerified ? 'Verification: <b>Not verified</b> — see details' : 'Last verified: '+(s.lastVerified||"6 Dec 2026")) + '</p>'
     + '<div class="card-tools"><button class="tool-btn'+((window.__savedIds && window.__savedIds.has(s.id)) ? ' saved' : '')+'" data-save="'+s.id+'" type="button">'+((window.__savedIds && window.__savedIds.has(s.id)) ? '&check; Saved' : '&star; Save')+'</button><button class="tool-btn'+((window.__appMap && window.__appMap.has(s.id)) ? ' tracking' : '')+'" data-track="'+s.id+'" type="button">'+((window.__appMap && window.__appMap.has(s.id)) ? '&check; Tracking: '+window.__appMap.get(s.id).statusLabel : 'Track application')+'</button></div>'
     + '<div class="actions"><button class="btn ghost" data-open="'+s.id+'" type="button">Full details</button>'
     + '<a class="btn primary" data-apply="'+s.id+'" href="'+s.url+'" target="_blank" rel="noopener">'+(s.directApply===false ? 'Official page ↗' : 'Apply / Official ↗')+'</a></div>'
@@ -1648,6 +1675,7 @@ function matches(s,f){
     if(f.status==="upcoming" && d!=="upcoming") return false;
     if(f.status==="rolling" && d!=="rolling") return false;
     if(f.status==="closed" && d!=="closed") return false;
+    if(f.status==="notverified" && d!=="notverified") return false;
     if(f.status==="soon" && d!=="upcoming") return false; /* legacy value */
   }
   if(f.ielts==="no" && s.ielts!=="no") return false;
@@ -1707,7 +1735,7 @@ function renderChips(f){
 function render(){
   var f=currentFilters();
   var list=SCHOLARSHIPS.filter(function(s){return matches(s,f);});
-  if(f.sort==="deadline"){ var rank={closing:0,open:1,rolling:2,upcoming:3,closed:4}; list.sort(function(a,b){ var ra=rank[derivedStatus(a)], rb=rank[derivedStatus(b)]; if(ra!==rb) return ra-rb; var da=(derivedStatus(a)==="rolling")?"9999-12-31":a.deadline, db=(derivedStatus(b)==="rolling")?"9999-12-31":b.deadline; return da<db?-1:1; }); }
+  if(f.sort==="deadline"){ var rank={closing:0,open:1,rolling:2,upcoming:3,closed:4,notverified:5}; list.sort(function(a,b){ var ra=rank[derivedStatus(a)], rb=rank[derivedStatus(b)]; if(ra!==rb) return ra-rb; var da=deadlineSortKey(a), db=deadlineSortKey(b); return da<db?-1:1; }); }
   if(f.sort==="name"){ list.sort(function(a,b){ return a.name<b.name?-1:1; }); }
   grid.innerHTML=list.map(cardHTML).join("");
   document.getElementById("emptyState").style.display=list.length? "none":"block";
@@ -1751,7 +1779,9 @@ function openSheet(id){
     +'<div class="sheet-sec"><h3>Application instructions</h3><p>'+s.apply+'</p>'
     +(s.directApply===false ? '<p style="font-size:.85rem;color:var(--ink2)"><strong>No direct online application:</strong> this scheme has no online application portal (or its portal is currently closed). Use the official page below and follow the steps above.</p>' : '')
     +'</div>'
-    +'<div class="sheet-sec"><h3>Official source</h3><p>Funded by <strong>'+s.via+'</strong>. Application portal: <strong>'+(s.portal||"See the official page")+'</strong> — <a href="'+s.url+'" target="_blank" rel="noopener">'+s.url+'</a></p></div>'
+    +'<div class="sheet-sec"><h3>Official source</h3><p>Funded by <strong>'+s.via+'</strong>. Application portal: <strong>'+(s.portal||"See the official page")+'</strong> — <a href="'+s.url+'" target="_blank" rel="noopener">'+s.url+'</a></p>'
+    +(s.notVerified ? '<p style="font-size:.9rem;color:var(--red)"><strong>Not verified:</strong> '+(s.verifyNote||"This record could not be confirmed against its official source.")+'</p>' : '')
+    +'</div>'
     +'<a class="apply" data-apply="'+s.id+'" href="'+s.url+'" target="_blank" rel="noopener">'+(s.directApply===false ? 'Go to the official programme page \u2197' : 'Apply on the official page \u2197')+'</a>'
     +'<div style="margin-top:14px"><button class="tool-btn" data-report="'+s.id+'" type="button">Report incorrect information</button></div>'
     +'<div class="card-tools" style="margin-top:16px"><button class="tool-btn'+((window.__savedIds && window.__savedIds.has(s.id)) ? ' saved' : '')+'" data-save="'+s.id+'" type="button">'+((window.__savedIds && window.__savedIds.has(s.id)) ? '&check; Saved' : '&star; Save')+'</button><button class="tool-btn'+((window.__appMap && window.__appMap.has(s.id)) ? ' tracking' : '')+'" data-track="'+s.id+'" type="button">'+((window.__appMap && window.__appMap.has(s.id)) ? '&check; Tracking: '+window.__appMap.get(s.id).statusLabel : 'Track application')+'</button></div>'
@@ -1788,7 +1818,7 @@ document.getElementById("fSearch").addEventListener("change", function(){
 
 /* calendar */
 var calItems = SCHOLARSHIPS.filter(function(s){ var d=derivedStatus(s); return (d==="open"||d==="closing") && s.deadlineKind==="verified"; })
-  .sort(function(a,b){ return a.deadline<b.deadline?-1:1; }).slice(0,9);
+  .sort(function(a,b){ return deadlineSortKey(a)<deadlineSortKey(b)?-1:1; }).slice(0,9);
 document.getElementById("calGrid").innerHTML = calItems.map(function(s){
   var d=new Date(s.deadline+"T12:00:00");
   var mon=d.toLocaleDateString("en-GB",{month:"short"}); var day=d.getDate();
@@ -1802,7 +1832,7 @@ bindCards();
 (function(){
   var box = document.querySelector(".urgent");
   var upcoming = SCHOLARSHIPS.filter(function(s){ var d=derivedStatus(s); return (d==="open"||d==="closing") && s.deadlineKind==="verified"; })
-    .sort(function(a,b){ return a.deadline<b.deadline?-1:1; });
+    .sort(function(a,b){ return deadlineSortKey(a)<deadlineSortKey(b)?-1:1; });
   if(!upcoming.length){ if(box) box.style.display="none"; return; }
   var s = upcoming[0], n = daysUntil(s.deadline);
   var t = document.getElementById("urgentTitle");
@@ -1946,6 +1976,17 @@ function evaluateEligibility(s, f){
       ok.push({kind:"req", text:"Required: " + (rules.domicileNote || ("domicile in " + rules.domicile.map(function(d){return DOMICILE_LABELS[d];}).join(" or "))) + " — your domicile (" + DOMICILE_LABELS[f.domicile] + ") matches."});
     }
   }
+  /* Province of residence — evaluated, not just collected. For domicile-
+     restricted programmes, living in a different province from your domicile
+     is a Check, not a block: residence alone does not prove domicile, and
+     the provider may ask for domicile proof. Where they agree, say so. */
+  if(rules.domicile && f.province){
+    if(f.province !== f.domicile){
+      poss.push({kind:"chk", text:"Check: you live in " + (DOMICILE_LABELS[f.province] || f.province) + " but your domicile is " + (DOMICILE_LABELS[f.domicile] || f.domicile) + " — residence alone does not prove domicile, so check what proof this programme asks for."});
+    } else {
+      ok.push({kind:"req", text:"Required: your province of residence (" + (DOMICILE_LABELS[f.province] || f.province) + ") matches your domicile."});
+    }
+  }
   /* Orphan-only / orphan priority — from the programme's published criteria. */
   if(rules.orphanOnly){
     if(f.orphan === "yes") ok.push({kind:"req", text:"Required: this programme is for orphan students only — you said you are an orphan."});
@@ -2048,7 +2089,7 @@ document.getElementById("cGo").addEventListener("click",function(){
     html += '<div class="tier-group tier-closed"><h4><span class="tier-pill">Closed — next cycle</span> Closed for this cycle (' + closed.length + ')</h4>'
       + closed.map(function(it){
           var sch = it.s;
-          var when = sch.deadlineKind === "expected" ? "Next cycle expected around " + fmtDate(sch.deadline) : (sch.deadlineKind === "varies" ? "Next cycle — date not announced yet" : sch.deadlineLabel);
+          var when = sch.deadlineKind === "expected" ? (sch.deadline ? "Next cycle expected around " + fmtDate(sch.deadline) : "Next cycle — date not announced yet") : (sch.deadlineKind === "varies" ? "Next cycle — date not announced yet" : sch.deadlineLabel);
           return '<div class="tier-card"><h5>' + sch.name + '</h5><p class="tier-sub">' + sch.country + ' · ' + sch.levelLabel + ' · ' + when + '. These are shown only so you can prepare — do not apply now.</p></div>';
         }).join("") + '</div>';
   }
@@ -2188,13 +2229,13 @@ function renderUpcoming(){
     items.push({s:s, d:d, n: (s.deadlineKind==="verified") ? daysUntil(s.deadline) : null});
   });
   items.sort(function(a,b){
-    if(a.n===null && b.n===null) return a.s.deadline < b.s.deadline ? -1 : 1;
+    if(a.n===null && b.n===null) return deadlineSortKey(a.s) < deadlineSortKey(b.s) ? -1 : 1;
     if(a.n===null) return 1; if(b.n===null) return -1; return a.n-b.n;
   });
   if(!items.length){ el.innerHTML = '<p>No upcoming deadlines yet &mdash; save a scholarship or get recommendations.</p>'; return; }
   el.innerHTML = items.map(function(it){
     var s = it.s;
-    var when = it.n===null ? 'Expected around ' + fmtDate(s.deadline) : (it.n===0 ? 'Closes today' : (it.n===1 ? '1 day left' : it.n + ' days left')) + ' &middot; ' + fmtDate(s.deadline);
+    var when = it.n===null ? (s.deadline ? 'Expected around ' + fmtDate(s.deadline) : 'Date varies — see details') : (it.n===0 ? 'Closes today' : (it.n===1 ? '1 day left' : it.n + ' days left')) + ' &middot; ' + fmtDate(s.deadline);
     var hot = (it.n!==null && it.n<=14) ? ' style="color:var(--red);font-weight:700"' : '';
     return '<div class="notif' + ((it.n!==null && it.n<=14) ? ' hot' : '') + '"><b>' + s.name + '</b><p' + hot + '>' + when + ' &middot; ' + s.deadlineLabel + '</p><p><button class="tool-btn" data-open="' + s.id + '" type="button">Full details</button></p></div>';
   }).join("");
