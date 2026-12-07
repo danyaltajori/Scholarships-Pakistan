@@ -350,8 +350,8 @@
   .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
   .checklist input{min-height:20px}
 
-  /* ---- Top bar: sticky, premium brand ---- */
-  .topbar{position:sticky;top:0;z-index:50;box-shadow:0 2px 14px rgba(0,0,0,.18)}
+  /* ---- Top bar: normal document flow (not sticky) — scrolls away with the page ---- */
+  .topbar{position:static;box-shadow:0 2px 14px rgba(0,0,0,.18)}
   .topbar .wrap{padding-top:8px;padding-bottom:8px}
   .brand{display:inline-flex;align-items:center;gap:10px;color:#F4F6F8;text-decoration:none;min-height:44px}
   .brand-name{font-weight:800;letter-spacing:.01em;line-height:1.15}
@@ -715,11 +715,10 @@
   .dash-welcome #profileCompletion{color:#D7DEE6}
   .dash-welcome .profile-bar{height:10px;background:rgba(255,255,255,.22)}
 
-  /* Dash nav: silver hover; anchor targets clear the sticky topbar (223px
-     tall at 1280px, 221px at 390px — the known 3-row wrap). */
+  /* Dash nav: silver hover; small scroll-margin so anchored sections land just below the viewport top (no sticky topbar to clear any more). */
   .dash-nav a:hover{border-color:var(--gold);color:var(--green2)}
   .dash-nav a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-  #mySpace,#mySpace .dash-card,#mySpaceContent>h3,#recList,#savedList,#appList{scroll-margin-top:235px}
+  #mySpace,#mySpace .dash-card,#mySpaceContent>h3,#recList,#savedList,#appList{scroll-margin-top:12px}
 
   /* Dash cards: silver top rule, Newsreader titles in navy. */
   .dash-card{border-top:3px solid var(--silver)}
