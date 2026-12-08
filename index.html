@@ -1613,6 +1613,7 @@
       <p><b>Final QA, Phase 4 &mdash; Clearer eligibility and dashboard (7 Dec 2026).</b> The checker now says when your age was not entered (the age limit is then unchecked, not passed), Not Eligible results also show the requirements you do meet, and every result shows the programme&rsquo;s application status next to its deadline. Dashboard recommendations use the same Required / Preference / Check reasons as the checker; the comparison table and calendar now mark the USEP CGPA minimum as unconfirmed and list deadlines that are unknown rather than hiding them.</p>
       <p><b>Final QA, Phase 5 &mdash; Backend plan, domain and launch checks (7 Dec 2026).</b> A written plan for the admin panel, owner inbox, email and SMS reminders, server-side statistics and scheduled deadline alerts &mdash; planned only, nothing built or simulated. A custom-domain recommendation (scholarships-pakistan.com, available) with prices re-checked. Share descriptions no longer claim all 28 scholarships are verified (three are still marked Not verified). A data-quality report for the owner lists every unverified record and every missing date.</p>
       <p><b>Feedback &amp; rating (8 Dec 2026).</b> Visitors can now send anonymous feedback and a 1–5 star rating — no sign-in needed. Feedback is stored in Firestore and is only visible to the site owner in the dashboard; no average rating is published on the public site. Spam controls are basic (rules validation, a hidden honeypot field, a 5-second minimum and one submission per browser per day) — server-side rate limiting still needs Cloud Functions, as planned in BACKEND_PLAN.md.</p>
+      <p><b>Stipendium Hungaricum deadline confirmed (8 Dec 2026).</b> The 2027–28 call is open: applications close 15 January 2027 at 14:00 CET on the Tempus portal, with the HEC portal closing the same day. The entry previously said the deadline was unknown.</p>
       <p><b>Install as an app (7 Dec 2026).</b> The site can now be installed from Chrome on Android as a standalone app, with an offline app shell. It uses the same Global Academic Emblem icon; sign-in, saved scholarships and the tracker still need a connection and are never served from the offline cache.</p>
       <h3>For the site owner</h3>
       <p>Reports of incorrect information are saved under the reporting student&rsquo;s own account and the student is asked to email them to the owner as well. There is now an <b>owner-only feedback dashboard</b> in the dashboard area: it shows feedback totals, the average rating and recent anonymous messages, but only to the signed-in site owner (the owner&rsquo;s Firebase UID and the matching Firestore rules must be set up first — see firestore.rules in the project repository). Reports of incorrect information still have no inbox: they are saved under the reporting student&rsquo;s own account, so the student is asked to email them as well. A full admin panel for checking reports and publishing corrections still needs a backend — Firestore rules that name an admin, an admin identity, and a trusted server (for example Cloud Functions). Backend features (a secure admin panel, an owner inbox for reports, email reminders) are planned in BACKEND_PLAN.md in the project repository &mdash; they are not built yet and are not simulated on this site.</p>
@@ -1838,7 +1839,7 @@ var SCHOLARSHIPS = [
 {
   id:"commonwealth-shared", name:"Commonwealth Shared Scholarships", country:"United Kingdom", region:"UK",
   levels:["master"], levelLabel:"Master’s", funding:"Fully Funded", status:"open",
-  deadline:"2026-12-08", deadlineKind:"verified", lastVerified:"7 Dec 2026", deadlineLabel:"8 December 2026 · 16:00 GMT", stipend:"£1,712 / month", stipendNum:1712,
+  deadline:"2026-12-08", deadlineKind:"verified", lastVerified:"8 Dec 2026", deadlineLabel:"8 December 2026 · 16:00 GMT", stipend:"£1,712 / month", stipendNum:1712,
   ielts:"varies", work:0, minCgpa:"mid",
   blurb:"Joint CSC + UK university award for students who could not otherwise afford a UK Master’s. Pakistan is an eligible country.",
   coverage:["Full approved tuition fees","Return airfare to the UK","£1,712/month stipend (£2,000/month in London)","Thesis & study travel grants","Child allowance for eligible single parents (£622/month first child)"],
@@ -1850,7 +1851,7 @@ var SCHOLARSHIPS = [
 {
   id:"gates-cambridge", name:"Gates Cambridge Scholarship", country:"United Kingdom", region:"UK",
   levels:["master","phd"], levelLabel:"Master’s · PhD", funding:"Fully Funded", status:"open",
-  deadline:"2026-12-08", deadlineKind:"verified", multiDeadline:true, lastVerified:"7 Dec 2026", deadlineLabel:"8 Dec 2026 or 6 Jan 2027 — set by your course (earliest deadline shown)", stipend:"£23,152 / year", stipendNum:1929,
+  deadline:"2026-12-08", deadlineKind:"verified", multiDeadline:true, lastVerified:"8 Dec 2026", deadlineLabel:"8 Dec 2026 or 6 Jan 2027 — set by your course (earliest deadline shown)", stipend:"£23,152 / year", stipendNum:1929,
   ielts:"required", work:0, minCgpa:"high",
   blurb:"Full-cost award for outstanding postgraduate study at the University of Cambridge. ~70 scholarships a year, two-thirds for PhD students.",
   coverage:["Full Cambridge tuition (University Composition Fee)","£23,152/year maintenance (2026–27 rate)","Return economy airfare","Visa & Immigration Health Surcharge costs","Academic development funding"],
@@ -1862,7 +1863,7 @@ var SCHOLARSHIPS = [
 {
   id:"csc-china", name:"Chinese Government Scholarship (CSC) — Type A via HEC", country:"China", region:"Asia",
   levels:["bachelor","master","phd"], levelLabel:"Bachelor’s · Master’s · PhD", funding:"Fully Funded", status:"open",
-  deadline:"2027-01-05", deadlineKind:"verified", lastVerified:"7 Dec 2026", deadlineLabel:"5 January 2027 · 16:00 PKT (HEC portal)", stipend:"RMB 2,500–3,500 / month", stipendNum:410,
+  deadline:"2027-01-05", deadlineKind:"verified", lastVerified:"8 Dec 2026", deadlineLabel:"5 January 2027 · 16:00 PKT (HEC portal)", stipend:"RMB 2,500–3,500 / month", stipendNum:410,
   ielts:"no", work:0, minCgpa:"low",
   blurb:"China’s flagship award, nominated through HEC. 61 seats for Pakistan in 2027–28: 25 Bachelor’s, 21 Master’s, 15 PhD.",
   coverage:["Full tuition waiver","Free university dormitory (or accommodation subsidy)","RMB 2,500/month (BS), 3,000 (MS), 3,500 (PhD)","Comprehensive medical insurance"],
@@ -1874,12 +1875,12 @@ var SCHOLARSHIPS = [
 {
   id:"stipendium", name:"Stipendium Hungaricum", country:"Hungary", region:"Europe",
   levels:["bachelor","master","phd"], levelLabel:"Bachelor’s · Master’s · PhD", funding:"Fully Funded", status:"open",
-  deadline:null, deadlineKind:"unknown", lastVerified:"7 Dec 2026", lastUpdated:"7 Dec 2026", deadlineLabel:"Deadline unknown — awaiting the official 2027–28 announcement", stipend:"HUF 43,700 / month + housing support", stipendNum:120,
+  deadline:"2027-01-15", deadlineKind:"verified", lastVerified:"8 Dec 2026", lastUpdated:"8 Dec 2026", deadlineLabel:"15 January 2027 · 14:00 CET (Tempus portal) — HEC portal closes the same day", stipend:"HUF 43,700 / month + housing support", stipendNum:120,
   ielts:"varies", work:0, minCgpa:"low",
   blurb:"Hungary’s flagship scholarship and one of the largest for Pakistanis — around 400 seats (200 BS, 100 MS, 30 PhD + one-tier masters).",
   coverage:["Full tuition exemption","Monthly stipend HUF 43,700 (BS/MS) — higher for PhD","Accommodation contribution / free dormitory","Medical insurance"],
   eligibility:["Pakistani / AJK national, nominated by HEC","At least 18 years old by 31 August 2027","HAT/USAT score of at least 50% for HEC nomination","Final-year students may apply; final transcript due by 1 August 2027","University entrance exams have a 56/100 pass mark"],
-  apply:"Apply on BOTH portals when the 2027–28 call is announced: apply.stipendiumhungaricum.hu (choose up to 2 programmes) and the HEC portal for nomination. No deadline has been announced yet — check the official Tempus page.",
+  apply:"The 2027–28 call is OPEN: apply on BOTH portals by 15 January 2027 — apply.stipendiumhungaricum.hu (Tempus portal, closes 14:00 CET) and the HEC portal for nomination (closes the same day; last cycle 16:00 PKT). One portal only = rejected.",
   url:"https://apply.stipendiumhungaricum.hu", via:"Tempus Public Foundation · nominated by HEC Pakistan",
   institution:"Hungarian universities", fundingType:"full", portal:"apply.stipendiumhungaricum.hu + HEC portal"
 },
@@ -2043,7 +2044,7 @@ var SCHOLARSHIPS = [
   /* USEP CGPA (configurable): cgpaUncertain=true — HEC's official USEP page gives no CGPA number (only "strong academic performance"); 2.5 comes from HEC's 3 Dec 2026 announcement as reported in the press. When HEC publishes a hard threshold, set cgpaUncertain:false and minCgpa to the confirmed band. */
   id:"hec-usep", name:"HEC Undergraduate Semester Exchange Programme (USEP)", country:"Multiple countries", region:"Multiple",
   levels:["bachelor"], levelLabel:"Undergraduate", funding:"Fully Funded", status:"open",
-  deadline:"2026-12-31", deadlineKind:"verified", addedDate:"2026-12-07", lastVerified:"7 Dec 2026", lastUpdated:"7 Dec 2026", deadlineLabel:"31 December 2026 · HEC announcement, 3 Dec 2026", stipend:"~USD 700 / month (global); USD 300 / month (Central Asia)", stipendNum:700,
+  deadline:"2026-12-31", deadlineKind:"verified", addedDate:"2026-12-07", lastVerified:"8 Dec 2026", lastUpdated:"7 Dec 2026", deadlineLabel:"31 December 2026 · HEC announcement, 3 Dec 2026", stipend:"~USD 700 / month (global); USD 300 / month (Central Asia)", stipendNum:700,
   ielts:"no", work:0, minCgpa:"low", cgpaUncertain:true,
   blurb:"NEW — HEC's first batch of fully funded one-semester exchanges abroad for Pakistani undergraduates: 160 seats (100 global + 60 Central Asia) under the Allama Muhammad Iqbal Scholarships Programme.",
   coverage:["One-time enrolment fee","Monthly stipend + living allowance (avg. USD 700/month global; USD 300/month Central Asia)","Economy-class return airfare","One semester abroad — credits transfer back home"],
@@ -2067,7 +2068,7 @@ var SCHOLARSHIPS = [
 {
   id:"ramzan-talent", name:"Ramzan Talent Scholarship", country:"Pakistan (study at home)", region:"Pakistan",
   levels:["bachelor","master"], levelLabel:"Diploma · Bachelor’s · Master’s", funding:"Tuition 25%–100%", status:"open",
-  deadline:"2026-12-18", deadlineKind:"verified", lastVerified:"7 Dec 2026", deadlineLabel:"18 December 2026 — apply online only", stipend:"25%–100% of tuition fees", stipendNum:250,
+  deadline:"2026-12-18", deadlineKind:"verified", lastVerified:"8 Dec 2026", deadlineLabel:"18 December 2026 — apply online only", stipend:"25%–100% of tuition fees", stipendNum:250,
   ielts:"no", work:0, minCgpa:"vlow",
   blurb:"Private family-funded (Qazi Family) tuition scholarship for students already admitted to a recognised college or university in Pakistan. Orphans get priority. Closes in days — apply now.",
   coverage:["25% to 100% of tuition fees — percentage decided by the selection board","One year per award — you reapply each year","Paid to your guardian’s bank account, JazzCash or Easypaisa","No application fee at any stage"],
@@ -2079,7 +2080,7 @@ var SCHOLARSHIPS = [
 {
   id:"peef", name:"PEEF — Punjab Educational Endowment Fund", country:"Pakistan (study at home)", region:"Pakistan",
   levels:["bachelor","master"], levelLabel:"Intermediate · Bachelor’s · Master’s", funding:"Stipend + tuition support", status:"open",
-  deadline:"2026-12-15", deadlineKind:"verified", lastVerified:"7 Dec 2026", lastUpdated:"7 Dec 2026", deadlineLabel:"15 December 2026 (Matric/Inter, 2026 exams) · Master’s 30 December 2026 — KP / FATA merged-districts call, per the HED KP newspaper advertisement (Daily Aaj, 16 Nov 2026)", stipend:"Rs 3,000–9,000 / month by level", stipendNum:110,
+  deadline:"2026-12-15", deadlineKind:"verified", lastVerified:"8 Dec 2026", lastUpdated:"7 Dec 2026", deadlineLabel:"15 December 2026 (Matric/Inter, 2026 exams) · Master’s 30 December 2026 — KP / FATA merged-districts call, per the HED KP newspaper advertisement (Daily Aaj, 16 Nov 2026)", stipend:"Rs 3,000–9,000 / month by level", stipendNum:110,
   ielts:"no", work:0, minCgpa:"low",
   blurb:"Punjab’s big merit-cum-need fund. For most Punjab students PEEF contacts YOU from board results — plus advertised Special Quota and Master’s calls you apply for yourself. A separate KP merged-districts call closes 15 Dec 2026 (Matric/Inter, 2026 exams) and 30 Dec 2026 (Master’s).",
   coverage:["Monthly stipend — e.g. Graduation Rs 2,500 (day scholar) / Rs 4,000 (boarder); Master’s Rs 7,500 / Rs 9,000 on published PEEF rates (check current call)","Tuition support at partner institutions","Special Quota seats for orphans, minorities, disabled students, children of BPS 1–4 government servants and children of civilians martyred in terrorism"],
@@ -2091,7 +2092,7 @@ var SCHOLARSHIPS = [
 {
   id:"hec-balochistan-fata", name:"HEC Undergraduate Scholarships — Balochistan & Erstwhile FATA (Phase-III, Batch-V)", country:"Pakistan (study at home)", region:"Pakistan",
   levels:["bachelor"], levelLabel:"Undergraduate", funding:"Tuition + living support (HEC)", status:"open",
-  deadline:"2026-12-14", deadlineKind:"verified", addedDate:"2026-12-06", lastVerified:"7 Dec 2026", deadlineLabel:"14 December 2026 — online applications only", stipend:"Tuition + living support (HEC terms)", stipendNum:100,
+  deadline:"2026-12-14", deadlineKind:"verified", addedDate:"2026-12-06", lastVerified:"8 Dec 2026", deadlineLabel:"14 December 2026 — online applications only", stipend:"Tuition + living support (HEC terms)", stipendNum:100,
   ielts:"no", work:0, minCgpa:"low",
   blurb:"HEC’s 1,000 undergraduate scholarships for Balochistan and erstwhile FATA students — 500 seats each region — for any discipline at HEC-recognised universities across Pakistan. Closes 14 December 2026.",
   coverage:["1,000 awards: 500 for Balochistan, 500 for erstwhile FATA","Undergraduate study in any discipline at HEC-recognised public or private universities / degree-awarding institutions","HEC provides scholarship funding only — you secure your own admission"],
@@ -2216,9 +2217,10 @@ function derivedStatus(s){
     return "open";
   }
   /* Deadline Unknown: no date is published at all — never presented as open
-     with a date, and never given a placeholder. Stipendium Hungaricum carries
-     this kind since 7 Dec 2026 (no official 2027–28 announcement yet); it
-     exists so a record with a genuinely unknown deadline stays honest. */
+     with a date, and never given a placeholder. Stipendium Hungaricum carried
+     this kind until 8 Dec 2026, when its 2027–28 call (opened 15 Nov 2026,
+     closes 15 Jan 2027) was confirmed; it exists so a record with a genuinely
+     unknown deadline stays honest. */
   if(s.deadlineKind==="unknown") return "unknown";
   if(!s.deadline) return "open";
   var n = daysUntil(s.deadline);
