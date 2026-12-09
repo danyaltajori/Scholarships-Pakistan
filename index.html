@@ -1174,7 +1174,7 @@
           <p class="dash-kicker">Notification centre</p>
           <h4>Notifications</h4>
           <p id="notifUnread">No unread notifications.</p>
-          <p>Checked every time you visit this site. In-app reminders only — no email, SMS or push notifications are sent. A reminder is shown once per programme per threshold &mdash; dismiss it and it will not come back for that threshold.</p>
+          <p>Checked every time you visit this site. In-app reminders only — no email, SMS or push notifications are sent. A reminder is shown once per programme per threshold &mdash; dismiss it and it will not come back for that threshold. Scholarships added in the last 14 days also appear here as new &mdash; the 5 most recently added, up to 5 at a time; dismiss one to see the next.</p>
           <p style="font-weight:700;margin-top:10px">Notify me about:</p>
           <div class="notif-prefs" id="notifPrefs">
             <label><input type="checkbox" id="notifPrefDeadline" checked> Deadline approaching (30 / 15 / 7 / 3 days)</label>
@@ -1183,6 +1183,7 @@
             <label><input type="checkbox" id="notifPrefDocs" checked> Missing documents</label>
             <label><input type="checkbox" id="notifPrefTasks" checked> Personal task due</label>
             <label><input type="checkbox" id="notifPrefStatus" checked> Application status changes</label>
+          <label><input type="checkbox" id="notifPrefNew" checked> New scholarships added</label>
           </div>
           <div id="notifList"><p>No reminders right now.</p></div>
           <button class="tool-btn" id="markAllNotifBtn" type="button">Mark all as read</button>
@@ -1615,6 +1616,7 @@
       <p><b>Feedback &amp; rating (8 Dec 2026).</b> Visitors can now send anonymous feedback and a 1–5 star rating — no sign-in needed. Feedback is stored in Firestore and is only visible to the site owner in the dashboard; no average rating is published on the public site. Spam controls are basic (rules validation, a hidden honeypot field, a 5-second minimum and one submission per browser per day) — server-side rate limiting still needs Cloud Functions, as planned in BACKEND_PLAN.md.</p>
       <p><b>Stipendium Hungaricum deadline confirmed (8 Dec 2026).</b> The 2027–28 call is open: applications close 15 January 2027 at 14:00 CET on the Tempus portal, with the HEC portal closing the same day. The entry previously said the deadline was unknown.</p>
       <p><b>Russian Government Scholarship added (9 Dec 2026).</b> The 2027&ndash;28 state quota is open for Bachelor&rsquo;s, Master&rsquo;s and PhD study in Russia: full tuition, a monthly stipend and a dormitory place, no IELTS needed. Applications close 15 January 2027 for Pakistan and other non-CIS countries on the official portal education-in-russia.com. The WhatsApp post that flagged it linked to a third-party site (studycorner.info) &mdash; the record uses the official portal instead.</p>
+      <p><b>New-scholarship notifications (10 Dec 2026).</b> Scholarships added in the last 14 days now appear in the in-app notification centre (My Space &rarr; Notifications) as &ldquo;New scholarship added&rdquo;, the 5 most recently added at a time &mdash; dismiss one to see the next. This works for every visitor, signed in or not, because it reads the published site data; it still sends nothing by email, SMS or push.</p>
       <p><b>Bayer Foundation Scientific Fellowships added (10 Dec 2026).</b> The 2027 call is open: up to €10,000 for Master’s, PhD and medical students for a research placement of up to six months abroad. Applications close 18 January 2027 at 23:59 CET on the official Bayer Foundation portal. The WhatsApp post called it “full funding” and listed teachers — it is a partial top-up grant, and the teacher fellowship (Kurt Hansen) is a separate track on its own cycle, so neither claim is in the record. The post’s link was a third-party site (studycorner.info) — the record uses the official Bayer Foundation page instead.</p>
       <p><b>15 new scholarships added (9 Dec 2026).</b> Rhodes, Schwarzman, Knight-Hennessy, JJ/WBGSP, NL Scholarship, SINGA, KAUST, Khalifa University, MBZUAI, KFUPM, AIT, HSE International Olympiad, Qatar University, IsDB and LUMS NOP &mdash; all verified against official sources. The site now lists 44 programmes (33 abroad + 11 in Pakistan). Nine candidates were not added because Pakistanis are not eligible (Swedish Institute, VLIR-UOS, Italian MAECI, NAWA Banach, Manaaki New Zealand, TaiwanICDF), the programme ended (Vanier), or the deadline could not be verified (King Abdulaziz University, TIPP).</p>
       <p><b>Commonwealth Shared deadline extended (9 Dec 2026).</b> The CSC extended the closing date from 8 December to 16:00 GMT on Thursday 10 December 2026. Gates Cambridge&rsquo;s 8 December funding round has closed; courses on the later funding deadline still close 6 January 2027.</p>
@@ -3254,7 +3256,7 @@ var DOC_CHECKLIST = [
 var STATUS_PROGRESS = {interested:10, preparing:25, ready:40, submitted:55, "under-review":70, interview:85, accepted:100};
 var DASH = {profile:null, checklist:new Set(), notifSeen:new Set(), reports:[], recIds:[], activity:[],
   compare:new Set(), notifRead:new Set(),
-  notifPrefs:{deadline:true, today:true, saved:true, docs:true, tasks:true, status:true}};
+  notifPrefs:{deadline:true, today:true, saved:true, docs:true, tasks:true, status:true, "new":true}};
 window.__dashboardState = DASH;
 window.__compareIds = DASH.compare;
 window.STATUS_PROGRESS = STATUS_PROGRESS;
@@ -3269,7 +3271,7 @@ function dashLoadLocal(){
      exists. The other fields are reassigned below in every case. */
   DASH.profile = null;
   DASH.recIds = [];
-  DASH.notifPrefs = {deadline:true, today:true, saved:true, docs:true, tasks:true, status:true};
+  DASH.notifPrefs = {deadline:true, today:true, saved:true, docs:true, tasks:true, status:true, "new":true};
   try{
     var p = JSON.parse(localStorage.getItem(dashKey("profile")) || "null");
     if(p && typeof p === "object") DASH.profile = p;
@@ -3287,7 +3289,7 @@ function dashLoadLocal(){
     var nr = JSON.parse(localStorage.getItem(dashKey("notifread")) || "[]");
     DASH.notifRead = new Set(Array.isArray(nr) ? nr : []);
     var np = JSON.parse(localStorage.getItem(dashKey("notifprefs")) || "null");
-    if(np && typeof np === "object"){ ["deadline","today","saved","docs","tasks","status"].forEach(function(k){ if(typeof np[k]==="boolean") DASH.notifPrefs[k]=np[k]; }); }
+    if(np && typeof np === "object"){ ["deadline","today","saved","docs","tasks","status","new"].forEach(function(k){ if(typeof np[k]==="boolean") DASH.notifPrefs[k]=np[k]; }); }
   }catch(e){}
 }
 function dashSaveLocal(kind){
@@ -3579,6 +3581,28 @@ function computeAllNotifications(){
       label: isSaved ? "Saved scholarship closing soon" : (x.threshold + "-day reminder"),
       text: "Deadline in " + (x.days===1 ? "1 day" : x.days + " days") + "."});
   });
+  /* New scholarships (10 Dec 2026): programmes added in the last 14 days
+     appear here as "New scholarship added". The 5 most recently added are
+     selected; like everything else in this centre they are then displayed
+     soonest-deadline first. Dismissing one surfaces the next most recently
+     added not yet dismissed. No backend is involved: addedDate is part of
+     the published site data, and the dismiss/read state is the same
+     per-user seen/read set as the other notification types — so this works
+     for signed-out visitors too. */
+  if(notifPrefOn("new")){
+    var fresh = SCHOLARSHIPS.filter(function(s){
+      if(!s.addedDate) return false;
+      var ago = Math.round((TODAY - new Date(s.addedDate + "T00:00:00")) / 86400000);
+      return ago >= 0 && ago <= 14;
+    }).filter(function(s){ return !DASH.notifSeen.has(s.id + ":new"); })
+      .sort(function(a, b){
+        if(a.addedDate !== b.addedDate) return a.addedDate < b.addedDate ? 1 : -1;
+        return a.name < b.name ? -1 : 1;
+      }).slice(0, 5);
+    fresh.forEach(function(s){
+      push({id:s.id, name:s.name, days:(s.deadlineKind === "verified" ? daysUntil(s.deadline) : null), threshold:null, key:s.id + ":new", deadline:s.deadlineLabel, type:"new", label:"New scholarship added", text:"Added on " + fmtDate(s.addedDate) + "."});
+    });
+  }
   var apps = window.__appMap || new Map();
   var missing = DOC_CHECKLIST.filter(function(d){ return !DASH.checklist.has(d.id); });
   apps.forEach(function(v, id){
@@ -3610,7 +3634,7 @@ function computeAllNotifications(){
 }
 window.__computeAllNotifications = computeAllNotifications;
 function renderNotifPrefs(){
-  var map = {deadline:"notifPrefDeadline", today:"notifPrefToday", saved:"notifPrefSaved", docs:"notifPrefDocs", tasks:"notifPrefTasks", status:"notifPrefStatus"};
+  var map = {deadline:"notifPrefDeadline", today:"notifPrefToday", saved:"notifPrefSaved", docs:"notifPrefDocs", tasks:"notifPrefTasks", status:"notifPrefStatus", "new":"notifPrefNew"};
   Object.keys(map).forEach(function(k){
     var el = document.getElementById(map[k]); if(el) el.checked = notifPrefOn(k);
   });
@@ -3624,7 +3648,7 @@ function renderNotifications(){
   if(un) un.innerHTML = unread ? ('<span class="notif-unread">' + unread + ' unread notification' + (unread===1 ? '' : 's') + '</span> &middot; ' + list.length + ' total') : 'No unread notifications. ' + (list.length ? list.length + ' read.' : '');
   var bell = document.getElementById("notifBellCount");
   if(bell){ bell.textContent = unread; bell.hidden = unread === 0; }
-  if(!list.length){ el.innerHTML = '<p>No reminders right now. Reminders appear here 30, 15, 7 and 3 days before a deadline.</p>'; return; }
+  if(!list.length){ el.innerHTML = '<p>No reminders right now. Scholarships added in the last 14 days appear here as new, and deadline reminders appear 30, 15, 7 and 3 days before a deadline.</p>'; return; }
   el.innerHTML = list.map(function(x){
     return '<div class="notif notif-item' + (x.read ? '' : ' unread') + (x.days !== null && x.days <= 7 ? ' hot' : '') + '"><b>' + escHTML(x.name) + '</b> ' + (x.read ? '' : '<span class="notif-unread">Unread</span>')
       + '<p><strong>' + escHTML(x.label) + '</strong> — ' + escHTML(x.text) + ' &middot; ' + escHTML(x.deadline || '') + '</p>'
@@ -3937,7 +3961,7 @@ document.addEventListener("change", function(e){
   var el = e.target;
   if(el && el.id && el.id.indexOf("notifPref") === 0){
     var key = el.id.replace("notifPref", "").toLowerCase();
-    var map = {deadline:"deadline", today:"today", saved:"saved", docs:"docs", tasks:"tasks", status:"status"};
+    var map = {deadline:"deadline", today:"today", saved:"saved", docs:"docs", tasks:"tasks", status:"status", "new":"new"};
     if(map[key]){ DASH.notifPrefs[map[key]] = !!el.checked; dashSaveLocal("notifprefs"); renderNotifications(); }
   }
 });
@@ -4293,7 +4317,7 @@ async function loadDashboardFromFirestore(uid){
   }catch(e){}
   try{
     var np = await getDoc(doc(db, "users", uid, "notifications", "prefs"));
-    if(np.exists()){ var pv2 = (np.data()||{}).prefs || {}; ["deadline","today","saved","docs","tasks","status"].forEach(function(k){ if(typeof pv2[k]==="boolean") D.notifPrefs[k]=pv2[k]; }); }
+    if(np.exists()){ var pv2 = (np.data()||{}).prefs || {}; ["deadline","today","saved","docs","tasks","status","new"].forEach(function(k){ if(typeof pv2[k]==="boolean") D.notifPrefs[k]=pv2[k]; }); }
   }catch(e){}
   /* Save the merged state locally so the dashboard works offline too. */
   try{
