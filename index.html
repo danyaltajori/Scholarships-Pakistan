@@ -922,7 +922,7 @@
     <div class="urgent" role="alert">
       <div>
         <h2 id="urgentTitle">Closing in days: Commonwealth Shared Scholarships (UK)</h2>
-        <p id="urgentText">Fully funded UK Master’s — £1,712/month stipend (£2,000 in London), full tuition and return airfare. Applications close <strong>8 December 2026, 16:00 GMT</strong>. If your documents are ready, this is the one to finish first.</p>
+        <p id="urgentText">Fully funded UK Master’s — £1,712/month stipend (£2,000 in London), full tuition and return airfare. Applications close <strong>10 December 2026, 16:00 GMT</strong>. If your documents are ready, this is the one to finish first.</p>
       </div>
       <div class="days"><b id="urgentDays">—</b><span>days left</span></div>
     </div>
@@ -1614,6 +1614,7 @@
       <p><b>Final QA, Phase 5 &mdash; Backend plan, domain and launch checks (7 Dec 2026).</b> A written plan for the admin panel, owner inbox, email and SMS reminders, server-side statistics and scheduled deadline alerts &mdash; planned only, nothing built or simulated. A custom-domain recommendation (scholarships-pakistan.com, available) with prices re-checked. Share descriptions no longer claim all 28 scholarships are verified (three are still marked Not verified). A data-quality report for the owner lists every unverified record and every missing date.</p>
       <p><b>Feedback &amp; rating (8 Dec 2026).</b> Visitors can now send anonymous feedback and a 1–5 star rating — no sign-in needed. Feedback is stored in Firestore and is only visible to the site owner in the dashboard; no average rating is published on the public site. Spam controls are basic (rules validation, a hidden honeypot field, a 5-second minimum and one submission per browser per day) — server-side rate limiting still needs Cloud Functions, as planned in BACKEND_PLAN.md.</p>
       <p><b>Stipendium Hungaricum deadline confirmed (8 Dec 2026).</b> The 2027–28 call is open: applications close 15 January 2027 at 14:00 CET on the Tempus portal, with the HEC portal closing the same day. The entry previously said the deadline was unknown.</p>
+      <p><b>Commonwealth Shared deadline extended (9 Dec 2026).</b> The CSC extended the closing date from 8 December to 16:00 GMT on Thursday 10 December 2026. Gates Cambridge&rsquo;s 8 December funding round has closed; courses on the later funding deadline still close 6 January 2027.</p>
       <p><b>Install as an app (7 Dec 2026).</b> The site can now be installed from Chrome on Android as a standalone app, with an offline app shell. It uses the same Global Academic Emblem icon; sign-in, saved scholarships and the tracker still need a connection and are never served from the offline cache.</p>
       <h3>For the site owner</h3>
       <p>Reports of incorrect information are saved under the reporting student&rsquo;s own account and the student is asked to email them to the owner as well. There is now an <b>owner-only feedback dashboard</b> in the dashboard area: it shows feedback totals, the average rating and recent anonymous messages, but only to the signed-in site owner (the owner&rsquo;s Firebase UID and the matching Firestore rules must be set up first — see firestore.rules in the project repository). Reports of incorrect information still have no inbox: they are saved under the reporting student&rsquo;s own account, so the student is asked to email them as well. A full admin panel for checking reports and publishing corrections still needs a backend — Firestore rules that name an admin, an admin identity, and a trusted server (for example Cloud Functions). Backend features (a secure admin panel, an owner inbox for reports, email reminders) are planned in BACKEND_PLAN.md in the project repository &mdash; they are not built yet and are not simulated on this site.</p>
@@ -1707,7 +1708,7 @@
       <div>
         <h3>About this directory</h3>
         <p>Compiled for Pakistani students on 6 December 2026 from official programme pages (USEFP, HEC, CSC, Tempus Public Foundation, YTB, Korean Embassy Islamabad, DFAT) and cross-checked guides. Deadlines and stipends change between cycles — the official page linked on every card is the final word. Verify before you apply.</p>
-      <p><b>Scholarships Pakistan v1.1</b> — last updated 8 December 2026.</p>
+      <p><b>Scholarships Pakistan v1.1</b> — last updated 9 December 2026.</p>
       </div>
       <div>
         <h3>Official portals</h3>
@@ -1839,7 +1840,7 @@ var SCHOLARSHIPS = [
 {
   id:"commonwealth-shared", name:"Commonwealth Shared Scholarships", country:"United Kingdom", region:"UK",
   levels:["master"], levelLabel:"Master’s", funding:"Fully Funded", status:"open",
-  deadline:"2026-12-08", deadlineKind:"verified", lastVerified:"8 Dec 2026", deadlineLabel:"8 December 2026 · 16:00 GMT", stipend:"£1,712 / month", stipendNum:1712,
+  deadline:"2026-12-10", deadlineKind:"verified", lastVerified:"9 Dec 2026", lastUpdated:"9 Dec 2026", deadlineLabel:"10 December 2026 · 16:00 GMT (extended from 8 Dec 2026)", stipend:"£1,712 / month", stipendNum:1712,
   ielts:"varies", work:0, minCgpa:"mid",
   blurb:"Joint CSC + UK university award for students who could not otherwise afford a UK Master’s. Pakistan is an eligible country.",
   coverage:["Full approved tuition fees","Return airfare to the UK","£1,712/month stipend (£2,000/month in London)","Thesis & study travel grants","Child allowance for eligible single parents (£622/month first child)"],
@@ -1851,7 +1852,7 @@ var SCHOLARSHIPS = [
 {
   id:"gates-cambridge", name:"Gates Cambridge Scholarship", country:"United Kingdom", region:"UK",
   levels:["master","phd"], levelLabel:"Master’s · PhD", funding:"Fully Funded", status:"open",
-  deadline:"2026-12-08", deadlineKind:"verified", multiDeadline:true, lastVerified:"8 Dec 2026", deadlineLabel:"8 Dec 2026 or 6 Jan 2027 — set by your course (earliest deadline shown)", stipend:"£23,152 / year", stipendNum:1929,
+  deadline:"2027-01-06", deadlineKind:"verified", lastVerified:"9 Dec 2026", lastUpdated:"9 Dec 2026", deadlineLabel:"6 January 2027 — courses on the later funding deadline (8 Dec 2026 round closed)", stipend:"£23,152 / year", stipendNum:1929,
   ielts:"required", work:0, minCgpa:"high",
   blurb:"Full-cost award for outstanding postgraduate study at the University of Cambridge. ~70 scholarships a year, two-thirds for PhD students.",
   coverage:["Full Cambridge tuition (University Composition Fee)","£23,152/year maintenance (2026–27 rate)","Return economy airfare","Visa & Immigration Health Surcharge costs","Academic development funding"],
