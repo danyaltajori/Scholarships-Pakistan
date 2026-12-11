@@ -921,8 +921,8 @@
 
     <div class="urgent" role="alert">
       <div>
-        <h2 id="urgentTitle">Closing in days: Commonwealth Shared Scholarships (UK)</h2>
-        <p id="urgentText">Fully funded UK Master’s — £1,712/month stipend (£2,000 in London), full tuition and return airfare. Applications close <strong>10 December 2026, 16:00 GMT</strong>. If your documents are ready, this is the one to finish first.</p>
+        <h2 id="urgentTitle">Closing in days: HEC Undergraduate Scholarships — Balochistan &amp; Erstwhile FATA (Phase-III, Batch-V) (Pakistan (study at home))</h2>
+        <p id="urgentText">Tuition + living support (HEC) Undergraduate — Tuition + living support (HEC terms). Applications close 14 December 2026 — online applications only. If your documents are ready, this is the one to finish first.</p>
       </div>
       <div class="days"><b id="urgentDays">—</b><span>days left</span></div>
     </div>
@@ -1616,6 +1616,7 @@
       <p><b>Feedback &amp; rating (8 Dec 2026).</b> Visitors can now send anonymous feedback and a 1–5 star rating — no sign-in needed. Feedback is stored in Firestore and is only visible to the site owner in the dashboard; no average rating is published on the public site. Spam controls are basic (rules validation, a hidden honeypot field, a 5-second minimum and one submission per browser per day) — server-side rate limiting still needs Cloud Functions, as planned in BACKEND_PLAN.md.</p>
       <p><b>Stipendium Hungaricum deadline confirmed (8 Dec 2026).</b> The 2027–28 call is open: applications close 15 January 2027 at 14:00 CET on the Tempus portal, with the HEC portal closing the same day. The entry previously said the deadline was unknown.</p>
       <p><b>Russian Government Scholarship added (9 Dec 2026).</b> The 2027&ndash;28 state quota is open for Bachelor&rsquo;s, Master&rsquo;s and PhD study in Russia: full tuition, a monthly stipend and a dormitory place, no IELTS needed. Applications close 15 January 2027 for Pakistan and other non-CIS countries on the official portal education-in-russia.com. The WhatsApp post that flagged it linked to a third-party site (studycorner.info) &mdash; the record uses the official portal instead.</p>
+      <p><b>Commonwealth Shared closed; AIT January intake closed (11 Dec 2026).</b> Commonwealth Shared Scholarships closed 10 December 2026 at 16:00 GMT — the CSC announced no further extension. AIT Scholarships&rsquo; January 2027 intake also closed 10 December 2026; the record now shows the August 2027 intake, closing 15 July 2027. Next up: HEC Balochistan &amp; FATA closes 14 December, and MBZUAI and KFUPM close 15 December.</p>
       <p><b>New-scholarship notifications (10 Dec 2026).</b> Scholarships added in the last 14 days now appear in the in-app notification centre (My Space &rarr; Notifications) as &ldquo;New scholarship added&rdquo;, the 5 most recently added at a time &mdash; dismiss one to see the next. This works for every visitor, signed in or not, because it reads the published site data; it still sends nothing by email, SMS or push.</p>
       <p><b>Bayer Foundation Scientific Fellowships added (10 Dec 2026).</b> The 2027 call is open: up to €10,000 for Master’s, PhD and medical students for a research placement of up to six months abroad. Applications close 18 January 2027 at 23:59 CET on the official Bayer Foundation portal. The WhatsApp post called it “full funding” and listed teachers — it is a partial top-up grant, and the teacher fellowship (Kurt Hansen) is a separate track on its own cycle, so neither claim is in the record. The post’s link was a third-party site (studycorner.info) — the record uses the official Bayer Foundation page instead.</p>
       <p><b>14 new scholarships added (10 Dec 2026).</b> Yenching Academy (Peking University), ADB–Japan Scholarship Program, Aga Khan Foundation International Scholarship Programme, Rotary Peace Fellowship, Swiss Government Excellence Scholarships, Government of Ireland International Education Scholarships, Romanian Government Scholarships, Malaysian Technical Cooperation Programme (MTCP), KNB (Indonesia), Brunei Darussalam Government Scholarship, Taiwan MOE Scholarship, Hong Kong PhD Fellowship Scheme, Skoltech and the Lester B. Pearson International Scholarship (University of Toronto) — all verified against official sources. The site now lists 59 programmes (48 abroad + 11 in Pakistan). Most of the new listings are closed for their latest cycle or opening soon, so each card says so plainly with the last verified deadline or the expected next window — no date was guessed.</p>
@@ -1714,7 +1715,7 @@
       <div>
         <h3>About this directory</h3>
         <p>Compiled for Pakistani students on 6 December 2026 from official programme pages (USEFP, HEC, CSC, Tempus Public Foundation, YTB, Korean Embassy Islamabad, DFAT) and cross-checked guides. Deadlines and stipends change between cycles — the official page linked on every card is the final word. Verify before you apply.</p>
-      <p><b>Scholarships Pakistan v1.1</b> — last updated 10 December 2026.</p>
+      <p><b>Scholarships Pakistan v1.1</b> — last updated 11 December 2026.</p>
       </div>
       <div>
         <h3>Official portals</h3>
@@ -1845,13 +1846,13 @@ var TODAY = pktToday();
 var SCHOLARSHIPS = [
 {
   id:"commonwealth-shared", name:"Commonwealth Shared Scholarships", country:"United Kingdom", region:"UK",
-  levels:["master"], levelLabel:"Master’s", funding:"Fully Funded", status:"open",
-  deadline:"2026-12-10", deadlineKind:"verified", lastVerified:"9 Dec 2026", lastUpdated:"9 Dec 2026", deadlineLabel:"10 December 2026 · 16:00 GMT (extended from 8 Dec 2026)", stipend:"£1,712 / month", stipendNum:1712,
+  levels:["master"], levelLabel:"Master’s", funding:"Fully Funded", status:"closed",
+  deadline:"2026-12-10", deadlineKind:"verified", lastVerified:"11 Dec 2026", lastUpdated:"11 Dec 2026", deadlineLabel:"Closed 10 December 2026 (extended from 8 Dec 2026) — next cycle not yet announced", stipend:"£1,712 / month", stipendNum:1712,
   ielts:"varies", work:0, minCgpa:"mid",
   blurb:"Joint CSC + UK university award for students who could not otherwise afford a UK Master’s. Pakistan is an eligible country.",
   coverage:["Full approved tuition fees","Return airfare to the UK","£1,712/month stipend (£2,000/month in London)","Thesis & study travel grants","Child allowance for eligible single parents (£622/month first child)"],
   eligibility:["Citizen of an eligible Commonwealth country — Pakistan included","Available to start study in the UK by Sept/Oct 2027","Hold a first degree of at least upper second class (2:1), or lower second + relevant postgraduate qualification","Unable to afford UK study without this scholarship","Apply for an approved course at a participating UK university as well"],
-  apply:"Apply on CSC Central AND apply for admission to the approved course at the university. Both must be done by the deadline.",
+  apply:"Applications for 2027/28 entry closed 10 December 2026 (extended from 8 Dec 2026); the next cycle has not been announced yet. When it opens, apply on CSC Central AND apply for admission to the approved course at the university — both must be done by the deadline.",
   url:"https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/", via:"Commonwealth Scholarship Commission (CSC)",
   institution:"Multiple UK universities (participating)", fundingType:"full", portal:"CSC Central online application system"
 },
@@ -2195,12 +2196,12 @@ var SCHOLARSHIPS = [
 {
   id:"ait-scholarships", name:"AIT Scholarships", country:"Thailand", region:"Asia",
   levels:["master","phd"], levelLabel:"Master’s · PhD", funding:"Partially Funded", status:"open",
-  deadline:"2026-12-10", deadlineKind:"verified", addedDate:"2026-12-09", lastVerified:"9 Dec 2026", lastUpdated:"9 Dec 2026", deadlineLabel:"10 December 2026 (January 2027 intake; next intake: 15 July 2027 for August 2027 entry)", stipend:"No stipend — tuition grant only",
+  deadline:"2027-07-15", deadlineKind:"verified", addedDate:"2026-12-09", lastVerified:"11 Dec 2026", lastUpdated:"11 Dec 2026", deadlineLabel:"15 July 2027 (August 2027 intake; January 2027 intake closed 10 December 2026)", stipend:"No stipend — tuition grant only",
   ielts:"required", work:0, minCgpa:"vlow",
   blurb:"No-bond tuition grants from the Asian Institute of Technology for master’s and doctoral study — open to all nationalities, with no separate scholarship form; scholarship is considered automatically with the admission application. Living costs, the registration fee and travel are not covered.",
   coverage:["Full or partial tuition fees only (amount depends on academic qualifications and scholarship assessment)"],
   eligibility:["All nationalities (including Pakistanis)","Applicants to AIT master’s or doctoral programmes","Must meet the English requirement (IELTS-Academic or AIT English Entry Test: 5.0+ for master’s, 5.5+ for doctoral)","Grant awarded once before enrolment and cannot be changed during the study period"],
-  apply:"Apply for admission through the AIT online admission portal (ait.ac.th/apply-online/) for the January 2027 intake by 10 December 2026 — there is no separate scholarship application; scholarship consideration is part of the admission process. August 2027 intake deadline is 15 July 2027.",
+  apply:"Apply for admission through the AIT online admission portal (ait.ac.th/apply-online/) for the August 2027 intake by 15 July 2027 — there is no separate scholarship application; scholarship consideration is part of the admission process. The January 2027 intake closed 10 December 2026.",
   url:"https://ait.ac.th/financial/ait-scholarships/", via:"Asian Institute of Technology (AIT)",
   institution:"Asian Institute of Technology", fundingType:"partial", portal:"AIT online admission portal"
 },
